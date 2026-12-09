@@ -54,7 +54,6 @@
     body.theme-crazy   { background-color: #F7FEE7; }
     body.theme-eyeroll { background-color: #F1F5F9; }
     body.theme-moon    { background-color: #FFF1F2; }
-    body.theme-guess   { background-color: #F5F3FF; }
     body.theme-cert    { background-color: #FEFCE8; }
 
     /* 手绘粗边框与贴纸旋转微调 */
@@ -141,16 +140,6 @@
     }
     .tear-left { animation: paperTearLeft 0.75s ease-in forwards; }
     .tear-right { animation: paperTearRight 0.75s ease-in forwards; }
-
-    /* 3D 翻转卡片（盲猜小黑屋） */
-    .flip-scene { perspective: 1000px; }
-    .flip-card {
-      transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
-      transform-style: preserve-3d;
-    }
-    .flip-card.is-flipped { transform: rotateY(180deg); }
-    .flip-face { backface-visibility: hidden; }
-    .flip-back { transform: rotateY(180deg); }
 
     /* 自定义滚动条 */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -241,7 +230,7 @@
       </div>
     </div>
 
-    <!-- 四大核心模块导航栏 -->
+    <!-- 三大核心模块导航栏 -->
     <nav class="max-w-7xl mx-auto mt-3 pt-2.5 border-t-2 border-dashed border-inkBlack/30 flex items-center gap-2 overflow-x-auto pb-1">
       <button onclick="switchModule('opening')" id="nav-opening"
               class="nav-tab neo-btn bg-neonOrange text-white font-black text-xs sm:text-sm px-3.5 py-2 whitespace-nowrap">
@@ -251,13 +240,9 @@
               class="nav-tab neo-btn bg-white text-inkBlack font-black text-xs sm:text-sm px-3.5 py-2 whitespace-nowrap">
         2. 🏆 四大奖项池 · 现场颁奖台 (13奖)
       </button>
-      <button onclick="switchModule('guess')" id="nav-guess"
-              class="nav-tab neo-btn bg-white text-inkBlack font-black text-xs sm:text-sm px-3.5 py-2 whitespace-nowrap">
-        3. 🕵️‍♀️ 录制盲猜 · 押注小黑屋
-      </button>
       <button onclick="switchModule('cert')" id="nav-cert"
               class="nav-tab neo-btn bg-white text-inkBlack font-black text-xs sm:text-sm px-3.5 py-2 whitespace-nowrap">
-        4. 📜 结尾加冕 · 临时自创奖状
+        3. 📜 结尾加冕 · 临时自创奖状
       </button>
     </nav>
 
@@ -382,8 +367,8 @@
         </div>
       </div>
 
-      <!-- 节目四步玩法速览卡 -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- 节目三步玩法速览卡 -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="neo-card bg-pink-100 p-4">
           <div class="font-display text-lg text-electricPurple">STEP 01 · 逐条揭晓提名</div>
           <p class="text-xs font-bold text-zinc-700 mt-1">直播前预先录入颁奖对象与理由，现场点一次揭晓一条，拉满开奖悬念。</p>
@@ -392,12 +377,8 @@
           <div class="font-display text-lg text-inkBlack">STEP 02 · 互相拆台</div>
           <p class="text-xs font-bold text-zinc-700 mt-1">一键触发警报拆台！但被拆台方拥有“驳回无效”最高豁免权。</p>
         </div>
-        <div class="neo-card bg-purple-100 p-4">
-          <div class="font-display text-lg text-electricPurple">STEP 03 · 盲猜押注</div>
-          <p class="text-xs font-bold text-zinc-700 mt-1">任意指定猜题与被猜主播，猜错现场抽取社死小惩罚。</p>
-        </div>
         <div class="neo-card bg-rose-100 p-4">
-          <div class="font-display text-lg text-roseGold">STEP 04 · 自创加冕</div>
+          <div class="font-display text-lg text-roseGold">STEP 03 · 自创加冕</div>
           <p class="text-xs font-bold text-zinc-700 mt-1">支持单人或多位主播联合署名，颁给任何人、物件或今天的自己！</p>
         </div>
       </div>
@@ -457,103 +438,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- 模块 3：【录制盲猜 · 主播自由对决小黑屋】 -->
-    <!-- ========================================================= -->
-    <section id="module-guess" class="hidden space-y-6">
-      <!-- 主播完整积分排行榜 -->
-      <div class="neo-card bg-white p-5 sm:p-6 space-y-4">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div>
-            <span class="bg-electricPurple text-white text-xs font-black px-2.5 py-1 rounded-md">BLIND BETTING</span>
-            <h2 class="font-display text-2xl sm:text-3xl text-inkBlack mt-1">🕵️‍♀️ 录制盲猜 · 主播押注小黑屋</h2>
-            <p class="text-xs sm:text-sm font-bold text-zinc-600">任意指定“猜题主播”与“被猜主播”，看看到底谁是真默契、谁是塑料搭档！</p>
-          </div>
-          <button onclick="resetScores()" class="neo-btn bg-zinc-900 text-acidGreen font-black text-xs px-4 py-2 self-start md:self-auto">
-            🔄 重置全员金星榜
-          </button>
-        </div>
-
-        <!-- 金星积分榜 -->
-        <div id="leaderboardGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 bg-zinc-900 p-3.5 rounded-2xl border-3 border-inkBlack">
-          <!-- JS 动态渲染主播金星分 -->
-        </div>
-      </div>
-
-      <!-- 盲猜操作区 -->
-      <div class="neo-card bg-purple-100 p-5 sm:p-6 space-y-5">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end bg-white border-3 border-inkBlack rounded-2xl p-4 shadow-neoSm">
-          <div class="md:col-span-4">
-            <label class="block text-xs font-black text-zinc-700 mb-1">🎯 1. 选择本轮押注奖项：</label>
-            <select id="guessAwardSelect" onchange="resetGuessStage()"
-                    class="w-full font-sans font-bold text-sm bg-amber-50 border-3 border-inkBlack rounded-xl px-3 py-2">
-            </select>
-          </div>
-          <div class="md:col-span-3">
-            <label class="block text-xs font-black text-neonOrange mb-1">🕵️‍♀️ 2. 出题/猜题主播：</label>
-            <select id="guesserSelect" onchange="resetGuessStage()"
-                    class="w-full font-sans font-bold text-sm bg-white border-3 border-inkBlack rounded-xl px-3 py-2">
-            </select>
-          </div>
-          <div class="md:col-span-3">
-            <label class="block text-xs font-black text-electricPurple mb-1">🎁 3. 被猜对象主播：</label>
-            <select id="targetHostSelect" onchange="resetGuessStage()"
-                    class="w-full font-sans font-bold text-sm bg-white border-3 border-inkBlack rounded-xl px-3 py-2">
-            </select>
-          </div>
-          <div class="md:col-span-2">
-            <button onclick="revealGuess()" class="w-full neo-btn bg-neonOrange text-white font-display text-base py-2 px-3">
-              🔮 立即开牌！
-            </button>
-          </div>
-        </div>
-
-        <!-- 加密输入与揭晓区 -->
-        <div class="bg-white border-3 border-inkBlack rounded-2xl p-5 shadow-neo space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div id="guessPromptLabel" class="font-display text-lg sm:text-xl text-inkBlack">
-              猜猜搭档在这个奖里提名了什么？
-            </div>
-            <span class="text-xs font-bold bg-zinc-100 border-2 border-inkBlack px-2.5 py-1 rounded-lg">输入自动密文保护 🔒</span>
-          </div>
-
-          <input id="guessInputMain" type="password" placeholder="在此秘密输入你的猜测内容（点击上方【立即开牌】前不会显示明文）..."
-                 class="w-full border-3 border-inkBlack rounded-xl px-4 py-3 font-bold text-base focus:outline-none focus:bg-amber-50" />
-
-          <!-- 揭晓对比面板 -->
-          <div id="guessRevealBox" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-            <div class="bg-amber-100 border-3 border-inkBlack rounded-xl p-4 space-y-1.5">
-              <div class="text-xs font-black text-zinc-500">🕵️‍♀️ 猜题主播的押注答案：</div>
-              <div id="guessTextResult" class="font-display text-2xl text-inkBlack">——</div>
-            </div>
-            <div class="bg-pink-100 border-3 border-inkBlack rounded-xl p-4 space-y-1.5">
-              <div class="text-xs font-black text-zinc-500">🎁 被猜主播在当前奖项的实际提名：</div>
-              <div id="actualNomResult" class="font-display text-xl text-roseGold">——</div>
-            </div>
-
-            <div class="md:col-span-2 flex flex-wrap gap-3 pt-1">
-              <button onclick="judgeGuess(true)" class="neo-btn bg-acidGreen text-inkBlack font-display text-base px-5 py-2.5 flex-1">
-                ✅ 猜中了！为猜题主播 +1 金星 🌟
-              </button>
-              <button onclick="judgeGuess(false)" class="neo-btn bg-roseGold text-white font-display text-base px-5 py-2.5 flex-1">
-                ❌ 猜错了！抽取社死惩罚签 🎰
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 社死惩罚签抽卡台 -->
-        <div id="punishmentCard" class="hidden neo-card bg-roseGold text-white p-5 text-center space-y-2">
-          <div class="text-xs font-black uppercase tracking-widest text-acidGreen">🎰 猜错惩罚签已触发！</div>
-          <div id="punishmentText" class="font-display text-2xl sm:text-3xl">喝一大口苦瓜汁并面带微笑！</div>
-          <button onclick="drawPunishment()" class="neo-btn bg-white text-inkBlack font-black text-xs px-4 py-1.5 mt-2">
-            🔄 不服，再抽一张惩罚签
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- 模块 4：【结尾加冕 · 临时自创奖状生成器】 -->
+    <!-- 模块 3：【结尾加冕 · 临时自创奖状生成器】 -->
     <!-- ========================================================= -->
     <section id="module-cert" class="hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -900,12 +785,12 @@
   ];
 
   const DEFAULT_HOSTS = [
-    { id: 'h1', name: '主播1', emoji: '🌙', badgeBg: '#FF6B2B', badgeText: '#FFFFFF', score: 0 },
-    { id: 'h2', name: '主播2', emoji: '✨', badgeBg: '#7C3AED', badgeText: '#FFFFFF', score: 0 },
-    { id: 'h3', name: '主播3', emoji: '🔥', badgeBg: '#A3E635', badgeText: '#18181B', score: 0 },
-    { id: 'h4', name: '主播4', emoji: '💖', badgeBg: '#F472B6', badgeText: '#18181B', score: 0 },
-    { id: 'h5', name: '主播5', emoji: '🍋', badgeBg: '#FACC15', badgeText: '#18181B', score: 0 },
-    { id: 'h6', name: '主播6', emoji: '🛸', badgeBg: '#38BDF8', badgeText: '#18181B', score: 0 },
+    { id: 'h1', name: '主播1', emoji: '🌙', badgeBg: '#FF6B2B', badgeText: '#FFFFFF' },
+    { id: 'h2', name: '主播2', emoji: '✨', badgeBg: '#7C3AED', badgeText: '#FFFFFF' },
+    { id: 'h3', name: '主播3', emoji: '🔥', badgeBg: '#A3E635', badgeText: '#18181B' },
+    { id: 'h4', name: '主播4', emoji: '💖', badgeBg: '#F472B6', badgeText: '#18181B' },
+    { id: 'h5', name: '主播5', emoji: '🍋', badgeBg: '#FACC15', badgeText: '#18181B' },
+    { id: 'h6', name: '主播6', emoji: '🛸', badgeBg: '#38BDF8', badgeText: '#18181B' },
   ];
 
   const HOSTS_STORAGE_KEY = 'moon_gravity_hosts_2026_v2';
@@ -942,7 +827,6 @@
       emoji: style.emoji,
       badgeBg: style.badgeBg,
       badgeText: style.badgeText,
-      score: 0,
     };
     hostsData.push(newHost);
     playClickSound();
@@ -1038,15 +922,13 @@
     renderCastGrid();
     renderOpeningCastBadges();
     renderAwardsGrid();
-    renderLeaderboard();
-    populateGuessSelects();
     renderCertHostCheckboxes();
   }
 
   function switchModule(mod) {
     currentModule = mod;
     playClickSound();
-    ['opening', 'awards', 'guess', 'cert'].forEach((m) => {
+    ['opening', 'awards', 'cert'].forEach((m) => {
       const el = document.getElementById(`module-${m}`);
       const nav = document.getElementById(`nav-${m}`);
       if (el) el.classList.toggle('hidden', m !== mod);
@@ -1066,10 +948,6 @@
       applyCategoryTheme(currentCategory);
       syncTopCategoryButtons();
       renderAwardsGrid();
-    } else if (mod === 'guess') {
-      document.body.className = 'theme-guess min-h-screen pb-28';
-      renderLeaderboard();
-      populateGuessSelects();
     } else if (mod === 'cert') {
       document.body.className = 'theme-cert min-h-screen pb-28';
       renderCertHostCheckboxes();
@@ -2058,145 +1936,7 @@
     }
 
     /* =========================================================================
-       6. 模块 3：录制盲猜 · 押注小黑屋与积分榜
-       ========================================================================= */
-    const PUNISHMENTS = [
-      '🍹 现场喝一大口纯苦瓜汁/美式咖啡，并面带甜美微笑！',
-      '🎤 用电视购物主持人腔调，激情安利对方提名 30 秒！',
-      '🐶 接下来三分钟内，每句话结尾必须加上“汪”或“喵”！',
-      '📸 现场摆出“翻白眼翻上天”表情包供截屏做封面！',
-      '💃 原地跳一段今年最洗脑神曲副歌动作！',
-      '🙇‍♀️ 当众对被猜主播深情表白：“你的审美才是天下第一！”',
-    ];
-
-    function renderLeaderboard() {
-      const grid = document.getElementById('leaderboardGrid');
-      if (!grid) return;
-      grid.innerHTML = hostsData.map((h) => `
-        <div class="bg-zinc-800 border-2 border-zinc-600 rounded-xl p-3 flex flex-col justify-between gap-2">
-          <div class="flex items-center justify-between">
-            <span style="background:${h.badgeBg}; color:${h.badgeText}"
-                  class="text-xs font-black px-2 py-0.5 rounded-full border border-inkBlack">
-              ${h.emoji} ${escapeHtml(h.name)}
-            </span>
-            <span class="font-display text-lg text-acidGreen">🌟 ${h.score || 0}</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button onclick="adjustHostScore('${h.id}', 1)" class="flex-1 bg-acidGreen text-inkBlack font-black text-xs py-1 rounded-lg">+1 星</button>
-            <button onclick="adjustHostScore('${h.id}', -1)" class="bg-zinc-700 text-white font-black text-xs px-2 py-1 rounded-lg">-1</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function adjustHostScore(hostId, delta) {
-      const h = hostsData.find((x) => x.id === hostId);
-      if (!h) return;
-      h.score = Math.max(0, (h.score || 0) + delta);
-      playClickSound();
-      saveHostsData();
-    }
-
-    function populateGuessSelects() {
-      const awardSel = document.getElementById('guessAwardSelect');
-      const guesserSel = document.getElementById('guesserSelect');
-      const targetSel = document.getElementById('targetHostSelect');
-      if (!awardSel || !guesserSel || !targetSel) return;
-
-      const prevAward = awardSel.value;
-      const prevGuesser = guesserSel.value || (hostsData[0] && hostsData[0].id);
-      const prevTarget = targetSel.value || (hostsData[1] ? hostsData[1].id : hostsData[0].id);
-
-      awardSel.innerHTML = awardsData.map((a) => `<option value="${a.id}">${a.name}</option>`).join('');
-      if (prevAward) awardSel.value = prevAward;
-
-      const hostOptionsHtml = hostsData
-        .map((h) => `<option value="${h.id}">${h.emoji} ${escapeHtml(h.name)}</option>`)
-        .join('');
-
-      guesserSel.innerHTML = hostOptionsHtml;
-      targetSel.innerHTML = hostOptionsHtml;
-
-      guesserSel.value = hostsData.some((h) => h.id === prevGuesser) ? prevGuesser : hostsData[0].id;
-      const fallbackTarget = hostsData[1] ? hostsData[1].id : hostsData[0].id;
-      targetSel.value = hostsData.some((h) => h.id === prevTarget) ? prevTarget : fallbackTarget;
-      updateGuessPromptLabel();
-    }
-
-    function updateGuessPromptLabel() {
-      const guesser = getHostById(document.getElementById('guesserSelect')?.value);
-      const target = getHostById(document.getElementById('targetHostSelect')?.value);
-      const label = document.getElementById('guessPromptLabel');
-      if (label && guesser && target) {
-        label.innerHTML = `🕵️‍♀️ 【${escapeHtml(guesser.name)}】正在猜【${escapeHtml(target.name)}】的提名：`;
-      }
-    }
-
-    function resetGuessStage() {
-      const input = document.getElementById('guessInputMain');
-      if (input) input.value = '';
-      document.getElementById('guessRevealBox')?.classList.add('hidden');
-      document.getElementById('punishmentCard')?.classList.add('hidden');
-      updateGuessPromptLabel();
-    }
-
-    function revealGuess() {
-      playStampSound();
-      launchConfetti(65);
-      const awardId = document.getElementById('guessAwardSelect').value;
-      const guesserId = document.getElementById('guesserSelect').value;
-      const targetId = document.getElementById('targetHostSelect').value;
-
-      const award = awardsData.find((a) => a.id === awardId) || awardsData[0];
-      const guesser = getHostById(guesserId);
-      const target = getHostById(targetId);
-
-      const guessVal = document.getElementById('guessInputMain').value.trim() || '（未填写，直接弃权认输）';
-      const targetEntries = (award.entries || []).filter((e) => e.hostId === targetId);
-      const actualText = targetEntries.length > 0
-        ? targetEntries.map((e) => e.nomination || '（已认领但暂未填写具体作品名）').join(' / ')
-        : `（${target.name} 本轮未参与此奖项颁奖，属于盲猜空气！）`;
-
-      document.getElementById('guessTextResult').textContent = guessVal;
-      document.getElementById('actualNomResult').textContent = actualText;
-      document.getElementById('guessRevealBox').classList.remove('hidden');
-
-      sendDanmaku(`🔮【${guesser.name}】猜【${target.name}】同步开牌！`, '#7C3AED');
-    }
-
-    function judgeGuess(isCorrect) {
-      const guesser = getHostById(document.getElementById('guesserSelect').value);
-      if (isCorrect) {
-        playFanfareSound();
-        launchConfetti(80);
-        guesser.score = (guesser.score || 0) + 1;
-        saveHostsData();
-        showToast(`🌟 默契满分！【${guesser.name}】喜提 1 颗金星！`);
-        sendDanmaku(`🌟【${guesser.name}】居然猜中了！什么神仙默契！`, '#A3E635');
-      } else {
-        playAlarmSound();
-        drawPunishment();
-        sendDanmaku(`❌【${guesser.name}】猜错啦！速速接受社死惩罚！`, '#E11D48');
-      }
-    }
-
-    function drawPunishment() {
-      playClickSound();
-      const card = document.getElementById('punishmentCard');
-      const pick = PUNISHMENTS[Math.floor(Math.random() * PUNISHMENTS.length)];
-      document.getElementById('punishmentText').textContent = pick;
-      card.classList.remove('hidden');
-    }
-
-    function resetScores() {
-      hostsData.forEach((h) => { h.score = 0; });
-      saveHostsData();
-      playClickSound();
-      showToast('全员主播金星积分榜已清零！');
-    }
-
-    /* =========================================================================
-       7. 模块 4：结尾加冕 · 临时自创奖状生成器 & PNG 导出（自动保存修改）
+       6. 模块 3：结尾加冕 · 临时自创奖状生成器 & PNG 导出（自动保存修改）
        ========================================================================= */
     const CERT_STORAGE_KEY = 'moon_gravity_cert_2026_v1';
     let currentSticker = '🌙 偏心认证';
