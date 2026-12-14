@@ -3,431 +3,453 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>《月有引力》2026 年度颁奖大典 · 不权威直播大屏</title>
-  <!-- 引入 Tailwind CSS -->
+  <title>《月有引力》2026年度颁奖大典 · 不权威直播互动台</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 引入 Google Fonts：ZCOOL KuaiLe (手绘潮流标题) 与 Noto Sans SC -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            display: ['"ZCOOL KuaiLe"', '"Noto Sans SC"', 'cursive', 'sans-serif'],
-            sans: ['"Noto Sans SC"', 'system-ui', 'sans-serif'],
+            sans: ['"Noto Sans SC"', 'sans-serif'],
+            display: ['"ZCOOL KuaiLe"', '"Noto Sans SC"', 'cursive'],
           },
           colors: {
-            neonOrange: '#FF6B2B',
-            electricPurple: '#7C3AED',
+            moonOrange: '#FF6B35',
+            electricPurple: '#8B5CF6',
             acidGreen: '#A3E635',
-            moonWhite: '#FAF9F6',
-            roseGold: '#E11D48',
+            moonWhite: '#FFFDF7',
+            moonBlue: '#01C8D3',
             inkBlack: '#18181B',
           },
           boxShadow: {
-            neo: '6px 6px 0px #18181B',
-            neoSm: '3px 3px 0px #18181B',
-            neoLg: '10px 10px 0px #18181B',
-          },
-        },
-      },
-    };
+            neo: '5px 5px 0px 0px #18181B',
+            neoSm: '3px 3px 0px 0px #18181B',
+            neoLg: '8px 8px 0px 0px #18181B',
+          }
+        }
+      }
+    }
   </script>
-
   <style>
-    /* 基础潮流波点与手绘涂鸦质感 */
+    html {
+      /* 全局基础字号放大，确保手机端直播观看极其清晰 */
+      font-size: 18px;
+    }
+    @media (max-width: 640px) {
+      html {
+        font-size: 17px;
+      }
+    }
+
     body {
-      background-color: #FAF9F6;
-      background-image: radial-gradient(#18181B 1.1px, transparent 1.1px);
-      background-size: 22px 22px;
+      background-color: #FAF3E3;
+      /* 回归暖奶油海报纸张网格 + 暖橙 & 玫粉柔和光晕 */
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 107, 53, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(255, 77, 141, 0.14), transparent 38%),
+        linear-gradient(to right, rgba(24, 24, 27, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 24, 27, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 26px 26px, 26px 26px;
       color: #18181B;
       overflow-x: hidden;
-      transition: background-color 0.45s ease;
+      transition: background-color 0.4s ease;
     }
 
-    /* 板块切换时的主题氛围变色 */
-    body.theme-opening { background-color: #FFF7ED; }
     body.theme-private { background-color: #FDF2F8; }
-    body.theme-crazy   { background-color: #F7FEE7; }
-    body.theme-eyeroll { background-color: #F1F5F9; }
-    body.theme-moon    { background-color: #FFF1F2; }
-    body.theme-cert    { background-color: #FEFCE8; }
+    body.theme-crazy { background-color: #F7FEE7; }
+    body.theme-eyeroll { background-color: #EFF6FF; }
+    body.theme-moon { background-color: #FFF1F2; }
 
-    /* 手绘粗边框与贴纸旋转微调 */
     .neo-card {
       border: 3px solid #18181B;
-      border-radius: 1.25rem;
-      box-shadow: 6px 6px 0px #18181B;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+      border-radius: 1.35rem;
+      box-shadow: 5px 5px 0px 0px #18181B;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .neo-card:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 8px 8px 0px #18181B;
-    }
-
     .neo-btn {
       border: 3px solid #18181B;
-      border-radius: 0.85rem;
-      box-shadow: 4px 4px 0px #18181B;
+      border-radius: 1rem;
+      box-shadow: 3px 3px 0px 0px #18181B;
       transition: all 0.12s ease;
+      cursor: pointer;
       user-select: none;
     }
-    .neo-btn:active {
-      transform: translate(3px, 3px);
-      box-shadow: 1px 1px 0px #18181B;
+    .neo-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px 0px #18181B;
+    }
+    .neo-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px 0px #18181B;
     }
 
-    /* 印章砸下动画 */
+    /* 折叠面板平滑过渡 */
+    .collapsible-panel {
+      transition: all 0.25s ease;
+    }
+
+    @keyframes shakeScreen {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-6px, 3px) rotate(-1deg); }
+      40% { transform: translate(6px, -3px) rotate(1deg); }
+      60% { transform: translate(-4px, -2px) rotate(-0.5deg); }
+      80% { transform: translate(4px, 2px) rotate(0.5deg); }
+    }
+    .shake-active {
+      animation: shakeScreen 0.42s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
     @keyframes stampSlam {
-      0% { transform: scale(3.2) rotate(-25deg); opacity: 0; }
-      65% { transform: scale(0.92) rotate(-10deg); opacity: 1; }
-      82% { transform: scale(1.06) rotate(-14deg); }
-      100% { transform: scale(1) rotate(-12deg); opacity: 1; }
+      0% { transform: scale(2.8) rotate(-18deg); opacity: 0; }
+      70% { transform: scale(0.92) rotate(-8deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-10deg); opacity: 1; }
     }
-    .animate-stamp {
-      animation: stampSlam 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    /* 拆台警报剧烈震动 */
-    @keyframes alarmShake {
-      0%, 100% { transform: translateX(0) rotate(0deg); }
-      15% { transform: translateX(-8px) rotate(-1.5deg); }
-      30% { transform: translateX(8px) rotate(1.5deg); }
-      45% { transform: translateX(-7px) rotate(-1deg); }
-      60% { transform: translateX(7px) rotate(1deg); }
-      75% { transform: translateX(-4px); }
-    }
-    .animate-shake {
-      animation: alarmShake 0.48s ease-in-out;
-      border-color: #EF4444 !important;
-      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.35), 6px 6px 0px #EF4444 !important;
+    .stamp-slam {
+      animation: stampSlam 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
     }
 
-    /* 仪表盘指针卡死在负数区微微颤动 */
-    @keyframes needleJitter {
-      0%, 100% { transform: rotate(-68deg); }
-      50% { transform: rotate(-73deg); }
+    @keyframes revealPop {
+      0% { transform: translateY(16px) scale(0.96); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
     }
-    .needle-stuck {
-      transform-origin: 50% 85%;
-      animation: needleJitter 0.9s infinite ease-in-out;
+    .reveal-pop {
+      animation: revealPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* 实时弹幕飞行 */
-    @keyframes danmakuFly {
-      0% { transform: translateX(105vw); }
-      100% { transform: translateX(-120%); }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    .float-badge {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes danmakuMove {
+      0% { transform: translateX(100vw); }
+      100% { transform: translateX(-100%); }
     }
     .danmaku-item {
-      position: fixed;
+      position: absolute;
       white-space: nowrap;
-      z-index: 60;
+      animation: danmakuMove linear forwards;
       pointer-events: none;
-      animation: danmakuFly linear forwards;
     }
 
-    /* 撕毁权威纸片飞散 */
-    @keyframes paperTearLeft {
-      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
-      100% { transform: translate(-140px, 180px) rotate(-38deg); opacity: 0; }
-    }
-    @keyframes paperTearRight {
-      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
-      100% { transform: translate(140px, 180px) rotate(38deg); opacity: 0; }
-    }
-    .tear-left { animation: paperTearLeft 0.75s ease-in forwards; }
-    .tear-right { animation: paperTearRight 0.75s ease-in forwards; }
-
-    /* 自定义滚动条 */
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #FAF9F6; }
-    ::-webkit-scrollbar-thumb { background: #18181B; border-radius: 999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="theme-opening min-h-screen pb-28">
-  <!-- 礼花与粒子全屏画布 -->
+<body class="min-h-screen pb-32">
+  <!-- 全屏礼花画布 -->
   <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
-  <!-- 实时弹幕层 -->
-  <div id="danmakuLayer" class="fixed inset-0 pointer-events-none z-40 overflow-hidden"></div>
-
-  <!-- 顶部直播状态栏 + 常驻“客观公正指数：0%”仪表盘 -->
-  <header class="sticky top-0 z-30 bg-moonWhite/95 backdrop-blur-md border-b-4 border-inkBlack px-3 sm:px-6 py-3">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-      <!-- 左侧节目 Logo 与 LIVE 标识 -->
-      <div class="flex items-center gap-3">
-        <div class="bg-roseGold text-white font-black text-xs sm:text-sm px-3 py-1 rounded-full border-2 border-inkBlack shadow-neoSm flex items-center gap-1.5 animate-pulse">
-          <span class="w-2.5 h-2.5 rounded-full bg-acidGreen inline-block"></span>
-          LIVE · 草台班子直出
+  <!-- 顶部直播状态栏 + 三大流程菜单栏（已删掉直达奖池，将流程菜单置顶至此） -->
+  <header id="mainHeader" class="sticky top-0 z-40 bg-[#FAF3E3]/95 backdrop-blur-md border-b-4 border-inkBlack px-3 sm:px-6 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <!-- 保留月好蓝 #01c8d3 主Logo -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div class="bg-[#01C8D3] text-inkBlack font-display text-xl sm:text-3xl px-3.5 py-1.5 rounded-2xl border-3 border-inkBlack shadow-neoSm -rotate-1 flex items-center gap-1.5">
+          <span>🌙 月有引力</span>
+          <span class="text-xs sm:text-sm font-sans font-black bg-white text-inkBlack px-2 py-0.5 rounded-lg border border-inkBlack">月来月好</span>
         </div>
-        <div>
-          <h1 class="font-display text-xl sm:text-3xl tracking-wide text-inkBlack leading-none">
-            《月有引力》2026 年度颁奖大典
-          </h1>
-          <p class="text-[11px] sm:text-xs font-bold text-zinc-600 mt-1">
-            不权威 · 不公正 · 接受反驳但决不悔改 · 只颁给今年真正吸引到我们的东西
-          </p>
+        <div class="flex items-center gap-1.5 bg-[#FF4D8D] text-white text-xs sm:text-sm font-black px-3 py-1.5 rounded-full border-2 border-inkBlack">
+          <span class="w-2.5 h-2.5 rounded-full bg-white animate-ping"></span>
+          <span>LIVE · 接受反驳但决不悔改</span>
         </div>
-      </div>
-
-      <!-- 右侧：趣味仪表盘 + 音效开关 + 全屏直播按钮 -->
-      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
-        <!-- 常驻仪表盘：客观公正指数 0% -->
-        <div onclick="triggerGaugeJoke()" title="点击试图校准公正度（无效）"
-             class="cursor-pointer bg-amber-100 border-3 border-inkBlack rounded-2xl px-3 py-1.5 shadow-neoSm flex items-center gap-2.5 hover:bg-amber-200 transition">
-          <svg class="w-11 h-7 overflow-visible" viewBox="0 0 60 36">
-            <!-- 半圆表盘 -->
-            <path d="M 6 30 A 24 24 0 0 1 54 30" fill="none" stroke="#18181B" stroke-width="4" stroke-linecap="round"/>
-            <!-- 负数红色警戒区 -->
-            <path d="M 6 30 A 24 24 0 0 1 18 10" fill="none" stroke="#EF4444" stroke-width="5" stroke-linecap="round"/>
-            <!-- 卡死在负数区的指针 -->
-            <line x1="30" y1="30" x2="30" y2="9" stroke="#E11D48" stroke-width="3.2" stroke-linecap="round" class="needle-stuck"/>
-            <circle cx="30" cy="30" r="4" fill="#18181B"/>
-          </svg>
-          <div class="leading-tight">
-            <div class="text-[10px] font-black uppercase tracking-wider text-zinc-600">客观公正指数</div>
-            <div class="font-display text-base sm:text-lg text-roseGold">0% <span class="text-[10px] bg-inkBlack text-acidGreen px-1.5 py-0.5 rounded">指针已焊死</span></div>
-          </div>
-        </div>
-
-        <!-- 音效开关 -->
-        <button id="soundToggleBtn" onclick="toggleSound()" class="neo-btn bg-acidGreen text-inkBlack font-black text-xs sm:text-sm px-3 py-2 flex items-center gap-1.5">
-          <span id="soundIcon">🔊</span>
-          <span class="hidden sm:inline" id="soundLabel">音效已开</span>
-        </button>
-
-        <!-- 全屏投屏模式 -->
-        <button onclick="toggleFullscreen()" class="neo-btn bg-electricPurple text-white font-black text-xs sm:text-sm px-3 py-2 flex items-center gap-1.5">
-          <span>📺</span>
-          <span class="hidden md:inline">直播全屏</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- 自动保存状态与台本备份管理栏 -->
-    <div class="max-w-7xl mx-auto mt-2.5 pt-2 border-t-2 border-dashed border-inkBlack/20 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-2">
-        <span id="saveStatusBadge" class="bg-emerald-100 border-2 border-inkBlack text-emerald-900 font-black px-2.5 py-1 rounded-lg">
-          💾 修改已自动保存在浏览器本地
+        <span class="hidden xl:inline-flex items-center gap-1 bg-amber-100 text-inkBlack text-xs font-black px-3 py-1.5 rounded-full border-2 border-inkBlack">
+          📍 主会场：上海 · 分会场：长沙 / 广州…
         </span>
-        <span class="hidden md:inline text-zinc-500 font-bold">（刷新页面不丢失，建议直播前导出 JSON 备份防误清）</span>
       </div>
 
-      <div class="flex flex-wrap items-center gap-1.5">
-        <button onclick="prepareAllForLive()" class="neo-btn bg-amber-300 hover:bg-amber-400 text-inkBlack font-black px-2.5 py-1">
-          🎬 全部收起准备开播
+      <!-- 客观公正指数仪表盘 + 实用工具（回归暖橙/明黄配色） -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="bg-zinc-900 text-white px-3.5 py-1.5 rounded-2xl border-2 border-inkBlack flex items-center gap-2 shadow-neoSm">
+          <span class="text-xs sm:text-sm font-bold text-zinc-300 hidden md:inline">纯主观评价：</span>
+          <span class="font-display text-amber-300 text-lg sm:text-xl tracking-wider">0.00% 客观</span>
+          <span class="text-xs bg-[#FF6B35] text-white px-2 py-0.5 rounded-md font-black">非严肃分享</span>
+        </div>
+
+        <button onclick="toggleSound()" id="soundToggleBtn"
+                class="neo-btn bg-amber-300 hover:bg-amber-400 text-inkBlack font-black text-xs sm:text-sm px-3.5 py-2 flex items-center gap-1"
+                title="切换直播互动音效">
+          <span id="soundIcon">🔊</span>
+          <span class="hidden sm:inline">音效开</span>
         </button>
-        <button onclick="exportBackupJSON()" class="neo-btn bg-white hover:bg-zinc-100 text-inkBlack font-black px-2.5 py-1">
-          📤 导出台本备份 (JSON)
+
+        <button onclick="toggleFullscreenStage()"
+                class="neo-btn bg-white hover:bg-zinc-100 text-inkBlack font-black text-xs sm:text-sm px-3.5 py-2"
+                title="直播投屏全屏模式">
+          🖥️ <span class="hidden sm:inline">投屏</span>
         </button>
-        <label class="neo-btn bg-white hover:bg-zinc-100 text-inkBlack font-black px-2.5 py-1 cursor-pointer">
-          📥 导入恢复台本
-          <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
-        </label>
       </div>
     </div>
 
-    <!-- 三大核心模块导航栏 -->
-    <nav class="max-w-7xl mx-auto mt-3 pt-2.5 border-t-2 border-dashed border-inkBlack/30 flex items-center gap-2 overflow-x-auto pb-1">
+    <!-- 流程菜单栏移动到此处（替代原直达奖池） -->
+    <nav class="max-w-7xl mx-auto mt-2.5 pt-2.5 border-t-2 border-dashed border-inkBlack/25 flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1">
       <button onclick="switchModule('opening')" id="nav-opening"
-              class="nav-tab neo-btn bg-neonOrange text-white font-black text-xs sm:text-sm px-3.5 py-2 whitespace-nowrap">
-        1. 🎤 开场宣言 · 没有标准
+              class="nav-tab neo-btn bg-[#FF4D8D] text-white font-black text-sm sm:text-base px-4 py-2 whitespace-nowrap">
+        1. 🎤 开场宣言 & 主播阵容
       </button>
       <button onclick="switchModule('awards')" id="nav-awards"
-              class="nav-tab neo-btn bg-white text-inkBlack font-black text-xs sm:text-sm px-3.5 py-2 whitespace-nowrap">
+              class="nav-tab neo-btn bg-white text-inkBlack font-black text-sm sm:text-base px-4 py-2 whitespace-nowrap">
         2. 🏆 四大奖项池 · 现场颁奖台 (13奖)
       </button>
       <button onclick="switchModule('cert')" id="nav-cert"
-              class="nav-tab neo-btn bg-white text-inkBlack font-black text-xs sm:text-sm px-3.5 py-2 whitespace-nowrap">
+              class="nav-tab neo-btn bg-white text-inkBlack font-black text-sm sm:text-base px-4 py-2 whitespace-nowrap">
         3. 📜 结尾加冕 · 临时自创奖状
       </button>
     </nav>
-
-    <!-- 顶部常驻：四大奖项池快捷切换条（直播时一键跳转对应分类） -->
-    <div class="max-w-7xl mx-auto mt-2 pt-2 border-t-2 border-dashed border-inkBlack/20 flex flex-wrap items-center gap-2 overflow-x-auto pb-1">
-      <span class="text-[11px] font-black text-zinc-600 whitespace-nowrap">🏆 直达奖池分类：</span>
-      <button onclick="jumpToCategory('private')" id="top-cat-private"
-              class="top-cat-btn neo-btn bg-pink-200 hover:bg-pink-300 text-inkBlack font-black text-xs px-3 py-1.5 whitespace-nowrap">
-        💖 私心偏爱类 (3)
-      </button>
-      <button onclick="jumpToCategory('crazy')" id="top-cat-crazy"
-              class="top-cat-btn neo-btn bg-lime-200 hover:bg-lime-300 text-inkBlack font-black text-xs px-3 py-1.5 whitespace-nowrap">
-        🤪 上头发癫类 (4)
-      </button>
-      <button onclick="jumpToCategory('eyeroll')" id="top-cat-eyeroll"
-              class="top-cat-btn neo-btn bg-sky-200 hover:bg-sky-300 text-inkBlack font-black text-xs px-3 py-1.5 whitespace-nowrap">
-        🙄 翻白眼类 (3)
-      </button>
-      <button onclick="jumpToCategory('moon')" id="top-cat-moon"
-              class="top-cat-btn neo-btn bg-rose-200 hover:bg-rose-300 text-inkBlack font-black text-xs px-3 py-1.5 whitespace-nowrap">
-        🌙 月有引力冠名奖 (3)
-      </button>
-    </div>
   </header>
 
-  <!-- 主内容容器 -->
-  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-6 space-y-6">
-
-    <!-- ========================================================= -->
-    <!-- 全局常驻：【主播阵容控制台】（人数暂不确定，支持动态增减主播与修改名称） -->
-    <!-- ========================================================= -->
-    <section class="neo-card bg-white p-4 sm:p-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div class="flex items-center gap-2">
-          <span id="castCountBadge" class="bg-inkBlack text-acidGreen text-xs font-black px-2.5 py-1 rounded-lg">CAST · 当前 6 位主播</span>
-          <h2 class="font-display text-lg sm:text-xl text-inkBlack">🎙️ 现场颁奖主播配置台（人数可增减，点击名字可直接修改）</h2>
+  <!-- 置顶迷你折叠工具条（回归暖橙琥珀色调，紧凑小尺寸 + 右侧 ▼ 向下小箭头） -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-2.5">
+    <div class="border-2 border-inkBlack rounded-xl bg-amber-50/90 px-3 py-1.5 shadow-neoSm">
+      <div onclick="toggleBackupDrawer()" class="flex items-center justify-between gap-2 cursor-pointer select-none">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span id="saveStatusBadge" class="text-[11px] sm:text-xs font-black bg-emerald-200 text-emerald-950 border border-inkBlack px-2 py-0.5 rounded-full">
+            ✅ 已自动保存
+          </span>
+          <span class="text-[11px] sm:text-xs font-bold text-zinc-600">
+            台本记忆 & JSON 备份
+          </span>
         </div>
-        <div class="flex items-center gap-2">
-          <button onclick="addHost()" class="neo-btn bg-acidGreen hover:bg-lime-400 text-inkBlack text-xs font-black px-3 py-1.5">
-            ➕ 增加主播
-          </button>
-          <button onclick="toggleCastPanel()" id="toggleCastBtn" class="neo-btn bg-zinc-100 hover:bg-zinc-200 text-xs font-black px-3 py-1.5">
-            收起/展开阵容
-          </button>
-        </div>
+        <button type="button" id="backupToggleBtn"
+                aria-label="展开或收起台本工具"
+                class="bg-white hover:bg-amber-200 text-inkBlack border-2 border-inkBlack rounded-lg font-black text-xs px-2 py-0.5 flex items-center gap-1 shrink-0 transition">
+          <span id="backupToggleLabel" class="hidden sm:inline">展开</span>
+          <span id="backupArrowIcon" class="inline-block transition-transform duration-200 text-xs leading-none">▼</span>
+        </button>
       </div>
 
-      <div id="castGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-        <!-- 由 JS 动态渲染主播编辑卡片 -->
+      <!-- 默认隐藏的折叠内容区 -->
+      <div id="backupDrawerContent" class="hidden mt-2 pt-2 border-t border-dashed border-inkBlack/30 space-y-2">
+        <p class="text-xs font-bold text-zinc-700">
+          所有修改<strong>自动实时保存</strong>；录好后可存为本地快照，直播中随时一键恢复，无需重新导入文件：
+        </p>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="saveLocalSnapshot()" class="neo-btn bg-emerald-300 hover:bg-emerald-400 text-inkBlack font-black text-xs sm:text-sm px-3 py-1.5">
+            📌 存为当前台本快照
+          </button>
+          <button onclick="restoreLocalSnapshot()" id="restoreSnapshotBtn" class="neo-btn bg-amber-300 hover:bg-amber-400 text-inkBlack font-black text-xs sm:text-sm px-3 py-1.5">
+            ⏪ 一键恢复台本快照
+          </button>
+          <button onclick="collapseAllForLive()" class="neo-btn bg-white hover:bg-zinc-100 text-inkBlack font-black text-xs sm:text-sm px-3 py-1.5">
+            🎬 全部收起准备开播
+          </button>
+          <button onclick="exportBackupJSON()" class="neo-btn bg-white hover:bg-zinc-100 text-inkBlack font-black text-xs sm:text-sm px-3 py-1.5">
+            📤 导出文件(跨设备)
+          </button>
+          <label class="neo-btn bg-sky-200 hover:bg-sky-300 text-inkBlack font-black text-xs sm:text-sm px-3 py-1.5 cursor-pointer">
+            📥 导入文件
+            <input type="file" id="importJsonInput" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+          </label>
+        </div>
+        <div id="snapshotStatusText" class="text-[11px] font-bold text-zinc-600">
+          尚未手动创建快照（系统仍会自动保留最新修改；建议直播前点一次“📌 存为当前台本快照”锁定初始版本）
+        </div>
       </div>
-    </section>
+    </div>
+  </div>
+
+  <!-- 主舞台容器 -->
+  <main id="mainStage" class="max-w-7xl mx-auto px-3 sm:px-6 pt-3">
 
     <!-- ========================================================= -->
-    <!-- 模块 1：【开场宣言 · 没有标准】 -->
+    <!-- 模块 1：【开场宣言 & 主播阵容动态配置】 -->
     <!-- ========================================================= -->
     <section id="module-opening" class="space-y-6">
-      <div class="neo-card bg-white p-6 sm:p-10 relative overflow-hidden">
-        <!-- 装饰手绘贴纸 -->
-        <div class="hidden md:block absolute -top-3 right-8 bg-acidGreen border-3 border-inkBlack px-4 py-1 rounded-full font-display text-sm rotate-6 shadow-neoSm">
-          ✦ 2026 唯一指定草台盛典 ✦
+      <!-- 海报同款主欢迎视觉横幅（保留月好蓝徽标，其余回归暖奶油+玫粉/明黄海报配色） -->
+      <div class="neo-card bg-gradient-to-br from-[#FFF1F5] via-[#FFF6D6] to-[#FFE7D6] p-6 sm:p-9 relative overflow-hidden">
+        <!-- 右上角保留海报同款“月来月好 BETTER PERIOD”月好蓝 #01c8d3 徽标 -->
+        <div class="hidden sm:flex flex-col items-center justify-center absolute top-6 right-6 bg-[#01C8D3] text-inkBlack px-4 py-2.5 rounded-2xl border-3 border-inkBlack shadow-neoSm float-badge">
+          <span class="font-display text-xl tracking-wider">🌙 月来月好</span>
+          <span class="text-[11px] font-black tracking-widest uppercase">BETTER PERIOD</span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-7 space-y-5">
-            <div class="inline-flex items-center gap-2 bg-electricPurple text-white font-black text-xs px-3 py-1.5 rounded-lg border-2 border-inkBlack -rotate-1">
-              <span>📢 典礼第一条铁律</span>
-            </div>
-            <h2 class="font-display text-3xl sm:text-5xl text-inkBlack leading-tight">
-              本典礼的评奖标准是：<br />
-              <span class="inline-block bg-neonOrange text-white px-3 py-1 mt-2 border-3 border-inkBlack rounded-xl shadow-neoSm rotate-1">
-                “ 没 有 标 准 ！ ”
-              </span>
-            </h2>
-            <p class="text-base sm:text-lg font-bold text-zinc-700 leading-relaxed">
-              不看豆瓣评分、不看票房体量、不迎合任何主流榜单。只要今年有一瞬间击中过我们的多巴胺、让我们在深夜狂笑或翻出白眼，它就配得上一座《月有引力》纯手工贴纸奖杯！
-            </p>
-
-            <!-- 双仪式感交互按钮 -->
-            <div class="flex flex-wrap gap-4 pt-2">
-              <button onclick="handleTearAuthority()" class="neo-btn bg-roseGold hover:bg-rose-600 text-white font-display text-lg sm:text-xl px-6 py-3.5 flex items-center gap-2">
-                <span>📄💥</span>
-                <span>撕毁权威认证</span>
-              </button>
-              <button onclick="handleStampOpening()" class="neo-btn bg-acidGreen hover:bg-lime-400 text-inkBlack font-display text-lg sm:text-xl px-6 py-3.5 flex items-center gap-2">
-                <span>🔨 stamped</span>
-                <span>盖章：接受反驳 · 决不悔改</span>
-              </button>
-            </div>
+        <div class="max-w-4xl space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- 保留月好蓝标签 -->
+            <span class="bg-[#01C8D3] text-inkBlack font-black text-xs sm:text-sm px-3.5 py-1 rounded-full border-2 border-inkBlack">
+              月有引力 · 2026年度颁奖典礼
+            </span>
+            <span class="bg-amber-300 text-inkBlack font-black text-xs sm:text-sm px-3 py-1 rounded-full border-2 border-inkBlack">
+              Our Story · 纯主观评价非严肃分享
+            </span>
           </div>
 
-          <!-- 右侧互动仪式舞台 -->
-          <div class="lg:col-span-5">
-            <div id="openingStage" class="relative min-h-[290px] bg-amber-50 border-3 border-dashed border-inkBlack rounded-2xl p-6 flex flex-col items-center justify-center text-center overflow-hidden">
-              <!-- 待撕毁的“权威认证”证书 -->
-              <div id="authorityPaper" class="w-full max-w-xs bg-white border-3 border-inkBlack rounded-xl p-5 shadow-neo relative transition-all">
-                <div class="text-xs font-black text-zinc-400 tracking-widest">OFFICIAL AUTHORITY</div>
-                <div class="font-display text-2xl text-inkBlack mt-1">《年度客观权威评奖准则》</div>
-                <div class="my-3 border-t-2 border-zinc-200 text-left text-xs text-zinc-500 space-y-1 font-medium">
-                  <p>1. 必须端水，每位主播人人有份</p>
-                  <p>2. 必须高级，不能上头发癫</p>
-                  <p>3. 接受批评，深刻检讨悔改</p>
-                </div>
-                <div id="openingCastBadges" class="flex flex-wrap justify-center gap-1 my-2">
-                  <!-- 动态显示在场主播拒绝签字徽章 -->
-                </div>
-                <div class="inline-block border-2 border-zinc-400 text-zinc-400 text-xs font-black px-2 py-0.5 rounded">
-                  待执行中...
-                </div>
-              </div>
+          <h1 class="font-display text-3xl sm:text-5xl md:text-6xl text-inkBlack leading-tight">
+            欢迎大家来到首届<br class="sm:hidden" />
+            月<span class="inline-block bg-amber-300 text-inkBlack px-2.5 py-0.5 mx-1 rounded-xl border-3 border-inkBlack shadow-neoSm -rotate-2">「好」</span><span class="inline-block bg-[#FF4D8D] text-white px-2.5 py-0.5 mx-1 rounded-xl border-3 border-inkBlack shadow-neoSm rotate-2">「坏」</span>东西颁奖大典！
+          </h1>
 
-              <!-- 盖章后砸下的巨型红印章 -->
-              <div id="openingBigStamp" class="hidden absolute inset-0 flex items-center justify-center pointer-events-none z-20">
-                <div class="border-8 border-roseGold bg-white/95 text-roseGold font-display text-2xl sm:text-3xl px-6 py-4 rounded-2xl shadow-neoLg -rotate-12 text-center">
-                  <div>接受反驳 · 决不悔改</div>
-                  <div id="openingStampSign" class="text-xs font-sans font-black tracking-wider mt-1.5 text-inkBlack">
-                    2026 《月有引力》全体主播硬气认证
+          <p class="text-base sm:text-xl font-black text-zinc-800 leading-relaxed">
+            不权威、不公正、<span class="bg-amber-200 px-2.5 py-0.5 rounded-lg border-2 border-inkBlack">接受反驳但决不悔改</span>，只颁给今年真正吸引到我们的东西！
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1 text-xs sm:text-sm font-black text-zinc-800">
+            <span class="bg-white/90 px-3 py-1.5 rounded-xl border-2 border-inkBlack">📍 主会场：上海</span>
+            <span class="bg-white/90 px-3 py-1.5 rounded-xl border-2 border-inkBlack">📡 分会场：长沙 · 广州 · 云端连线</span>
+            <span class="sm:hidden bg-[#01C8D3] text-inkBlack px-3 py-1.5 rounded-xl border-2 border-inkBlack">🌙 月来月好 BETTER PERIOD</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 动态主播阵容配置面板 -->
+      <div class="neo-card bg-white p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <span class="bg-[#FF6B35] text-white text-xs sm:text-sm font-black px-3 py-1 rounded-lg">HOST ROSTER · 人数动态可调</span>
+            <h2 class="font-display text-2xl sm:text-4xl text-inkBlack mt-2">
+              🎙️ 本场颁奖主播阵容（当前 <span id="hostCountBadge" class="text-[#FF4D8D] underline">6</span> 位）
+            </h2>
+            <p class="text-sm sm:text-base font-bold text-zinc-600 mt-1">
+              随时增减主播人数，修改名字与 Emoji 后全局同步且自动保存！
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="addNewHost()" class="neo-btn bg-acidGreen hover:bg-lime-400 text-inkBlack font-black text-sm sm:text-base px-4 py-2.5">
+              ➕ 增加一位主播
+            </button>
+            <button onclick="resetDefaultHosts()" class="neo-btn bg-zinc-100 hover:bg-zinc-200 text-inkBlack font-black text-sm sm:text-base px-3.5 py-2.5">
+              🔄 恢复默认
+            </button>
+          </div>
+        </div>
+
+        <div id="hostsConfigGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- 由 JS 动态渲染主播卡片 -->
+        </div>
+      </div>
+
+      <!-- 开场宣言仪式区 -->
+      <div class="neo-card bg-gradient-to-br from-[#FFF4CC] via-[#FFE4EE] to-[#E0F2FE] p-6 sm:p-8 relative overflow-hidden">
+        <div class="max-w-3xl space-y-3">
+          <span class="inline-block bg-inkBlack text-amber-300 font-black text-xs sm:text-sm px-3.5 py-1 rounded-lg tracking-widest">
+            OPENING RITUAL · 评奖宣言
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl text-inkBlack leading-tight">
+            本典礼唯一评奖标准就是——<span class="bg-acidGreen px-2.5 py-0.5 rounded-lg border-2 border-inkBlack">没有标准！</span>
+          </h2>
+          <p class="text-base sm:text-lg font-bold text-zinc-800 leading-relaxed">
+            无论是惊艳到你的「好」东西，还是离谱到让人翻白眼的「坏」东西，今晚统统由主播主观拍板！
+          </p>
+        </div>
+
+        <!-- 互动仪式卡片区 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+          <div class="neo-card bg-white p-5 sm:p-6 relative">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs sm:text-sm font-black bg-zinc-200 px-3 py-1 rounded-lg">仪式 STEP 01</span>
+              <span class="text-xs sm:text-sm font-bold text-zinc-500">点击撕毁权威</span>
+            </div>
+            <div id="authorityCard" class="border-3 border-dashed border-zinc-400 rounded-2xl p-5 text-center transition-all duration-300">
+              <div class="text-4xl mb-2">🏛️📜</div>
+              <h3 class="font-display text-2xl sm:text-3xl text-zinc-700" id="authorityTitle">“客观权威专业评审认证”</h3>
+              <p class="text-sm text-zinc-500 mt-1.5" id="authoritySub">本奖项严格遵循大众审美与行业规范……（才怪）</p>
+            </div>
+            <button onclick="tearAuthority()" id="tearBtn"
+                    class="mt-4 w-full neo-btn bg-red-500 hover:bg-red-600 text-white font-display text-xl py-3">
+              🖍️ 马克笔划掉！撕毁权威认证
+            </button>
+          </div>
+
+          <div class="neo-card bg-white p-5 sm:p-6 relative flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs sm:text-sm font-black bg-[#FF4D8D] text-white px-3 py-1 rounded-lg">仪式 STEP 02</span>
+                <span class="text-xs sm:text-sm font-bold text-zinc-500">点击砸下最高准则</span>
+              </div>
+              <div class="bg-amber-50 border-3 border-inkBlack rounded-2xl p-5 text-center relative overflow-hidden min-h-[136px] flex flex-col items-center justify-center">
+                <p class="font-display text-2xl sm:text-3xl text-inkBlack">
+                  接受反驳 · <span class="text-[#FF4D8D]">决不悔改</span>
+                </p>
+                <p class="text-sm font-bold text-zinc-600 mt-1.5">所有争议概不退换，想反驳请去评论区</p>
+                <div id="openingStamp" class="hidden absolute inset-0 flex items-center justify-center bg-white/80 backdrop-blur-[1px]">
+                  <div class="border-4 border-red-600 text-red-600 font-display text-3xl sm:text-4xl px-5 py-2 rounded-xl -rotate-12 bg-white shadow-neo">
+                    驳回无效 · 决不悔改！
                   </div>
                 </div>
               </div>
             </div>
+            <button onclick="slamOpeningStamp()"
+                    class="mt-4 w-full neo-btn bg-acidGreen hover:bg-lime-400 text-inkBlack font-display text-xl py-3">
+              🔨 砸下“决不悔改”官方大印
+            </button>
           </div>
         </div>
-      </div>
 
-      <!-- 节目三步玩法速览卡 -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="neo-card bg-pink-100 p-4">
-          <div class="font-display text-lg text-electricPurple">STEP 01 · 逐条揭晓提名</div>
-          <p class="text-xs font-bold text-zinc-700 mt-1">直播前预先录入颁奖对象与理由，现场点一次揭晓一条，拉满开奖悬念。</p>
-        </div>
-        <div class="neo-card bg-lime-100 p-4">
-          <div class="font-display text-lg text-inkBlack">STEP 02 · 互相拆台</div>
-          <p class="text-xs font-bold text-zinc-700 mt-1">一键触发警报拆台！但被拆台方拥有“驳回无效”最高豁免权。</p>
-        </div>
-        <div class="neo-card bg-rose-100 p-4">
-          <div class="font-display text-lg text-roseGold">STEP 03 · 自创加冕</div>
-          <p class="text-xs font-bold text-zinc-700 mt-1">支持单人或多位主播联合署名，颁给任何人、物件或今天的自己！</p>
+        <!-- 快捷进入颁奖台 -->
+        <div class="mt-8 pt-6 border-t-3 border-inkBlack flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap gap-2 text-xs sm:text-sm font-black">
+            <span class="bg-white px-3 py-1.5 rounded-lg border-2 border-inkBlack">1. 开场宣言</span>
+            <span>➔</span>
+            <span class="bg-white px-3 py-1.5 rounded-lg border-2 border-inkBlack">2. 逐条揭晓主播与奖项</span>
+            <span>➔</span>
+            <span class="bg-white px-3 py-1.5 rounded-lg border-2 border-inkBlack">3. 结尾临时自创奖</span>
+          </div>
+          <button onclick="switchModule('awards')"
+                  class="neo-btn bg-[#FF4D8D] hover:bg-pink-600 text-white font-display text-xl sm:text-2xl px-6 py-3.5">
+            🚀 正式开启第一轮颁奖 ➔
+          </button>
         </div>
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- 模块 2：【四大奖项池 · 现场颁奖台 (13个奖项)】 -->
+    <!-- 模块 2：【四大奖项池 · 现场颁奖台 (四大奖池在颁奖页面内吸顶置顶)】 -->
     <!-- ========================================================= -->
     <section id="module-awards" class="hidden space-y-6">
-      <!-- 板块切换 Tab 栏 -->
-      <div class="neo-card bg-white p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="flex flex-wrap gap-2" id="categoryTabs">
+      <!-- 颁奖页面内：四大奖池分类切换置顶吸顶栏（紧贴顶部导航栏下方） -->
+      <div id="stickyAwardsBar" class="sticky top-[116px] sm:top-[124px] z-30 neo-card bg-white/95 backdrop-blur-md p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0" id="categoryTabs">
           <button onclick="selectCategory('private')" id="cat-private"
-                  class="cat-btn neo-btn bg-pink-400 text-inkBlack font-black text-xs sm:text-sm px-4 py-2.5">
+                  class="cat-btn neo-btn bg-pink-400 text-inkBlack font-black text-sm sm:text-base px-4 py-2 whitespace-nowrap">
             💖 私心偏爱类 (3)
           </button>
           <button onclick="selectCategory('crazy')" id="cat-crazy"
-                  class="cat-btn neo-btn bg-white text-inkBlack font-black text-xs sm:text-sm px-4 py-2.5">
+                  class="cat-btn neo-btn bg-white text-inkBlack font-black text-sm sm:text-base px-4 py-2 whitespace-nowrap">
             🤪 上头发癫类 (4)
           </button>
           <button onclick="selectCategory('eyeroll')" id="cat-eyeroll"
-                  class="cat-btn neo-btn bg-white text-inkBlack font-black text-xs sm:text-sm px-4 py-2.5">
+                  class="cat-btn neo-btn bg-white text-inkBlack font-black text-sm sm:text-base px-4 py-2 whitespace-nowrap">
             🙄 翻白眼类 (3)
           </button>
           <button onclick="selectCategory('moon')" id="cat-moon"
-                  class="cat-btn neo-btn bg-white text-inkBlack font-black text-xs sm:text-sm px-4 py-2.5">
+                  class="cat-btn neo-btn bg-white text-inkBlack font-black text-sm sm:text-base px-4 py-2 whitespace-nowrap">
             🌙 月有引力冠名奖 (3)
           </button>
         </div>
 
-        <div class="flex items-center gap-2 text-xs font-bold">
+        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
           <span id="awardProgressBadge" class="bg-inkBlack text-acidGreen px-3 py-1.5 rounded-xl">
             已颁出：0 / 13 奖
           </span>
+          <button onclick="addCustomAward()" class="neo-btn bg-acidGreen hover:bg-lime-400 text-inkBlack font-black px-3.5 py-1.5">
+            ➕ 新增自定义奖项
+          </button>
           <button onclick="resetAllAwardsData()" class="neo-btn bg-zinc-100 hover:bg-zinc-200 text-zinc-700 px-3 py-1.5">
-            清空并重置占位
+            重置默认
           </button>
         </div>
       </div>
 
       <!-- 当前板块横幅说明 -->
-      <div id="categoryBanner" class="neo-card bg-gradient-to-r from-pink-200 via-purple-200 to-fuchsia-200 p-5 flex flex-wrap items-center justify-between gap-4">
+      <div id="categoryBanner" class="neo-card bg-gradient-to-r from-pink-200 via-purple-200 to-fuchsia-200 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span id="catTag" class="bg-inkBlack text-white text-xs font-black px-2.5 py-1 rounded-md">CHAPTER 01</span>
-          <h2 id="catTitle" class="font-display text-2xl sm:text-3xl text-inkBlack mt-1.5">私心偏爱类 · 粉紫柔光时刻</h2>
-          <p id="catDesc" class="text-xs sm:text-sm font-bold text-zinc-800 mt-1">哪怕全世界都不懂，我的审美我做主，圈地自萌怎么了！</p>
+          <span id="catTag" class="bg-inkBlack text-white text-xs sm:text-sm font-black px-3 py-1 rounded-md">CHAPTER 01</span>
+          <h2 id="catTitle" class="font-display text-3xl sm:text-4xl text-inkBlack mt-2">私心偏爱类 · 粉紫柔光时刻</h2>
+          <p id="catDesc" class="text-sm sm:text-base font-bold text-zinc-800 mt-1.5">哪怕全世界都不懂，我的审美我做主，圈地自萌就是最快乐的！</p>
         </div>
-        <div id="catSticker" class="font-display text-lg bg-white border-3 border-inkBlack px-4 py-2 rounded-2xl shadow-neoSm rotate-2">
-          ✨ 真香警告 · 滤镜拉满 ✨
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="addCustomAward()" class="neo-btn bg-white hover:bg-amber-50 text-inkBlack font-display text-base sm:text-lg px-4 py-2.5">
+            ✨ + 给本类加一个新奖
+          </button>
+          <div id="catSticker" class="font-display text-lg sm:text-xl bg-white border-3 border-inkBlack px-4 py-2 rounded-2xl shadow-neoSm rotate-2">
+            ✨ 真香警告 · 滤镜拉满 ✨
+          </div>
         </div>
       </div>
 
@@ -441,126 +463,116 @@
     <!-- 模块 3：【结尾加冕 · 临时自创奖状生成器】 -->
     <!-- ========================================================= -->
     <section id="module-cert" class="hidden space-y-6">
+      <div class="neo-card bg-gradient-to-r from-rose-200 via-amber-100 to-blue-200 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="bg-[#2563EB] text-white text-xs sm:text-sm font-black px-3 py-1 rounded-md">FINALE · FREE AWARD</span>
+          <h2 class="font-display text-3xl sm:text-4xl text-inkBlack mt-2">结尾加冕 · 临时自创奖状生成器</h2>
+          <p class="text-sm sm:text-base font-bold text-zinc-700 mt-1">现场临时编一个奖，颁给搭档、剪辑师、猫猫、某杯奶茶，或者今天的自己！</p>
+        </div>
+        <button onclick="fireConfetti(120)" class="neo-btn bg-[#FF5A36] text-white font-display text-xl px-5 py-3">
+          🎉 满屏礼花庆祝！
+        </button>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <!-- 左侧表单配置 -->
         <div class="lg:col-span-5 neo-card bg-white p-5 sm:p-6 space-y-4">
-          <div class="inline-block bg-neonOrange text-white text-xs font-black px-2.5 py-1 rounded-md">FINAL CORONATION</div>
-          <h2 class="font-display text-2xl sm:text-3xl text-inkBlack">📜 临时自创奖状生成器</h2>
-          <p class="text-xs font-bold text-zinc-600">结尾环节：每人现场临时发明一个奖，颁给搭档、幕后、某个离谱物件，或今天的自己！</p>
+          <h3 class="font-display text-2xl text-inkBlack border-b-2 border-inkBlack pb-2">✍️ 现场填词台</h3>
 
-          <div class="space-y-3">
+          <div>
+            <label class="block text-sm font-black text-zinc-700 mb-1.5">1. 自创奖项名称</label>
+            <input type="text" id="certAwardName" value="年度“虽然没睡醒但依然很美”奖"
+                   oninput="updateCertPreview()"
+                   class="w-full border-3 border-inkBlack rounded-xl px-3.5 py-2.5 font-bold text-base focus:outline-none focus:bg-amber-50" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-black text-zinc-700 mb-1.5">2. 获奖对象（人 / 物 / 自己）</label>
+            <input type="text" id="certWinner" value="此时此刻还在录播的我们自己"
+                   oninput="updateCertPreview()"
+                   class="w-full border-3 border-inkBlack rounded-xl px-3.5 py-2.5 font-bold text-base focus:outline-none focus:bg-amber-50" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-black text-zinc-700 mb-1.5">3. 离谱但真诚的颁奖词</label>
+            <textarea id="certReason" rows="3" oninput="updateCertPreview()"
+                      class="w-full border-3 border-inkBlack rounded-xl px-3.5 py-2.5 font-bold text-base focus:outline-none focus:bg-amber-50">鉴于你在2026年无数次想躺平却又爬起来搞创作，特发此状，以资鼓励，本奖解释权归《月有引力》所有！</textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-black text-zinc-700 mb-1.5">4. 署名联合颁奖主播</label>
+            <input type="text" id="certSigners" value=""
+                   oninput="updateCertPreview()"
+                   class="w-full border-3 border-inkBlack rounded-xl px-3.5 py-2.5 font-bold text-base focus:outline-none focus:bg-amber-50" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-black mb-1">🏆 自创奖项名称</label>
-              <input id="certAwardName" type="text" value="2026 年度熬夜冲浪依然气色红润冠军奖" oninput="updateCertPreview()"
-                     class="w-full border-3 border-inkBlack rounded-xl px-3 py-2 font-bold text-sm" />
+              <label class="block text-sm font-black text-zinc-700 mb-1.5">奖状底色</label>
+              <select id="certTheme" onchange="updateCertPreview()"
+                      class="w-full border-3 border-inkBlack rounded-xl px-3 py-2.5 font-bold text-sm bg-white">
+                <option value="moon">🌙 月光玫瑰金</option>
+                <option value="orange">🍊 活力暖橙</option>
+                <option value="acid">🍏 荧光发癫绿</option>
+                <option value="purple">🔮 电光幻紫</option>
+              </select>
             </div>
-
             <div>
-              <label class="block text-xs font-black mb-1">👑 获奖人 / 获奖物件（可填自己）</label>
-              <input id="certWinner" type="text" value="今天依然元气满满的我自己" oninput="updateCertPreview()"
-                     class="w-full border-3 border-inkBlack rounded-xl px-3 py-2 font-bold text-sm" />
-            </div>
-
-            <div>
-              <label class="block text-xs font-black mb-1">📝 硬核颁奖词</label>
-              <textarea id="certReason" rows="2" oninput="updateCertPreview()"
-                        class="w-full border-3 border-inkBlack rounded-xl px-3 py-2 font-bold text-sm">鉴于你在 2026 年无数个深夜里坚持刷梗、吃电子榨菜且决不悔改，特发此证，以资鼓励！</textarea>
-            </div>
-
-            <div class="grid grid-cols-1 gap-3">
-              <div>
-                <div class="flex items-center justify-between mb-1">
-                  <label class="text-xs font-black">✍️ 颁奖人署名（支持单选或多选联合颁发）</label>
-                  <button type="button" onclick="selectAllCertPresenters()" class="text-[11px] font-black text-electricPurple underline">
-                    在场全员联合颁发
-                  </button>
-                </div>
-                <!-- 主播快捷勾选胶囊 -->
-                <div id="certHostCheckboxes" class="flex flex-wrap gap-1.5 mb-2">
-                  <!-- JS 动态渲染主播勾选按钮 -->
-                </div>
-                <input id="certPresenter" type="text" value="《月有引力》主播1" oninput="updateCertPreview()"
-                       class="w-full border-3 border-inkBlack rounded-xl px-3 py-2 font-bold text-sm" />
+              <label class="block text-sm font-black text-zinc-700 mb-1.5">装饰贴纸</label>
+              <div class="flex gap-1.5">
+                <button onclick="setCertSticker('👑')" class="neo-btn bg-amber-100 px-3 py-2 text-lg">👑</button>
+                <button onclick="setCertSticker('🌙')" class="neo-btn bg-amber-100 px-3 py-2 text-lg">🌙</button>
+                <button onclick="setCertSticker('🔥')" class="neo-btn bg-amber-100 px-3 py-2 text-lg">🔥</button>
+                <button onclick="setCertSticker('💖')" class="neo-btn bg-amber-100 px-3 py-2 text-lg">💖</button>
               </div>
-              <div>
-                <label class="block text-xs font-black mb-1">🎨 奖状主题色</label>
-                <select id="certTheme" onchange="updateCertPreview()"
-                        class="w-full border-3 border-inkBlack rounded-xl px-3 py-2 font-bold text-sm bg-white">
-                  <option value="rose">月光玫瑰金</option>
-                  <option value="purple">电光梦幻紫</option>
-                  <option value="green">荧光发癫绿</option>
-                  <option value="orange">暖橙多巴胺</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-black mb-1">✨ 选择专属手绘贴纸</label>
-              <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="setCertSticker('🌙 偏心认证')" class="neo-btn bg-pink-100 text-xs font-black px-3 py-1.5">🌙 偏心认证</button>
-                <button type="button" onclick="setCertSticker('🔥 嘴硬王者')" class="neo-btn bg-orange-100 text-xs font-black px-3 py-1.5">🔥 嘴硬王者</button>
-                <button type="button" onclick="setCertSticker('💅 姐姐最飒')" class="neo-btn bg-purple-100 text-xs font-black px-3 py-1.5">💅 姐姐最飒</button>
-                <button type="button" onclick="setCertSticker('🥬 电子榨菜')" class="neo-btn bg-lime-100 text-xs font-black px-3 py-1.5">🥬 电子榨菜</button>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-3 pt-2">
-              <button onclick="celebrateCert()" class="neo-btn bg-acidGreen text-inkBlack font-display text-base px-5 py-2.5 flex-1">
-                🎉 满屏礼花颁出！
-              </button>
-              <button onclick="downloadCertPNG()" class="neo-btn bg-electricPurple text-white font-display text-base px-5 py-2.5 flex-1">
-                📥 导出高清奖状图
-              </button>
             </div>
           </div>
+
+          <button onclick="downloadCertImage()"
+                  class="w-full neo-btn bg-inkBlack hover:bg-zinc-800 text-acidGreen font-display text-xl py-3.5">
+            📥 导出高清奖状图 (PNG)
+          </button>
         </div>
 
-        <!-- 右侧实时奖状预览舞台 -->
+        <!-- 右侧实时手绘风奖状预览 -->
         <div class="lg:col-span-7">
-          <div id="certPreviewCard" class="neo-card bg-gradient-to-br from-rose-100 via-moonWhite to-amber-100 p-6 sm:p-10 relative overflow-hidden">
-            <!-- 四角手绘装饰 -->
-            <div class="border-4 border-dashed border-inkBlack rounded-2xl p-6 sm:p-8 bg-white/90 relative">
-              <div id="certStickerBadge" class="absolute -top-4 -right-3 bg-neonOrange text-white font-display text-base sm:text-lg px-4 py-1.5 rounded-full border-3 border-inkBlack shadow-neoSm rotate-6">
-                🌙 偏心认证
-              </div>
+          <div id="certPreviewBox"
+               class="neo-card bg-gradient-to-br from-rose-100 via-amber-50 to-orange-100 p-6 sm:p-10 relative overflow-hidden border-4 border-inkBlack">
+            <div class="border-4 border-dashed border-inkBlack rounded-2xl p-6 sm:p-8 bg-white/85 backdrop-blur-sm relative">
+              <div id="certStickerBadge" class="absolute -top-5 -right-4 text-4xl sm:text-5xl rotate-12 select-none">👑</div>
 
               <div class="text-center space-y-2">
-                <div class="inline-block bg-inkBlack text-acidGreen text-xs font-black px-3 py-1 rounded-full tracking-widest">
-                  MOON GRAVITY AWARDS 2026
-                </div>
-                <h3 class="font-display text-3xl sm:text-4xl text-inkBlack">《月有引力》年度荣誉奖状</h3>
-                <p class="text-xs font-bold text-zinc-500">不权威 · 不公正 · 接受反驳但决不悔改</p>
+                <span class="inline-block bg-[#2563EB] text-white text-xs sm:text-sm font-black px-3.5 py-1 rounded-full tracking-widest">
+                  《月有引力》2026 年度颁奖大典
+                </span>
+                <h2 class="font-display text-4xl sm:text-5xl text-inkBlack tracking-wider pt-1">荣誉奖状</h2>
+                <p class="text-xs sm:text-sm font-black text-zinc-500">CERTIFICATE OF ABSOLUTE BIAS</p>
               </div>
 
-              <div class="my-6 space-y-4 text-center">
-                <div class="text-sm font-bold text-zinc-600">兹将本年度至高无上的</div>
-                <div id="previewAwardName" class="inline-block bg-roseGold text-white font-display text-xl sm:text-3xl px-5 py-2 rounded-xl border-3 border-inkBlack shadow-neoSm -rotate-1">
-                  2026 年度熬夜冲浪依然气色红润冠军奖
+              <div class="mt-6 space-y-4 text-left">
+                <div class="text-lg sm:text-xl font-black">
+                  兹授予：<span id="prevWinner" class="text-[#FF5A36] underline decoration-4 underline-offset-4 text-2xl sm:text-3xl">此时此刻还在录播的我们自己</span>
                 </div>
-                <div class="text-sm font-bold text-zinc-600 pt-1">正式颁予：</div>
-                <div id="previewWinner" class="font-display text-2xl sm:text-4xl text-electricPurple underline decoration-wavy decoration-neonOrange underline-offset-8">
-                  今天依然元气满满的我自己
+
+                <div class="bg-amber-100/90 border-3 border-inkBlack rounded-2xl p-4 sm:p-5 text-center">
+                  <div class="text-xs sm:text-sm font-black text-zinc-600 mb-1">荣获本年度《月有引力》特别颁发之</div>
+                  <div id="prevAwardName" class="font-display text-2xl sm:text-4xl text-[#2563EB]">
+                    年度“虽然没睡醒但依然很美”奖
+                  </div>
                 </div>
-                <p id="previewReason" class="max-w-lg mx-auto text-xs sm:text-sm font-bold text-zinc-700 bg-zinc-100 border-2 border-inkBlack rounded-xl p-4 leading-relaxed mt-4">
-                  鉴于你在 2026 年无数个深夜里坚持刷梗、吃电子榨菜且决不悔改，特发此证，以资鼓励！
+
+                <p id="prevReason" class="text-base sm:text-lg font-bold text-zinc-800 leading-relaxed bg-white p-4 sm:p-5 rounded-2xl border-2 border-inkBlack">
+                  鉴于你在2026年无数次想躺平却又爬起来搞创作，特发此状，以资鼓励，本奖解释权归《月有引力》所有！
                 </p>
               </div>
 
-              <div class="pt-4 border-t-2 border-dashed border-inkBlack/30 flex items-end justify-between text-xs font-black">
-                <div>
-                  <div class="text-zinc-400">颁奖日期</div>
-                  <div>2026 年 12 月 · 直播现场</div>
+              <div class="mt-8 pt-4 flex flex-wrap items-end justify-between gap-4">
+                <div class="text-sm font-bold text-zinc-600 space-y-1">
+                  <div id="prevSignersLine">联合颁奖人：6位主播联合认证</div>
+                  <div>日期：2026 年度收官夜 · 概不退换</div>
                 </div>
-                <div class="text-right">
-                  <div class="text-zinc-400">首席偏心官</div>
-                  <div id="previewPresenter" class="text-base font-display text-inkBlack">《月有引力》主播1</div>
-                </div>
-              </div>
-
-              <!-- 底部红印章 -->
-              <div class="mt-4 flex justify-center">
-                <div class="border-4 border-roseGold text-roseGold font-display text-sm px-4 py-1 rounded-lg -rotate-3 opacity-90">
-                  ★ 概不退换 · 最终解释权归本台所有 ★
+                <div class="border-4 border-red-600 text-red-600 font-display text-xl px-4 py-1.5 rounded-xl -rotate-6 bg-white shadow-neoSm">
+                  月有引力 · 决不悔改章
                 </div>
               </div>
             </div>
@@ -568,1211 +580,1290 @@
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- 底部常驻：一键发送实时弹幕吐槽栏 -->
-  <footer class="fixed bottom-0 inset-x-0 z-30 bg-inkBlack text-white border-t-4 border-acidGreen px-3 sm:px-6 py-2.5">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center gap-2">
-      <!-- 快捷预设弹幕 -->
-      <div class="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
-        <span class="text-[11px] font-black text-acidGreen whitespace-nowrap">💬 快捷吐槽：</span>
-        <button onclick="sendDanmaku('死鸭子嘴硬！🦆', '#FF6B2B')" class="bg-zinc-800 hover:bg-neonOrange text-white text-xs font-bold px-2.5 py-1 rounded-full border border-zinc-600 whitespace-nowrap transition">死鸭子嘴硬！</button>
-        <button onclick="sendDanmaku('太真实了哈哈哈哈😂', '#A3E635')" class="bg-zinc-800 hover:bg-acidGreen hover:text-inkBlack text-white text-xs font-bold px-2.5 py-1 rounded-full border border-zinc-600 whitespace-nowrap transition">太真实了</button>
-        <button onclick="sendDanmaku('姐姐好美！无条件支持💖', '#F472B6')" class="bg-zinc-800 hover:bg-pink-500 text-white text-xs font-bold px-2.5 py-1 rounded-full border border-zinc-600 whitespace-nowrap transition">姐姐好美</button>
-        <button onclick="sendDanmaku('都2026了大可不必🙄', '#60A5FA')" class="bg-zinc-800 hover:bg-blue-500 text-white text-xs font-bold px-2.5 py-1 rounded-full border border-zinc-600 whitespace-nowrap transition">大可不必！</button>
-        <button onclick="sendDanmaku('驳回无效！决不悔改🔨', '#E11D48')" class="bg-zinc-800 hover:bg-roseGold text-white text-xs font-bold px-2.5 py-1 rounded-full border border-zinc-600 whitespace-nowrap transition">驳回无效！</button>
+  <!-- 实时弹幕飞行层 -->
+  <div id="danmakuLayer" class="fixed inset-x-0 top-28 h-48 pointer-events-none z-30 overflow-hidden"></div>
+
+  <!-- 底部常驻：直播弹幕发射条 & 快捷吐槽贴纸 -->
+  <footer class="fixed bottom-0 inset-x-0 z-40 bg-inkBlack text-white border-t-4 border-acidGreen px-3 sm:px-6 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full sm:max-w-xl">
+        <span class="text-xs sm:text-sm font-black text-acidGreen whitespace-nowrap mr-1">⚡ 反应：</span>
+        <button onclick="launchDanmaku('🦆 死鸭子嘴硬名场面！', '#A3E635')" class="bg-zinc-800 hover:bg-zinc-700 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg border border-zinc-600 whitespace-nowrap">🦆 死鸭子嘴硬</button>
+        <button onclick="launchDanmaku('✨ 真香警告！打脸现场', '#F472B6')" class="bg-zinc-800 hover:bg-zinc-700 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg border border-zinc-600 whitespace-nowrap">✨ 真香警告</button>
+        <button onclick="launchDanmaku('🙄 白眼已经翻到后脑勺了', '#38BDF8')" class="bg-zinc-800 hover:bg-zinc-700 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg border border-zinc-600 whitespace-nowrap">🙄 白眼翻上天</button>
+        <button onclick="launchDanmaku('💖 姐姐做什么我都无条件支持！', '#FB7185')" class="bg-zinc-800 hover:bg-zinc-700 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg border border-zinc-600 whitespace-nowrap">💖 姐姐贴贴</button>
       </div>
 
-      <!-- 自定义弹幕输入 -->
-      <form onsubmit="handleCustomDanmaku(event)" class="flex items-center gap-2 w-full sm:flex-1">
-        <input id="danmakuInput" type="text" maxlength="40" placeholder="输入直播实时吐槽弹幕，按回车发射..."
-               class="flex-1 bg-zinc-900 text-white placeholder-zinc-400 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl border-2 border-zinc-600 focus:border-acidGreen focus:outline-none" />
-        <button type="submit" class="bg-acidGreen hover:bg-lime-400 text-inkBlack font-black text-xs sm:text-sm px-4 py-2 rounded-xl border-2 border-white whitespace-nowrap">
-          发射弹幕 🚀
+      <form onsubmit="handleCustomDanmaku(event)" class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+        <input type="text" id="danmakuInput" placeholder="发条直播吐槽弹幕..."
+               class="bg-zinc-900 border-2 border-zinc-600 focus:border-acidGreen rounded-lg px-3 py-2 text-sm text-white w-full sm:w-56 focus:outline-none" />
+        <button type="submit" class="bg-acidGreen hover:bg-lime-400 text-inkBlack font-black text-sm px-4 py-2 rounded-lg whitespace-nowrap">
+          发射 🚀
         </button>
       </form>
     </div>
   </footer>
 
-  <!-- Toast 提示框（替代 alert） -->
-  <div id="toastBox" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-3">
-    <div id="toastMsg" class="bg-inkBlack text-acidGreen border-3 border-acidGreen font-display text-sm sm:text-base px-5 py-2.5 rounded-2xl shadow-neo">
+  <!-- 全局轻提示 Toast -->
+  <div id="toastBox" class="fixed top-32 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+    <div id="toastMsg" class="bg-inkBlack text-acidGreen border-3 border-acidGreen font-black text-base px-6 py-3 rounded-2xl shadow-neo">
       提示信息
     </div>
   </div>
 
-  <!-- 核心交互脚本 -->
   <script>
-    /* =========================================================================
-       1. Web Audio API 轻量级合成器音效（无需任何外部音频文件）
-       ========================================================================= */
+    // =========================================================================
+    // 1. Web Audio API 直播合成音效系统（无需外部音频链接）
+    // =========================================================================
     let soundEnabled = true;
     let audioCtx = null;
 
     function getAudioCtx() {
       if (!audioCtx) {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContext();
+        if (AudioContext) audioCtx = new AudioContext();
       }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
       }
       return audioCtx;
     }
 
     function toggleSound() {
       soundEnabled = !soundEnabled;
-      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
-      document.getElementById('soundLabel').textContent = soundEnabled ? '音效已开' : '静音模式';
+      const icon = document.getElementById('soundIcon');
+      const btn = document.getElementById('soundToggleBtn');
+      if (icon) icon.textContent = soundEnabled ? '🔊' : '🔇';
+      if (btn) {
+        const label = btn.querySelector('span:last-child');
+        if (label) label.textContent = soundEnabled ? '音效开' : '静音';
+      }
       if (soundEnabled) playClickSound();
+      showToast(soundEnabled ? '🔊 直播互动音效已开启' : '🔇 已切换为静音模式');
     }
 
-    // 轻快点击音
     function playClickSound() {
       if (!soundEnabled) return;
-      try {
-        const ctx = getAudioCtx();
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(780, ctx.currentTime + 0.08);
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.09);
+    }
+
+    function playStampSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(160, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(48, ctx.currentTime + 0.22);
+      gain.gain.setValueAtTime(0.28, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.24);
+    }
+
+    function playAlarmSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      [0, 0.14].forEach((offset, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(idx === 0 ? 440 : 330, ctx.currentTime + offset);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime + offset);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.12);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + offset);
+        osc.stop(ctx.currentTime + offset + 0.12);
+      });
+    }
+
+    function playFanfareSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, i) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(520, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.08);
-        gain.gain.setValueAtTime(0.15, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.07);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime + i * 0.07);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.07 + 0.28);
         osc.connect(gain);
         gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.09);
-      } catch (e) {}
-    }
-
-    // 巨型印章砸下重击音（低频冲击 + 脆响）
-    function playStampSound() {
-      if (!soundEnabled) return;
-      try {
-        const ctx = getAudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(160, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(38, ctx.currentTime + 0.22);
-        gain.gain.setValueAtTime(0.45, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.25);
-      } catch (e) {}
-    }
-
-    // 拆台警报音效（双音警笛）
-    function playAlarmSound() {
-      if (!soundEnabled) return;
-      try {
-        const ctx = getAudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sawtooth';
-        const now = ctx.currentTime;
-        osc.frequency.setValueAtTime(680, now);
-        osc.frequency.setValueAtTime(440, now + 0.12);
-        osc.frequency.setValueAtTime(680, now + 0.24);
-        osc.frequency.setValueAtTime(440, now + 0.36);
-        gain.gain.setValueAtTime(0.18, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.48);
-      } catch (e) {}
-    }
-
-    // 颁奖胜利与礼花琶音
-    function playFanfareSound() {
-      if (!soundEnabled) return;
-      try {
-        const ctx = getAudioCtx();
-        const notes = [523.25, 659.25, 783.99, 1046.5];
-        notes.forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'triangle';
-          const t = ctx.currentTime + idx * 0.08;
-          osc.frequency.setValueAtTime(freq, t);
-          gain.gain.setValueAtTime(0.22, t);
-          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(t);
-          osc.stop(t + 0.35);
-      });
-    } catch (e) {}
-  }
-
-  /* =========================================================================
-     2. 礼花粒子引擎 (Canvas)
-     ========================================================================= */
-  const canvas = document.getElementById('confettiCanvas');
-  const ctx2d = canvas.getContext('2d');
-  let particles = [];
-
-  function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-  window.addEventListener('resize', resizeCanvas);
-  resizeCanvas();
-
-  function launchConfetti(count = 70) {
-    const colors = ['#FF6B2B', '#7C3AED', '#A3E635', '#E11D48', '#FACC15', '#38BDF8'];
-    for (let i = 0; i < count; i++) {
-      particles.push({
-        x: window.innerWidth * (0.2 + Math.random() * 0.6),
-        y: window.innerHeight * 0.35,
-        vx: (Math.random() - 0.5) * 18,
-        vy: -Math.random() * 14 - 4,
-        size: 7 + Math.random() * 7,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        rotation: Math.random() * 360,
-        vRot: (Math.random() - 0.5) * 14,
-        life: 90 + Math.random() * 45,
+        osc.start(ctx.currentTime + i * 0.07);
+        osc.stop(ctx.currentTime + i * 0.07 + 0.28);
       });
     }
-  }
 
-  function animateConfetti() {
-    ctx2d.clearRect(0, 0, canvas.width, canvas.height);
-    particles.forEach((p) => {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += 0.45;
-      p.vx *= 0.98;
-      p.rotation += p.vRot;
-      p.life -= 1;
+    // =========================================================================
+    // 2. 存储键名与默认数据结构（动态主播 + 13个基础奖项）
+    // =========================================================================
+    const HOSTS_STORAGE_KEY = 'moon_gravity_hosts_v3';
+    const AWARDS_STORAGE_KEY = 'moon_gravity_awards_v3';
+    const CERT_STORAGE_KEY = 'moon_gravity_cert_v3';
 
-      ctx2d.save();
-      ctx2d.translate(p.x, p.y);
-      ctx2d.rotate((p.rotation * Math.PI) / 180);
-      ctx2d.fillStyle = p.color;
-      ctx2d.strokeStyle = '#18181B';
-      ctx2d.lineWidth = 1.5;
-      ctx2d.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
-      ctx2d.strokeRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
-      ctx2d.restore();
-    });
-    particles = particles.filter((p) => p.life > 0);
-    requestAnimationFrame(animateConfetti);
-  }
-  animateConfetti();
-
-  /* =========================================================================
-     3. 主播全局管理（支持动态增减人数）、模块切换与开场仪式逻辑
-     ========================================================================= */
-  let currentModule = 'opening';
-  let currentCategory = 'private';
-  let castPanelCollapsed = false;
-
-  const HOST_PALETTE = [
-    { emoji: '🌙', badgeBg: '#FF6B2B', badgeText: '#FFFFFF' },
-    { emoji: '✨', badgeBg: '#7C3AED', badgeText: '#FFFFFF' },
-    { emoji: '🔥', badgeBg: '#A3E635', badgeText: '#18181B' },
-    { emoji: '💖', badgeBg: '#F472B6', badgeText: '#18181B' },
-    { emoji: '🍋', badgeBg: '#FACC15', badgeText: '#18181B' },
-    { emoji: '🛸', badgeBg: '#38BDF8', badgeText: '#18181B' },
-    { emoji: '🍒', badgeBg: '#FB7185', badgeText: '#FFFFFF' },
-    { emoji: '🍀', badgeBg: '#34D399', badgeText: '#18181B' },
-  ];
-
-  const DEFAULT_HOSTS = [
-    { id: 'h1', name: '主播1', emoji: '🌙', badgeBg: '#FF6B2B', badgeText: '#FFFFFF' },
-    { id: 'h2', name: '主播2', emoji: '✨', badgeBg: '#7C3AED', badgeText: '#FFFFFF' },
-    { id: 'h3', name: '主播3', emoji: '🔥', badgeBg: '#A3E635', badgeText: '#18181B' },
-    { id: 'h4', name: '主播4', emoji: '💖', badgeBg: '#F472B6', badgeText: '#18181B' },
-    { id: 'h5', name: '主播5', emoji: '🍋', badgeBg: '#FACC15', badgeText: '#18181B' },
-    { id: 'h6', name: '主播6', emoji: '🛸', badgeBg: '#38BDF8', badgeText: '#18181B' },
-  ];
-
-  const HOSTS_STORAGE_KEY = 'moon_gravity_hosts_2026_v2';
-  let hostsData = loadHostsData();
-
-  function loadHostsData() {
-    try {
-      const saved = localStorage.getItem(HOSTS_STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      }
-    } catch (e) {}
-    return JSON.parse(JSON.stringify(DEFAULT_HOSTS));
-  }
-
-  function saveHostsData() {
-    try {
-      localStorage.setItem(HOSTS_STORAGE_KEY, JSON.stringify(hostsData));
-    } catch (e) {}
-    syncAllHostsUI();
-  }
-
-  function getHostById(id) {
-    return hostsData.find((h) => h.id === id) || hostsData[0];
-  }
-
-  function addHost() {
-    const idx = hostsData.length;
-    const style = HOST_PALETTE[idx % HOST_PALETTE.length];
-    const newHost = {
-      id: `h_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
-      name: `主播${idx + 1}`,
-      emoji: style.emoji,
-      badgeBg: style.badgeBg,
-      badgeText: style.badgeText,
-    };
-    hostsData.push(newHost);
-    playClickSound();
-    saveHostsData();
-    showToast(`➕ 已新增【${newHost.name}】，当前共 ${hostsData.length} 位主播！`);
-  }
-
-  function removeHost(id) {
-    if (hostsData.length <= 1) {
-      showToast('⚠️ 至少需要保留 1 位现场主播哦！');
-      return;
-    }
-    const target = hostsData.find((h) => h.id === id);
-    hostsData = hostsData.filter((h) => h.id !== id);
-    selectedCertHostIds = selectedCertHostIds.filter((hid) => hid !== id);
-    if (selectedCertHostIds.length === 0 && hostsData[0]) {
-      selectedCertHostIds = [hostsData[0].id];
-    }
-    playClickSound();
-    saveHostsData();
-    syncCertPresenterFromHosts();
-    showToast(`🗑️ 已移除【${target ? target.name : '主播'}】，当前共 ${hostsData.length} 位主播`);
-  }
-
-  function updateHostName(id, newName) {
-    const host = hostsData.find((h) => h.id === id);
-    if (!host) return;
-    host.name = newName.trim() || '神秘主播';
-    saveHostsData();
-    syncCertPresenterFromHosts();
-    showToast(`🎙️ 主播名称已更新为【${host.name}】`);
-  }
-
-  function updateHostEmoji(id, newEmoji) {
-    const host = hostsData.find((h) => h.id === id);
-    if (!host) return;
-    host.emoji = newEmoji.trim() || '🎙️';
-    saveHostsData();
-  }
-
-  function toggleCastPanel() {
-    castPanelCollapsed = !castPanelCollapsed;
-    const grid = document.getElementById('castGrid');
-    if (grid) {
-      grid.classList.toggle('hidden', castPanelCollapsed);
-    }
-    playClickSound();
-  }
-
-  function renderCastGrid() {
-    const badge = document.getElementById('castCountBadge');
-    if (badge) badge.textContent = `CAST · 当前 ${hostsData.length} 位主播`;
-
-    const grid = document.getElementById('castGrid');
-    if (!grid) return;
-    grid.innerHTML = hostsData.map((h, idx) => `
-      <div class="border-3 border-inkBlack rounded-2xl p-2.5 flex items-center gap-2 shadow-neoSm bg-moonWhite relative group">
-        <input type="text" maxlength="2" value="${escapeHtml(h.emoji)}"
-               onchange="updateHostEmoji('${h.id}', this.value)"
-               title="修改代表Emoji"
-               style="background:${h.badgeBg}; color:${h.badgeText}"
-               class="w-9 h-9 text-center text-base font-black rounded-xl border-2 border-inkBlack flex-shrink-0 focus:outline-none" />
-        <div class="min-w-0 flex-1">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-black text-zinc-400">HOST 0${idx + 1}</span>
-            ${hostsData.length > 1 ? `
-              <button onclick="removeHost('${h.id}')" title="移除此主播"
-                      class="text-[10px] font-black text-zinc-400 hover:text-roseGold px-1">
-                ✕
-              </button>
-            ` : ''}
-          </div>
-          <input type="text" maxlength="10" value="${escapeHtml(h.name)}"
-                 onchange="updateHostName('${h.id}', this.value)"
-                 class="w-full bg-white border-2 border-inkBlack rounded-lg px-2 py-0.5 font-display text-sm text-inkBlack focus:outline-none focus:ring-2 focus:ring-neonOrange" />
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function renderOpeningCastBadges() {
-    const box = document.getElementById('openingCastBadges');
-    if (!box) return;
-    box.innerHTML = hostsData.map((h) => `
-      <span style="background:${h.badgeBg}; color:${h.badgeText}"
-            class="text-[10px] font-black px-2 py-0.5 rounded-full border border-inkBlack">
-        ${h.emoji} ${escapeHtml(h.name)}拒签
-      </span>
-    `).join('');
-  }
-
-  function syncAllHostsUI() {
-    renderCastGrid();
-    renderOpeningCastBadges();
-    renderAwardsGrid();
-    renderCertHostCheckboxes();
-  }
-
-  function switchModule(mod) {
-    currentModule = mod;
-    playClickSound();
-    ['opening', 'awards', 'cert'].forEach((m) => {
-      const el = document.getElementById(`module-${m}`);
-      const nav = document.getElementById(`nav-${m}`);
-      if (el) el.classList.toggle('hidden', m !== mod);
-      if (nav) {
-        if (m === mod) {
-          nav.className = 'nav-tab neo-btn bg-neonOrange text-white font-black text-xs sm:text-sm px-3.5 py-2 whitespace-nowrap';
-        } else {
-          nav.className = 'nav-tab neo-btn bg-white text-inkBlack font-black text-xs sm:text-sm px-3.5 py-2 whitespace-nowrap';
-        }
-      }
-    });
-
-    if (mod === 'opening') {
-      document.body.className = 'theme-opening min-h-screen pb-28';
-      renderOpeningCastBadges();
-    } else if (mod === 'awards') {
-      applyCategoryTheme(currentCategory);
-      syncTopCategoryButtons();
-      renderAwardsGrid();
-    } else if (mod === 'cert') {
-      document.body.className = 'theme-cert min-h-screen pb-28';
-      renderCertHostCheckboxes();
-    }
-  }
-
-    /* =========================================================================
-       4. 全局 Toast 提示与弹幕发射器
-       ========================================================================= */
-    let toastTimer = null;
-    function showToast(msg) {
-      const box = document.getElementById('toastBox');
-      document.getElementById('toastMsg').textContent = msg;
-      box.classList.remove('opacity-0', '-translate-y-3');
-      box.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        box.classList.add('opacity-0', '-translate-y-3');
-        box.classList.remove('opacity-100', 'translate-y-0');
-      }, 2400);
-    }
-
-    function sendDanmaku(text, bgColor = '#A3E635') {
-      if (!text || !text.trim()) return;
-      playClickSound();
-      const layer = document.getElementById('danmakuLayer');
-      const item = document.createElement('div');
-      item.className = 'danmaku-item font-display text-sm sm:text-lg px-4 py-1.5 rounded-full border-3 border-inkBlack shadow-neoSm';
-      item.style.backgroundColor = bgColor;
-      item.style.color = bgColor === '#7C3AED' || bgColor === '#E11D48' ? '#FFFFFF' : '#18181B';
-      item.style.top = `${14 + Math.random() * 58}%`;
-      const duration = 6.5 + Math.random() * 3.5;
-      item.style.animationDuration = `${duration}s`;
-      item.textContent = text;
-      layer.appendChild(item);
-      setTimeout(() => item.remove(), duration * 1000 + 200);
-    }
-
-    function handleCustomDanmaku(e) {
-      e.preventDefault();
-      const input = document.getElementById('danmakuInput');
-      const colors = ['#A3E635', '#FF6B2B', '#F472B6', '#FACC15', '#38BDF8'];
-      const pick = colors[Math.floor(Math.random() * colors.length)];
-      sendDanmaku(input.value, pick);
-      input.value = '';
-    }
-
-    function triggerGaugeJoke() {
-      playAlarmSound();
-      showToast('⚠️ 警告：指针已用502焊死在负数区，本台拒绝客观！');
-      sendDanmaku('客观公正指数：0% 焊死啦！🔧', '#FF6B2B');
-    }
-
-    function toggleFullscreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {
-          showToast('当前预览窗口限制全屏，可直接最大化浏览器窗口投屏~');
-        });
-      } else {
-        document.exitFullscreen();
-      }
-    }
-
-    function handleTearAuthority() {
-      playStampSound();
-      launchConfetti(60);
-      const paper = document.getElementById('authorityPaper');
-      paper.innerHTML = `
-        <div class="grid grid-cols-2 gap-2">
-          <div class="bg-white border-3 border-inkBlack p-3 rounded-l-xl tear-left font-display text-roseGold text-lg">
-            《客观准则》<br/>碎成渣渣！
-          </div>
-          <div class="bg-white border-3 border-inkBlack p-3 rounded-r-xl tear-right font-display text-electricPurple text-lg">
-            爱谁谁！<br/>本台不端水！
-          </div>
-        </div>
-      `;
-      paper.classList.remove('border-3', 'bg-white', 'shadow-neo');
-      sendDanmaku('💥 权威认证已当场撕毁！', '#E11D48');
-      showToast('📄💥 《客观权威评奖准则》已当场撕成两半！');
-    }
-
-    function handleStampOpening() {
-      playStampSound();
-      playFanfareSound();
-      launchConfetti(110);
-      const stamp = document.getElementById('openingBigStamp');
-      stamp.classList.remove('hidden');
-      stamp.firstElementChild.classList.remove('animate-stamp');
-      void stamp.offsetWidth;
-      stamp.firstElementChild.classList.add('animate-stamp');
-      sendDanmaku('🔨 盖章成立：接受反驳，决不悔改！', '#A3E635');
-    }
-
-    /* =========================================================================
-       5. 四大奖项池数据与本地存储 (13个完整奖项)
-       ========================================================================= */
-    const CATEGORY_META = {
-      private: {
-        tag: 'CHAPTER 01 · PRIVATE FAVORITES',
-        title: '私心偏爱类 · 粉紫柔光时刻',
-        desc: '哪怕全网冷门、朋友不解，我的审美我做主，圈地自萌就是最快乐的！',
-        sticker: '💖 真香警告 · 滤镜拉满 💖',
-        bannerClass: 'from-pink-200 via-purple-200 to-fuchsia-200',
-        btnColor: 'bg-pink-400',
-        bodyTheme: 'theme-private',
-      },
-      crazy: {
-        tag: 'CHAPTER 02 · BRAINROT & HYPE',
-        title: '上头发癫类 · 高对比荧光现场',
-        desc: '精神状态极度美丽！可以是洗脑神曲、离谱热梗，也可以是每天离不开的电子榨菜。',
-        sticker: '🤪 精神状态遥遥领先 🤪',
-        bannerClass: 'from-lime-200 via-yellow-200 to-emerald-200',
-        btnColor: 'bg-acidGreen',
-        bodyTheme: 'theme-crazy',
-      },
-      eyeroll: {
-        tag: 'CHAPTER 03 · BIG EYEROLL',
-        title: '翻白眼类 · 冷灰蓝吐槽专区',
-        desc: '允许阴阳怪气、允许反向拉票！今年到底是谁在制造无效噪音？',
-        sticker: '🙄 翻白眼翻出天际 🙄',
-        bannerClass: 'from-slate-200 via-sky-200 to-indigo-200',
-        btnColor: 'bg-sky-300',
-        bodyTheme: 'theme-eyeroll',
-      },
-      moon: {
-        tag: 'CHAPTER 04 · MOON GRAVITY SPECIAL',
-        title: '月有引力冠名奖 · 月光银与玫瑰金',
-        desc: '把最真诚的掌声与偏心，留给今年被看见的女性时刻与勇敢尝试的女性创作者。',
-        sticker: '🌙 姐姐做什么我都支持 🌙',
-        bannerClass: 'from-rose-200 via-amber-100 to-pink-200',
-        btnColor: 'bg-roseGold text-white',
-        bodyTheme: 'theme-moon',
-      },
-    };
-
-    const DEFAULT_AWARDS = [
-      // 私心偏爱类 (3)
-      {
-        id: 'p1',
-        category: 'private',
-        name: '只有我一个人喜欢但就是这么好奖',
-        subtitle: '豆瓣冷门/小众宝藏，安利十遍没人看但我依然封神',
-        revealedCount: 0,
-        entries: [
-          {
-            entryId: 'e_p1_1',
-            hostId: 'h1',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-          {
-            entryId: 'e_p1_2',
-            hostId: 'h2',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-        ],
-      },
-      {
-        id: 'p2',
-        category: 'private',
-        name: '我可以再看亿遍奖',
-        subtitle: '盘出电子包浆、台词倒背如流的年度肌肉记忆',
-        revealedCount: 0,
-        entries: [
-          {
-            entryId: 'e_p2_1',
-            hostId: 'h1',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-          {
-            entryId: 'e_p2_2',
-            hostId: 'h2',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-        ],
-      },
-      {
-        id: 'p3',
-        category: 'private',
-        name: '第一眼什么鬼后来真香奖',
-        subtitle: '大型打脸现场！当初吐槽有多狠，后来追得就有多上头',
-        revealedCount: 0,
-        entries: [
-          {
-            entryId: 'e_p3_1',
-            hostId: 'h1',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-          {
-            entryId: 'e_p3_2',
-            hostId: 'h2',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-        ],
-      },
-
-      // 上头发癫类 (4)
-      {
-        id: 'c1',
-        category: 'crazy',
-        name: '年度洗脑奖',
-        subtitle: '歌、梗、台词、广告词都行，脑内自动单曲循环',
-        revealedCount: 0,
-        entries: [
-          {
-            entryId: 'e_c1_1',
-            hostId: 'h1',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-          {
-            entryId: 'e_c1_2',
-            hostId: 'h2',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-        ],
-      },
-      {
-        id: 'c2',
-        category: 'crazy',
-        name: '年度脑洞大开奖',
-        subtitle: '创作者精神状态一定很超前，根本猜不到下一秒走向',
-        revealedCount: 0,
-        entries: [
-          {
-            entryId: 'e_c2_1',
-            hostId: 'h1',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-          {
-            entryId: 'e_c2_2',
-            hostId: 'h2',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-        ],
-      },
-      {
-        id: 'c3',
-        category: 'crazy',
-        name: '年度嘴替奖',
-        subtitle: '谢谢你把我在心里憋了一年的话当众大声讲出来',
-        revealedCount: 0,
-        entries: [
-          {
-            entryId: 'e_c3_1',
-            hostId: 'h1',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-          {
-            entryId: 'e_c3_2',
-            hostId: 'h2',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-        ],
-      },
-      {
-        id: 'c4',
-        category: 'crazy',
-        name: '年度电子榨菜奖',
-        subtitle: '不一定高级，但极度下饭，没有它外卖都不香了',
-        revealedCount: 0,
-        entries: [
-          {
-            entryId: 'e_c4_1',
-            hostId: 'h1',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-          {
-            entryId: 'e_c4_2',
-            hostId: 'h2',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-        ],
-      },
-
-      // 翻白眼类 (3)
-      {
-        id: 'e1',
-        category: 'eyeroll',
-        name: 'hmmm 是我期待太高了奖',
-        subtitle: '预告片剪成奥斯卡，正片端上来一盆白开水',
-        revealedCount: 0,
-        entries: [
-          {
-            entryId: 'e_e1_1',
-            hostId: 'h1',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-          {
-            entryId: 'e_e1_2',
-            hostId: 'h2',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-        ],
-      },
-      {
-        id: 'e2',
-        category: 'eyeroll',
-        name: '全网都在夸，我在状况外奖',
-        subtitle: '热搜天天爆，但我点进去满脑子只有三个问号',
-        revealedCount: 0,
-        entries: [
-          {
-            entryId: 'e_e2_1',
-            hostId: 'h1',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-          {
-            entryId: 'e_e2_2',
-            hostId: 'h2',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-        ],
-      },
-      {
-        id: 'e3',
-        category: 'eyeroll',
-        name: '都2026了，大可不必奖',
-        subtitle: '陈旧套路与无效说教，建议直接一键快进跳过',
-        revealedCount: 0,
-        entries: [
-          {
-            entryId: 'e_e3_1',
-            hostId: 'h1',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-          {
-            entryId: 'e_e3_2',
-            hostId: 'h2',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-        ],
-      },
-
-      // 月有引力冠名奖 (3)
-      {
-        id: 'm1',
-        category: 'moon',
-        name: '月经终于被看见奖',
-        subtitle: '影视、综艺、社会事件里真实、坦荡、不再遮掩的月经时刻',
-        revealedCount: 0,
-        entries: [
-          {
-            entryId: 'e_m1_1',
-            hostId: 'h1',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-          {
-            entryId: 'e_m1_2',
-            hostId: 'h2',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-        ],
-      },
-      {
-        id: 'm2',
-        category: 'moon',
-        name: '这个女的，厉害（年度女性高光）',
-        subtitle: '专业能力拉满、生命力蓬勃、让人忍不住拍案叫绝的女性瞬间',
-        revealedCount: 0,
-        entries: [
-          {
-            entryId: 'e_m2_1',
-            hostId: 'h1',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-          {
-            entryId: 'e_m2_2',
-            hostId: 'h2',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-        ],
-      },
-      {
-        id: 'm3',
-        category: 'moon',
-        name: '姐姐做什么我都支持奖',
-        subtitle: '无条件偏心的女性创作者新尝试——不讲逻辑，就是无脑偏心！',
-        revealedCount: 0,
-        entries: [
-          {
-            entryId: 'e_m3_1',
-            hostId: 'h1',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-          {
-            entryId: 'e_m3_2',
-            hostId: 'h2',
-            nomination: '',
-            reason: '',
-            votes: 0,
-            crowned: false,
-          },
-        ],
-      },
+    const DEFAULT_HOSTS = [
+      { id: 'h1', name: '主播 1', emoji: '🌙', color: '#FF4D8D' },
+      { id: 'h2', name: '主播 2', emoji: '🍊', color: '#FF6B35' },
+      { id: 'h3', name: '主播 3', emoji: '🔮', color: '#8B5CF6' },
+      { id: 'h4', name: '主播 4', emoji: '🍏', color: '#84CC16' },
+      { id: 'h5', name: '主播 5', emoji: '⚡', color: '#01C8D3' },
+      { id: 'h6', name: '主播 6', emoji: '🍒', color: '#F43F5E' },
     ];
 
-    const STORAGE_KEY = 'moon_gravity_awards_2026_v3';
-    let awardsData = loadAwardsData();
+    const CATEGORY_META = {
+      private: {
+        tag: 'CHAPTER 01 · 私心偏爱类',
+        title: '私心偏爱类 · 粉紫柔光时刻',
+        desc: '哪怕全世界都不懂，我的审美我做主，圈地自萌就是最快乐的！',
+        sticker: '✨ 真香警告 · 滤镜拉满 ✨',
+        bannerClass: 'from-pink-200 via-purple-200 to-fuchsia-200',
+        activeBtnClass: 'bg-pink-400 text-inkBlack',
+      },
+      crazy: {
+        tag: 'CHAPTER 02 · 上头发癫类',
+        title: '上头发癫类 · 高能魔性暴击',
+        desc: '不一定高级，但后劲极大、极其下饭，精神状态领先人类五百年！',
+        sticker: '🤪 精神状态极其美丽 🤪',
+        bannerClass: 'from-lime-200 via-yellow-200 to-emerald-200',
+        activeBtnClass: 'bg-acidGreen text-inkBlack',
+      },
+      eyeroll: {
+        tag: 'CHAPTER 03 · 翻白眼类',
+        title: '翻白眼类 · 礼貌性皱眉专场',
+        desc: 'hmmm 是我期待太高了，还是大家都疯了？欢迎对号入座！',
+        sticker: '🙄 礼貌微笑 · 内心翻白眼 🙄',
+        bannerClass: 'from-sky-200 via-indigo-200 to-slate-200',
+        activeBtnClass: 'bg-sky-300 text-inkBlack',
+      },
+      moon: {
+        tag: 'CHAPTER 04 · 月有引力冠名奖',
+        title: '月有引力冠名奖 · 偏心与高光加冕',
+        desc: '看见真实的女性身体经验，无条件偏爱闪闪发光的女性创作者！',
+        sticker: '🌙 月来月好 · 姐姐贴贴 🌙',
+        bannerClass: 'from-rose-200 via-amber-100 to-cyan-200',
+        activeBtnClass: 'bg-[#01C8D3] text-inkBlack',
+      },
+    };
 
-    function loadAwardsData() {
+    function createDefaultEntries() {
+      return [
+        { id: 'e_' + Math.random().toString(36).slice(2, 8), hostId: 'h1', target: '', reason: '', hostRevealed: false, contentRevealed: false },
+      ];
+    }
+
+    function getDefaultAwards() {
+      return [
+        // 私心偏爱类 (3)
+        { id: 'a1', category: 'private', title: '只有我一个人喜欢但就是这么好奖', subtitle: '冷门宝藏 / 圈地自萌天花板', entries: createDefaultEntries(), votes: 12, crowned: false, rejectedCount: 0 },
+        { id: 'a2', category: 'private', title: '我可以再看亿遍奖', subtitle: '电子布洛芬 / 盘出包浆的年度心头好', entries: createDefaultEntries(), votes: 18, crowned: false, rejectedCount: 0 },
+        { id: 'a3', category: 'private', title: '第一眼什么鬼后来真香奖', subtitle: '大型真香打脸现场', entries: createDefaultEntries(), votes: 25, crowned: false, rejectedCount: 0 },
+        // 上头发癫类 (4)
+        { id: 'a4', category: 'crazy', title: '年度洗脑奖', subtitle: '歌、梗、台词、广告词都行，脑内单曲循环', entries: createDefaultEntries(), votes: 31, crowned: false, rejectedCount: 0 },
+        { id: 'a5', category: 'crazy', title: '年度脑洞大开奖', subtitle: '离谱但合理，精神状态极度超前', entries: createDefaultEntries(), votes: 15, crowned: false, rejectedCount: 0 },
+        { id: 'a6', category: 'crazy', title: '年度嘴替奖', subtitle: '把我想说但不敢说的话全替我骂/说出来了', entries: createDefaultEntries(), votes: 29, crowned: false, rejectedCount: 0 },
+        { id: 'a7', category: 'crazy', title: '年度电子榨菜奖', subtitle: '不一定高级，但极其下饭', entries: createDefaultEntries(), votes: 22, crowned: false, rejectedCount: 0 },
+        // 翻白眼类 (3)
+        { id: 'a8', category: 'eyeroll', title: 'hmmm 是我期待太高了奖', subtitle: '期待值拉满结果落差巨大的年度诈骗', entries: createDefaultEntries(), votes: 19, crowned: false, rejectedCount: 0 },
+        { id: 'a9', category: 'eyeroll', title: '全网都在夸，我在状况外奖', subtitle: '只有我一个人觉得一般吗？', entries: createDefaultEntries(), votes: 24, crowned: false, rejectedCount: 0 },
+        { id: 'a10', category: 'eyeroll', title: '都2026了，大可不必奖', subtitle: '陈旧套路与迷惑操作退退退', entries: createDefaultEntries(), votes: 34, crowned: false, rejectedCount: 0 },
+        // 月有引力冠名奖 (3)
+        { id: 'a11', category: 'moon', title: '月经终于被看见奖', subtitle: '影视、综艺、社会事件里的真实月经时刻', entries: createDefaultEntries(), votes: 42, crowned: false, rejectedCount: 0 },
+        { id: 'a12', category: 'moon', title: '这个女的，厉害奖', subtitle: '年度女性高光时刻', entries: createDefaultEntries(), votes: 48, crowned: false, rejectedCount: 0 },
+        { id: 'a13', category: 'moon', title: '姐姐做什么我都支持奖', subtitle: '无条件偏心的女性创作者新尝试', entries: createDefaultEntries(), votes: 51, crowned: false, rejectedCount: 0 },
+      ];
+    }
+
+    let hostsData = (() => {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) return JSON.parse(saved);
+        const saved = localStorage.getItem(HOSTS_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
       } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_AWARDS));
+      return JSON.parse(JSON.stringify(DEFAULT_HOSTS));
+    })();
+
+    let awardsData = (() => {
+      try {
+        const saved = localStorage.getItem(AWARDS_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return getDefaultAwards();
+    })();
+
+    let currentCategory = 'private';
+    let currentSticker = '👑';
+
+    function markSavedNow() {
+      const badge = document.getElementById('saveStatusBadge');
+      if (!badge) return;
+      const now = new Date().toTimeString().slice(0, 8);
+      badge.textContent = `✅ 已自动保存 (${now})`;
+    }
+
+    function saveHostsData() {
+      try {
+        localStorage.setItem(HOSTS_STORAGE_KEY, JSON.stringify(hostsData));
+        markSavedNow();
+      } catch (e) {}
     }
 
     function saveAwardsData() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(awardsData));
+        localStorage.setItem(AWARDS_STORAGE_KEY, JSON.stringify(awardsData));
+        markSavedNow();
       } catch (e) {}
-      updateProgressBadge();
     }
 
-    function resetAllAwardsData() {
-      awardsData = JSON.parse(JSON.stringify(DEFAULT_AWARDS));
-      hostsData = JSON.parse(JSON.stringify(DEFAULT_HOSTS));
-      saveHostsData();
-      saveAwardsData();
+    // =========================================================================
+    // 3. 顶部折叠栏 & 三大模块切换 & 吸顶定位
+    // =========================================================================
+    function toggleBackupDrawer() {
       playClickSound();
-      showToast('已重置为默认 placeholder 占位状态（直播前可随时填写）！');
+      const drawer = document.getElementById('backupDrawerContent');
+      const arrow = document.getElementById('backupArrowIcon');
+      const label = document.getElementById('backupToggleLabel');
+      if (!drawer) return;
+      const isHidden = drawer.classList.contains('hidden');
+      if (isHidden) {
+        drawer.classList.remove('hidden');
+        if (arrow) arrow.style.transform = 'rotate(180deg)';
+        if (label) label.textContent = '收起';
+      } else {
+        drawer.classList.add('hidden');
+        if (arrow) arrow.style.transform = 'rotate(0deg)';
+        if (label) label.textContent = '展开';
+      }
+      updateStickyAwardsOffset();
     }
 
-    function updateProgressBadge() {
-      const count = awardsData.filter((a) => a.entries && a.entries.some((e) => e.crowned)).length;
-      document.getElementById('awardProgressBadge').textContent = `已颁出：${count} / 13 奖`;
+    function updateStickyAwardsOffset() {
+      const header = document.getElementById('mainHeader');
+      const stickyBar = document.getElementById('stickyAwardsBar');
+      if (header && stickyBar) {
+        stickyBar.style.top = `${header.offsetHeight + 8}px`;
+      }
     }
+    window.addEventListener('resize', updateStickyAwardsOffset);
 
-    function applyCategoryTheme(catKey) {
-      const meta = CATEGORY_META[catKey];
-      document.body.className = `${meta.bodyTheme} min-h-screen pb-28`;
-
-      Object.keys(CATEGORY_META).forEach((key) => {
-        const btn = document.getElementById(`cat-${key}`);
-        if (key === catKey) {
-          btn.className = `cat-btn neo-btn ${CATEGORY_META[key].btnColor} font-black text-xs sm:text-sm px-4 py-2.5`;
-        } else {
-          btn.className = 'cat-btn neo-btn bg-white text-inkBlack font-black text-xs sm:text-sm px-4 py-2.5';
+    function switchModule(mod) {
+      playClickSound();
+      const modules = ['opening', 'awards', 'cert'];
+      modules.forEach((m) => {
+        const sec = document.getElementById(`module-${m}`);
+        const navBtn = document.getElementById(`nav-${m}`);
+        if (sec) {
+          if (m === mod) sec.classList.remove('hidden');
+          else sec.classList.add('hidden');
+        }
+        if (navBtn) {
+          if (m === mod) {
+            navBtn.classList.remove('bg-white', 'text-inkBlack');
+            navBtn.classList.add('bg-[#FF4D8D]', 'text-white');
+          } else {
+            navBtn.classList.remove('bg-[#FF4D8D]', 'text-white');
+            navBtn.classList.add('bg-white', 'text-inkBlack');
+          }
         }
       });
 
-      const banner = document.getElementById('categoryBanner');
-      banner.className = `neo-card bg-gradient-to-r ${meta.bannerClass} p-5 flex flex-wrap items-center justify-between gap-4`;
-      document.getElementById('catTag').textContent = meta.tag;
-      document.getElementById('catTitle').textContent = meta.title;
-      document.getElementById('catDesc').textContent = meta.desc;
-      document.getElementById('catSticker').textContent = meta.sticker;
-    }
-
-    function selectCategory(catKey) {
-      currentCategory = catKey;
-      playClickSound();
-      applyCategoryTheme(catKey);
-      syncTopCategoryButtons();
-      renderAwardsGrid();
-    }
-
-    // 顶部一键直达奖项池并切换到对应分类
-    function jumpToCategory(catKey) {
-      currentCategory = catKey;
-      if (currentModule !== 'awards') {
-        switchModule('awards');
+      if (mod === 'awards') {
+        selectCategory(currentCategory, true);
+        updateStickyAwardsOffset();
       } else {
-        playClickSound();
-        applyCategoryTheme(catKey);
-        syncTopCategoryButtons();
-        renderAwardsGrid();
+        document.body.className = 'min-h-screen pb-32';
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 同步顶部与模块内四个分类按钮的高亮状态
-    function syncTopCategoryButtons() {
+    // =========================================================================
+    // 4. 开场宣言仪式 & 主播阵容动态配置
+    // =========================================================================
+    function tearAuthority() {
+      playAlarmSound();
+      const card = document.getElementById('authorityCard');
+      const title = document.getElementById('authorityTitle');
+      const sub = document.getElementById('authoritySub');
+      const btn = document.getElementById('tearBtn');
+      if (card) {
+        card.classList.add('shake-active', 'bg-red-50', 'border-red-500');
+        setTimeout(() => card.classList.remove('shake-active'), 500);
+      }
+      if (title) {
+        title.innerHTML = '<span class="line-through text-red-500">“客观权威专业评审认证”</span> ➔ <span class="text-inkBlack">已作废！</span>';
+      }
+      if (sub) {
+        sub.textContent = '本典礼评奖标准只有一个：没有标准！全凭主播个人私心！';
+      }
+      if (btn) {
+        btn.textContent = '✅ 权威已撕毁！纯主观模式启动';
+        btn.classList.remove('bg-red-500', 'hover:bg-red-600');
+        btn.classList.add('bg-zinc-800');
+      }
+      launchDanmaku('🖍️ 撕毁权威！没有标准就是唯一标准！', '#FACC15');
+    }
+
+    function slamOpeningStamp() {
+      playStampSound();
+      fireConfetti(70);
+      const stamp = document.getElementById('openingStamp');
+      if (stamp) {
+        stamp.classList.remove('hidden');
+        const inner = stamp.querySelector('div');
+        if (inner) {
+          inner.classList.remove('stamp-slam');
+          void inner.offsetWidth;
+          inner.classList.add('stamp-slam');
+        }
+      }
+      launchDanmaku('🔨 接受反驳，但决不悔改！！', '#FF4D8D');
+    }
+
+    function renderHostsGrid() {
+      const grid = document.getElementById('hostsConfigGrid');
+      const countBadge = document.getElementById('hostCountBadge');
+      if (countBadge) countBadge.textContent = hostsData.length;
+      if (!grid) return;
+
+      grid.innerHTML = hostsData.map((h, idx) => `
+        <div class="border-3 border-inkBlack rounded-2xl p-3.5 bg-amber-50/70 flex items-center gap-2.5 shadow-neoSm">
+          <input type="text" value="${escapeHtml(h.emoji)}" maxlength="4"
+                 oninput="updateHostField('${h.id}', 'emoji', this.value)"
+                 class="w-12 h-12 text-center text-2xl bg-white border-2 border-inkBlack rounded-xl font-bold focus:outline-none"
+                 title="修改头像 Emoji" />
+          <div class="flex-1 min-w-0">
+            <div class="text-[11px] font-black text-zinc-500">主播 #${idx + 1}</div>
+            <input type="text" value="${escapeHtml(h.name)}" placeholder="输入主播名字..."
+                   oninput="updateHostField('${h.id}', 'name', this.value)"
+                   class="w-full bg-white border-2 border-inkBlack rounded-xl px-2.5 py-1.5 font-black text-base text-inkBlack focus:outline-none focus:bg-amber-100" />
+          </div>
+          ${hostsData.length > 1 ? `
+            <button onclick="removeHost('${h.id}')" title="移除该主播"
+                    class="bg-white hover:bg-red-100 text-red-600 border-2 border-inkBlack rounded-xl px-2.5 py-2 text-xs font-black shrink-0">
+              🗑️
+            </button>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    function updateHostField(hostId, field, value) {
+      const host = hostsData.find((h) => h.id === hostId);
+      if (!host) return;
+      host[field] = value;
+      saveHostsData();
+      updateCertDefaultSigners();
+      if (!document.getElementById('module-awards').classList.contains('hidden')) {
+        renderAwardsGrid();
+      }
+    }
+
+    function addNewHost() {
+      playClickSound();
+      const emojis = ['🌟', '🍑', '🍉', '🦊', '🐱', '🦄', '🎀', '🍀', '🔥'];
+      const colors = ['#FF4D8D', '#FF6B35', '#01C8D3', '#8B5CF6', '#84CC16', '#F59E0B'];
+      const nextNum = hostsData.length + 1;
+      hostsData.push({
+        id: 'h_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        name: `主播 ${nextNum}`,
+        emoji: emojis[(nextNum - 1) % emojis.length],
+        color: colors[(nextNum - 1) % colors.length],
+      });
+      saveHostsData();
+      syncAllHostsUI();
+      showToast(`➕ 已新增一位主播（当前共 ${hostsData.length} 位）`);
+    }
+
+    function removeHost(hostId) {
+      if (hostsData.length <= 1) {
+        showToast('⚠️ 至少需要保留 1 位颁奖主播');
+        return;
+      }
+      playClickSound();
+      hostsData = hostsData.filter((h) => h.id !== hostId);
+      saveHostsData();
+      syncAllHostsUI();
+      showToast('🗑️ 已移除该主播');
+    }
+
+    function resetDefaultHosts() {
+      playClickSound();
+      hostsData = JSON.parse(JSON.stringify(DEFAULT_HOSTS));
+      saveHostsData();
+      syncAllHostsUI();
+      showToast('🔄 已恢复默认 6 位主播阵容');
+    }
+
+    function syncAllHostsUI() {
+      renderHostsGrid();
+      updateCertDefaultSigners();
+      renderAwardsGrid();
+    }
+
+    // =========================================================================
+    // 5. 四大奖项池：自由增减奖项 & 两步悬念揭晓（先出主播名 -> 再出具体内容）
+    // =========================================================================
+    function selectCategory(cat, silent = false) {
+      if (!silent) playClickSound();
+      currentCategory = cat;
+
+      document.body.className = `min-h-screen pb-32 theme-${cat}`;
+
       Object.keys(CATEGORY_META).forEach((key) => {
-        const topBtn = document.getElementById(`top-cat-${key}`);
-        if (!topBtn) return;
-        const isCurrentAwardCat = currentModule === 'awards' && currentCategory === key;
-        if (isCurrentAwardCat) {
-          topBtn.className = `top-cat-btn neo-btn ${CATEGORY_META[key].btnColor} font-black text-xs px-3 py-1.5 whitespace-nowrap ring-2 ring-inkBlack`;
+        const btn = document.getElementById(`cat-${key}`);
+        if (!btn) return;
+        const meta = CATEGORY_META[key];
+        if (key === cat) {
+          btn.className = `cat-btn neo-btn ${meta.activeBtnClass} font-black text-sm sm:text-base px-4 py-2 whitespace-nowrap`;
         } else {
-          topBtn.className = 'top-cat-btn neo-btn bg-white hover:bg-amber-50 text-inkBlack font-black text-xs px-3 py-1.5 whitespace-nowrap';
+          btn.className = 'cat-btn neo-btn bg-white text-inkBlack font-black text-sm sm:text-base px-4 py-2 whitespace-nowrap';
         }
       });
+
+      const meta = CATEGORY_META[cat];
+      const banner = document.getElementById('categoryBanner');
+      if (banner && meta) {
+        banner.className = `neo-card bg-gradient-to-r ${meta.bannerClass} p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4`;
+        document.getElementById('catTag').textContent = meta.tag;
+        document.getElementById('catTitle').textContent = meta.title;
+        document.getElementById('catDesc').textContent = meta.desc;
+        document.getElementById('catSticker').textContent = meta.sticker;
+      }
+
+      updateCategoryCountsUI();
+      renderAwardsGrid();
+    }
+
+    function updateCategoryCountsUI() {
+      const labels = {
+        private: '💖 私心偏爱类',
+        crazy: '🤪 上头发癫类',
+        eyeroll: '🙄 翻白眼类',
+        moon: '🌙 月有引力冠名奖',
+      };
+      Object.keys(labels).forEach((cat) => {
+        const count = awardsData.filter((a) => a.category === cat).length;
+        const btn = document.getElementById(`cat-${cat}`);
+        if (btn) btn.textContent = `${labels[cat]} (${count})`;
+      });
+      const navAwards = document.getElementById('nav-awards');
+      if (navAwards) {
+        navAwards.textContent = `2. 🏆 四大奖项池 · 现场颁奖台 (${awardsData.length}奖)`;
+      }
+      updateProgressBadge();
+    }
+
+    function updateProgressBadge() {
+      const badge = document.getElementById('awardProgressBadge');
+      if (!badge) return;
+      const crownedCount = awardsData.filter((a) => a.crowned).length;
+      badge.textContent = `已颁出：${crownedCount} / ${awardsData.length} 奖`;
     }
 
     function renderAwardsGrid() {
       const grid = document.getElementById('awardsGrid');
-      const list = awardsData.filter((a) => a.category === currentCategory);
+      if (!grid) return;
 
-      grid.innerHTML = list.map((item, idx) => {
-        const entries = item.entries || [];
-        const revealedCount = Math.min(item.revealedCount ?? 0, entries.length);
-        const visibleEntries = entries.slice(0, revealedCount);
-        const remainingCount = entries.length - revealedCount;
-        const hasAnyCrowned = entries.some((e) => e.crowned);
-        const totalVotes = visibleEntries.reduce((sum, e) => sum + (e.votes || 0), 0);
+      const filtered = awardsData.filter((a) => a.category === currentCategory);
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="neo-card bg-white p-8 text-center space-y-3">
+            <div class="text-4xl">📭</div>
+            <p class="font-display text-2xl text-inkBlack">本分类暂时还没有奖项</p>
+            <button onclick="addCustomAward()" class="neo-btn bg-acidGreen font-black px-5 py-2.5">➕ 立即添加一个新奖项</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((award, idx) => {
+        const totalEntries = award.entries.length;
+        const revealedHostCount = award.entries.filter((e) => e.hostRevealed).length;
+        const nextUnrevealedHostIdx = award.entries.findIndex((e) => !e.hostRevealed);
 
         return `
-          <article id="card-${item.id}" class="neo-card bg-white p-5 sm:p-7 relative overflow-hidden ${hasAnyCrowned ? 'ring-4 ring-roseGold' : ''}">
-            <!-- 拆台印章占位容器 -->
-            <div id="reject-stamp-${item.id}" class="hidden absolute inset-0 flex items-center justify-center pointer-events-none z-20">
-              <div class="border-8 border-red-600 bg-white/95 text-red-600 font-display text-3xl sm:text-4xl px-6 py-3 rounded-2xl shadow-neoLg -rotate-12">
-                驳回无效！决不悔改！
+          <article id="award-card-${award.id}" class="neo-card bg-white p-5 sm:p-7 relative transition-all">
+            <!-- 顶部奖项元信息与可自由编辑奖名 -->
+            <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b-3 border-inkBlack">
+              <div class="flex-1 min-w-[260px] space-y-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="bg-inkBlack text-amber-300 text-xs sm:text-sm font-black px-3 py-1 rounded-lg">
+                    AWARD #${idx + 1}
+                  </span>
+                  <select onchange="changeAwardCategory('${award.id}', this.value)"
+                          class="border-2 border-inkBlack rounded-lg px-2.5 py-1 text-xs sm:text-sm font-black bg-amber-50">
+                    <option value="private" ${award.category === 'private' ? 'selected' : ''}>💖 私心偏爱类</option>
+                    <option value="crazy" ${award.category === 'crazy' ? 'selected' : ''}>🤪 上头发癫类</option>
+                    <option value="eyeroll" ${award.category === 'eyeroll' ? 'selected' : ''}>🙄 翻白眼类</option>
+                    <option value="moon" ${award.category === 'moon' ? 'selected' : ''}>🌙 月有引力冠名奖</option>
+                  </select>
+                  ${award.crowned ? `<span class="bg-emerald-300 text-inkBlack border-2 border-inkBlack text-xs sm:text-sm font-black px-3 py-1 rounded-full">👑 本奖已正式颁出</span>` : ''}
+                </div>
+
+                <!-- 可自由编辑奖项主标题 -->
+                <input type="text" value="${escapeHtml(award.title)}"
+                       oninput="updateAwardMeta('${award.id}', 'title', this.value)"
+                       placeholder="输入奖项名称..."
+                       class="w-full font-display text-2xl sm:text-4xl text-inkBlack bg-transparent hover:bg-amber-50 focus:bg-amber-100 rounded-xl px-2 py-1 border-2 border-transparent focus:border-inkBlack focus:outline-none" />
+
+                <!-- 可自由编辑奖项副标题 -->
+                <input type="text" value="${escapeHtml(award.subtitle || '')}"
+                       oninput="updateAwardMeta('${award.id}', 'subtitle', this.value)"
+                       placeholder="输入奖项补充说明或评选标准..."
+                       class="w-full text-sm sm:text-base font-bold text-zinc-600 bg-transparent hover:bg-zinc-50 focus:bg-amber-50 rounded-lg px-2 py-1 border border-transparent focus:border-inkBlack focus:outline-none" />
+              </div>
+
+              <!-- 排序与删除奖项 -->
+              <div class="flex items-center gap-1.5">
+                <button onclick="moveAward('${award.id}', -1)" title="上移奖项" class="neo-btn bg-zinc-100 hover:bg-zinc-200 px-2.5 py-1.5 text-xs font-black">↑</button>
+                <button onclick="moveAward('${award.id}', 1)" title="下移奖项" class="neo-btn bg-zinc-100 hover:bg-zinc-200 px-2.5 py-1.5 text-xs font-black">↓</button>
+                <button onclick="deleteAward('${award.id}')" title="删除该奖项" class="neo-btn bg-red-100 hover:bg-red-200 text-red-700 px-3 py-1.5 text-xs font-black">🗑️ 删奖</button>
               </div>
             </div>
 
-            <!-- 奖项头部 + 逐条揭晓 & 新增条目控制区 -->
-            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-3">
-              <div>
-                <div class="inline-flex items-center gap-2 bg-inkBlack text-acidGreen text-xs font-black px-3 py-1 rounded-lg">
-                  <span>AWARD #0${idx + 1}</span>
-                  <span>·</span>
-                  <span>已揭晓 ${revealedCount} / ${entries.length} 条</span>
-                </div>
-                <h3 class="font-display text-2xl sm:text-3xl text-inkBlack mt-2">${item.name}</h3>
-                <p class="text-xs sm:text-sm font-bold text-zinc-500 mt-1">${item.subtitle}</p>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-2 self-start">
-                <!-- 核心互动：点一次出一条 -->
-                <button onclick="revealNextEntry('${item.id}')"
-                        ${remainingCount === 0 ? 'disabled' : ''}
-                        class="neo-btn ${remainingCount > 0 ? 'bg-neonOrange hover:bg-orange-600 text-white' : 'bg-zinc-200 text-zinc-400 cursor-not-allowed'} font-display text-sm sm:text-base px-4 py-2.5 whitespace-nowrap">
-                  ${remainingCount > 0 ? `✨ 点一次出一条 (还剩 ${remainingCount} 条)` : '✅ 本奖条目已全部出完'}
-                </button>
-
-                ${revealedCount > 0 ? `
-                  <button onclick="hideEntries('${item.id}')"
-                          title="重新收起全部条目以便重新揭晓"
-                          class="neo-btn bg-zinc-100 hover:bg-zinc-200 text-inkBlack font-black text-xs px-3 py-2.5 whitespace-nowrap">
-                    🙈 全部收起
+            <!-- 直播悬念控制栏：点一次先亮出一位主播，再点击展开具体颁奖对象与理由 -->
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 bg-amber-50 border-2 border-inkBlack rounded-2xl p-3.5">
+              <div class="flex flex-wrap items-center gap-2">
+                ${nextUnrevealedHostIdx !== -1 ? `
+                  <button onclick="revealNextHost('${award.id}')"
+                          class="neo-btn bg-[#FF4D8D] hover:bg-pink-600 text-white font-display text-base sm:text-lg px-4 py-2">
+                    🎙️ 亮出下一位颁奖主播 (${revealedHostCount}/${totalEntries})
                   </button>
-                ` : ''}
-
-                <button onclick="addAwardEntry('${item.id}')"
-                        class="neo-btn bg-acidGreen hover:bg-lime-400 text-inkBlack font-black text-xs sm:text-sm px-3.5 py-2.5 whitespace-nowrap">
-                  ➕ 增加条目
+                ` : `
+                  <span class="bg-emerald-200 text-inkBlack border-2 border-inkBlack text-xs sm:text-sm font-black px-3 py-1.5 rounded-xl">
+                    ✅ 本奖所有颁奖主播已全部登场 (${totalEntries}/${totalEntries})
+                  </span>
+                `}
+                <button onclick="revealAllInAward('${award.id}')"
+                        class="neo-btn bg-white hover:bg-zinc-100 text-inkBlack font-black text-xs sm:text-sm px-3 py-2">
+                  👀 全部展开
+                </button>
+                <button onclick="collapseAwardEntries('${award.id}')"
+                        class="neo-btn bg-white hover:bg-zinc-100 text-zinc-700 font-black text-xs sm:text-sm px-3 py-2">
+                  🙈 全部收起
                 </button>
               </div>
+
+              <button onclick="addAwardEntry('${award.id}')"
+                      class="neo-btn bg-acidGreen hover:bg-lime-400 text-inkBlack font-black text-xs sm:text-sm px-3.5 py-2">
+                ➕ 新增一条颁奖对象
+              </button>
             </div>
 
-            <!-- 逐条揭晓后的颁奖对象与理由列表 -->
-            <div class="grid grid-cols-1 ${visibleEntries.length > 1 ? 'lg:grid-cols-2' : ''} gap-4 mt-5">
-              ${visibleEntries.length === 0 ? `
-                <div class="border-3 border-dashed border-inkBlack/30 bg-amber-50/60 rounded-2xl p-6 text-center space-y-2">
-                  <div class="font-display text-lg text-inkBlack">🎁 本奖共有 ${entries.length} 条待揭晓提名（直播前已就位）</div>
-                  <p class="text-xs font-bold text-zinc-500">点击上方【✨ 点一次出一条】，即可现场逐条亮出颁奖对象与获奖理由！</p>
-                </div>
-              ` : visibleEntries.map((entry, eIdx) => {
-                const host = getHostById(entry.hostId);
+            <!-- 颁奖条目列表 -->
+            <div class="mt-4 space-y-4">
+              ${award.entries.map((entry, eIdx) => {
+                const host = hostsData.find((h) => h.id === entry.hostId) || hostsData[0] || { id: '', name: '神秘主播', emoji: '🎙️' };
+                const hostOptions = hostsData.map((h) =>
+                  `<option value="${h.id}" ${h.id === entry.hostId ? 'selected' : ''}>${escapeHtml(h.emoji)} ${escapeHtml(h.name)}</option>`
+                ).join('');
+
+                // 状态 1：尚未亮出主播（待揭晓悬念卡片）
+                if (!entry.hostRevealed) {
+                  return `
+                    <div class="border-3 border-dashed border-zinc-400 rounded-2xl p-4 sm:p-5 bg-zinc-50 flex flex-wrap items-center justify-between gap-3">
+                      <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-full bg-zinc-800 text-white font-display flex items-center justify-center text-lg">#${eIdx + 1}</span>
+                        <div>
+                          <div class="font-display text-lg sm:text-xl text-zinc-700">🔒 待揭晓颁奖席位 #${eIdx + 1}（直播前可先在右侧选好主播与填写内容）</div>
+                          <div class="text-xs sm:text-sm font-bold text-zinc-500">点击“亮出主播”后将先展示主播名字，再展开颁奖对象</div>
+                        </div>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <select onchange="updateEntryField('${award.id}', '${entry.id}', 'hostId', this.value)"
+                                class="border-2 border-inkBlack rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-black bg-white">
+                          ${hostOptions}
+                        </select>
+                        <button onclick="revealSingleHost('${award.id}', '${entry.id}')"
+                                class="neo-btn bg-amber-300 hover:bg-amber-400 text-inkBlack font-black text-xs sm:text-sm px-3.5 py-1.5">
+                          🎙️ 亮出主播
+                        </button>
+                        ${award.entries.length > 1 ? `
+                          <button onclick="removeAwardEntry('${award.id}', '${entry.id}')" class="text-xs font-black text-red-600 px-2 py-1 hover:underline">删除</button>
+                        ` : ''}
+                      </div>
+                    </div>
+                  `;
+                }
+
+                // 状态 2：已亮出主播名字，等待或已展开具体颁奖内容
                 return `
-                  <div class="relative border-3 border-inkBlack rounded-2xl p-4 space-y-3 transition-all ${entry.crowned ? 'bg-amber-50 ring-3 ring-roseGold' : 'bg-moonWhite'}">
-                    <!-- 顶部：选择颁奖主播 + 加冕徽章 + 删除本条目 -->
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                      <div class="flex items-center gap-2">
-                        <span class="bg-inkBlack text-white text-[11px] font-black px-2 py-0.5 rounded">#${eIdx + 1}</span>
-                        <span style="background:${host.badgeBg}; color:${host.badgeText}"
-                              class="text-xs font-black px-2.5 py-1 rounded-full border-2 border-inkBlack shadow-neoSm">
-                          ${host.emoji} 颁奖人：
+                  <div class="reveal-pop border-3 border-inkBlack rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-white to-amber-50/60 shadow-neoSm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2.5">
+                      <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="bg-[#01C8D3] text-inkBlack border-2 border-inkBlack font-display text-lg sm:text-2xl px-3.5 py-1 rounded-xl shadow-neoSm">
+                          ${escapeHtml(host.emoji)} 颁奖主播：${escapeHtml(host.name)}
                         </span>
-                        <select onchange="updateEntryField('${item.id}', '${entry.entryId}', 'hostId', this.value)"
-                                class="font-display text-sm bg-white border-2 border-inkBlack rounded-xl px-2.5 py-1 cursor-pointer focus:outline-none">
-                          ${hostsData.map((h) => `
-                            <option value="${h.id}" ${h.id === entry.hostId ? 'selected' : ''}>
-                              ${h.emoji} ${escapeHtml(h.name)}
-                            </option>
-                          `).join('')}
+                        <select onchange="updateEntryField('${award.id}', '${entry.id}', 'hostId', this.value)"
+                                aria-label="切换颁奖主播"
+                                class="border-2 border-inkBlack rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-black bg-white">
+                          ${hostOptions}
                         </select>
                       </div>
 
-                      <div class="flex items-center gap-1.5">
-                        ${entry.crowned ? `
-                          <span class="bg-roseGold text-white text-[11px] font-black px-2.5 py-1 rounded-lg border-2 border-inkBlack">
-                            👑 已加冕颁出
-                          </span>
+                      <div class="flex items-center gap-2">
+                        ${!entry.contentRevealed ? `
+                          <button onclick="revealEntryContent('${award.id}', '${entry.id}')"
+                                  class="neo-btn bg-[#FF6B35] hover:bg-orange-600 text-white font-display text-base sm:text-lg px-4 py-2">
+                            🎁 展开颁奖内容
+                          </button>
+                        ` : `
+                          <button onclick="hideEntryContent('${award.id}', '${entry.id}')"
+                                  class="neo-btn bg-zinc-100 hover:bg-zinc-200 text-zinc-700 font-black text-xs sm:text-sm px-3 py-1.5">
+                            🙈 收起内容
+                          </button>
+                        `}
+                        ${award.entries.length > 1 ? `
+                          <button onclick="removeAwardEntry('${award.id}', '${entry.id}')"
+                                  class="bg-white hover:bg-red-100 text-red-600 border-2 border-inkBlack rounded-xl px-2.5 py-1.5 text-xs font-black">
+                            🗑️
+                          </button>
                         ` : ''}
-                        <button onclick="removeAwardEntry('${item.id}', '${entry.entryId}')"
-                                title="删除此颁奖条目"
-                                class="bg-zinc-200 hover:bg-red-500 hover:text-white text-zinc-700 font-black text-xs px-2.5 py-1 rounded-lg border-2 border-inkBlack transition">
-                          🗑️ 删除
-                        </button>
                       </div>
                     </div>
 
-                    <!-- 颁奖对象输入框（默认 placeholder，直播前录入） -->
-                    <div>
-                      <label class="block text-[11px] font-black text-zinc-500 mb-1">🏆 颁奖对象（作品 / 人物 / 年度事件）：</label>
-                      <input type="text" value="${escapeHtml(entry.nomination)}"
-                             oninput="updateEntryField('${item.id}', '${entry.entryId}', 'nomination', this.value, true)"
-                             onchange="updateEntryField('${item.id}', '${entry.entryId}', 'nomination', this.value, false)"
-                             placeholder="【直播前待定】请在此输入颁奖对象（作品 / 梗 / 人物 / 事件）..."
-                             class="w-full bg-white border-2 border-inkBlack rounded-xl px-3 py-2 font-display text-lg text-inkBlack placeholder:font-sans placeholder:text-sm placeholder:font-bold placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-neonOrange" />
-                    </div>
-
-                    <!-- 获奖理由输入框（默认 placeholder，直播前录入） -->
-                    <div>
-                      <label class="block text-[11px] font-black text-zinc-500 mb-1">💬 获奖理由：</label>
-                      <textarea rows="2"
-                                oninput="updateEntryField('${item.id}', '${entry.entryId}', 'reason', this.value, true)"
-                                onchange="updateEntryField('${item.id}', '${entry.entryId}', 'reason', this.value, false)"
-                                placeholder="【直播前待定】请在此输入获奖理由（接受反驳但决不悔改）..."
-                                class="w-full bg-white border-2 border-inkBlack rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-zinc-700 placeholder:text-zinc-400 focus:outline-none">${escapeHtml(entry.reason)}</textarea>
-                    </div>
-
-                    <!-- 单条目底部互动按钮：拉票 / 拆台 / 盖章颁出 -->
-                    <div class="flex flex-wrap items-center gap-2 pt-1">
-                      <button onclick="hypeEntry('${item.id}', '${entry.entryId}')"
-                              class="neo-btn bg-pink-200 hover:bg-pink-300 text-inkBlack font-black text-xs px-3 py-1.5">
-                        💖 拉票吹爆 (+1票)
-                      </button>
-                      <button onclick="sabotageNomination('${item.id}', '${entry.entryId}')"
-                              class="neo-btn bg-amber-200 hover:bg-amber-300 text-inkBlack font-black text-xs px-3 py-1.5">
-                        🚨 无情拆台
-                      </button>
-                      <button onclick="toggleCrownEntry('${item.id}', '${entry.entryId}')"
-                              class="neo-btn ${entry.crowned ? 'bg-zinc-800 text-acidGreen' : 'bg-roseGold text-white'} font-black text-xs px-3 py-1.5 ml-auto">
-                        ${entry.crowned ? '↩️ 取消加冕' : '👑 盖章颁出'}
-                      </button>
-                    </div>
+                    ${!entry.contentRevealed ? `
+                      <div onclick="revealEntryContent('${award.id}', '${entry.id}')"
+                           class="cursor-pointer border-2 border-dashed border-[#FF6B35] bg-orange-50/80 hover:bg-orange-100/80 rounded-2xl p-4 text-center transition">
+                        <p class="font-display text-xl sm:text-2xl text-[#FF6B35]">
+                          🎤 ${escapeHtml(host.name)} 已就位！正在吊足大家胃口……
+                        </p>
+                        <p class="text-xs sm:text-sm font-black text-zinc-600 mt-1">
+                          👉 主播铺垫完毕后，点击此处或右上角「🎁 展开颁奖内容」揭晓作品与理由！
+                        </p>
+                      </div>
+                    ` : `
+                      <div class="reveal-pop space-y-3 pt-2 border-t-2 border-dashed border-inkBlack/20">
+                        <div>
+                          <label class="block text-xs sm:text-sm font-black text-[#FF4D8D] mb-1">🏆 颁奖对象 / 提名作品或事件</label>
+                          <input type="text" value="${escapeHtml(entry.target)}"
+                                 oninput="updateEntryField('${award.id}', '${entry.id}', 'target', this.value)"
+                                 placeholder="在此输入【颁奖对象 / 作品名 / 年度名场面】..."
+                                 class="w-full border-3 border-inkBlack rounded-xl px-3.5 py-2.5 font-display text-xl sm:text-2xl text-inkBlack bg-white focus:outline-none focus:bg-amber-50" />
+                        </div>
+                        <div>
+                          <label class="block text-xs sm:text-sm font-black text-zinc-700 mb-1">💬 获奖理由 / 嘴硬宣言</label>
+                          <textarea rows="2"
+                                    oninput="updateEntryField('${award.id}', '${entry.id}', 'reason', this.value)"
+                                    placeholder="写下为什么非颁给它不可的理由（直播前填好，收起后直播时逐条揭晓）..."
+                                    class="w-full border-2 border-inkBlack rounded-xl px-3.5 py-2 font-bold text-base text-zinc-800 bg-white focus:outline-none focus:bg-amber-50">${escapeHtml(entry.reason)}</textarea>
+                        </div>
+                      </div>
+                    `}
                   </div>
                 `;
               }).join('')}
             </div>
 
-            <!-- 听众翻盘投票进度条（仅当已有揭晓条目时显示） -->
-            ${visibleEntries.length > 0 ? `
-              <div class="mt-5 pt-4 border-t-2 border-dashed border-inkBlack/25 space-y-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-black">
-                  <span class="bg-electricPurple text-white px-2.5 py-0.5 rounded-md">🗳️ 听众翻盘通道 · 实时站队票数（共 ${totalVotes} 票）</span>
-                  <span class="text-zinc-500">点击下方按钮为心仪提名投票</span>
-                </div>
-
-                <!-- 动态占比进度条 -->
-                <div class="w-full h-4 bg-zinc-200 border-2 border-inkBlack rounded-full overflow-hidden flex">
-                  ${visibleEntries.map((entry) => {
-                    const host = getHostById(entry.hostId);
-                    const pct = totalVotes > 0 ? ((entry.votes || 0) / totalVotes) * 100 : (100 / visibleEntries.length);
-                    return `<div style="width:${pct}%; background:${host.badgeBg}" class="h-full transition-all duration-300 border-r border-inkBlack/30"></div>`;
-                  }).join('')}
-                </div>
-
-                <!-- 投票按钮列表 -->
-                <div class="flex flex-wrap gap-2">
-                  ${visibleEntries.map((entry) => {
-                    const host = getHostById(entry.hostId);
-                    const label = entry.nomination ? entry.nomination.slice(0, 10) : host.name;
-                    return `
-                      <button onclick="castAudienceVote('${item.id}', '${entry.entryId}')"
-                              style="background:${host.badgeBg}; color:${host.badgeText}"
-                              class="neo-btn text-xs font-black px-3 py-1 flex items-center gap-1.5">
-                        <span>${host.emoji} 投【${escapeHtml(label)}】</span>
-                        <span class="bg-inkBlack text-white px-1.5 py-0.5 rounded-full text-[10px]">${entry.votes || 0} 票</span>
-                      </button>
-                    `;
-                  }).join('')}
-                </div>
+            <!-- 底部现场互动按钮栏：拉票、无情拆台、盖章颁出、听众投票 -->
+            <div class="mt-5 pt-4 border-t-2 border-inkBlack flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="cheerAward('${award.id}')"
+                        class="neo-btn bg-pink-200 hover:bg-pink-300 text-inkBlack font-black text-xs sm:text-sm px-3.5 py-2">
+                  📣 拉票吹爆
+                </button>
+                <button onclick="roastAward('${award.id}')"
+                        class="neo-btn bg-red-500 hover:bg-red-600 text-white font-black text-xs sm:text-sm px-3.5 py-2">
+                  💣 无情拆台 ${award.rejectedCount > 0 ? `(${award.rejectedCount})` : ''}
+                </button>
+                <button onclick="toggleCrownAward('${award.id}')"
+                        class="neo-btn ${award.crowned ? 'bg-zinc-800 text-acidGreen' : 'bg-acidGreen hover:bg-lime-400 text-inkBlack'} font-black text-xs sm:text-sm px-4 py-2">
+                  ${award.crowned ? '🔄 取消颁出状态' : '🔨 盖章正式颁出！'}
+                </button>
               </div>
-            ` : ''}
+
+              <button onclick="voteAward('${award.id}')"
+                      class="neo-btn bg-amber-200 hover:bg-amber-300 text-inkBlack font-black text-xs sm:text-sm px-3.5 py-2">
+                🗳️ 听众嘴硬投票 +1（当前 ${award.votes || 0} 票）
+              </button>
+            </div>
           </article>
         `;
       }).join('');
     }
 
-    function markSavedNow() {
-      const badge = document.getElementById('saveStatusBadge');
-      if (!badge) return;
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      const ss = String(now.getSeconds()).padStart(2, '0');
-      badge.textContent = `✅ 已自动保存 (${hh}:${mm}:${ss})`;
-    }
-
-    // 更新某条颁奖条目的字段（支持输入时静默实时保存，失焦时更新投票条标签）
-    function updateEntryField(awardId, entryId, field, value, silent = false) {
+    function updateAwardMeta(awardId, field, value) {
       const award = awardsData.find((a) => a.id === awardId);
       if (!award) return;
-      const entry = award.entries.find((e) => e.entryId === entryId);
-      if (entry) {
-        entry[field] = value;
-        saveAwardsData();
-        markSavedNow();
-        if (!silent) {
-          renderAwardsGrid();
-          showToast('💾 提名内容已记录保存！');
-        }
+      award[field] = value;
+      saveAwardsData();
+    }
+
+    function changeAwardCategory(awardId, newCat) {
+      const award = awardsData.find((a) => a.id === awardId);
+      if (!award) return;
+      award.category = newCat;
+      saveAwardsData();
+      updateCategoryCountsUI();
+      renderAwardsGrid();
+      showToast('📂 已调整该奖项所属分类');
+    }
+
+    function addCustomAward() {
+      playClickSound();
+      const newAward = {
+        id: 'award_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        category: currentCategory,
+        title: '主播私藏自定义新奖项',
+        subtitle: '纯主观偏心增设 · 解释权归本台所有',
+        entries: createDefaultEntries(),
+        votes: 1,
+        crowned: false,
+        rejectedCount: 0,
+      };
+      awardsData.push(newAward);
+      saveAwardsData();
+      updateCategoryCountsUI();
+      renderAwardsGrid();
+      showToast('✨ 已在当前分类新增自定义奖项！');
+    }
+
+    function deleteAward(awardId) {
+      playAlarmSound();
+      awardsData = awardsData.filter((a) => a.id !== awardId);
+      saveAwardsData();
+      updateCategoryCountsUI();
+      renderAwardsGrid();
+      showToast('🗑️ 已删除该奖项');
+    }
+
+    function moveAward(awardId, direction) {
+      const catList = awardsData.filter((a) => a.category === currentCategory);
+      const pos = catList.findIndex((a) => a.id === awardId);
+      const targetPos = pos + direction;
+      if (pos === -1 || targetPos < 0 || targetPos >= catList.length) return;
+
+      const globalIdxA = awardsData.findIndex((a) => a.id === catList[pos].id);
+      const globalIdxB = awardsData.findIndex((a) => a.id === catList[targetPos].id);
+      const temp = awardsData[globalIdxA];
+      awardsData[globalIdxA] = awardsData[globalIdxB];
+      awardsData[globalIdxB] = temp;
+
+      playClickSound();
+      saveAwardsData();
+      renderAwardsGrid();
+    }
+
+    function addAwardEntry(awardId) {
+      playClickSound();
+      const award = awardsData.find((a) => a.id === awardId);
+      if (!award) return;
+      const nextHost = hostsData[award.entries.length % hostsData.length] || hostsData[0];
+      award.entries.push({
+        id: 'e_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        hostId: nextHost ? nextHost.id : 'h1',
+        target: '',
+        reason: '',
+        hostRevealed: false,
+        contentRevealed: false,
+      });
+      saveAwardsData();
+      renderAwardsGrid();
+      showToast('➕ 已新增一条待揭晓颁奖条目');
+    }
+
+    function removeAwardEntry(awardId, entryId) {
+      const award = awardsData.find((a) => a.id === awardId);
+      if (!award || award.entries.length <= 1) return;
+      playClickSound();
+      award.entries = award.entries.filter((e) => e.id !== entryId);
+      saveAwardsData();
+      renderAwardsGrid();
+    }
+
+    function updateEntryField(awardId, entryId, field, value) {
+      const award = awardsData.find((a) => a.id === awardId);
+      if (!award) return;
+      const entry = award.entries.find((e) => e.id === entryId);
+      if (!entry) return;
+      entry[field] = value;
+      saveAwardsData();
+    }
+
+    // 两步揭晓逻辑：第一步先出主播名字
+    function revealNextHost(awardId) {
+      const award = awardsData.find((a) => a.id === awardId);
+      if (!award) return;
+      const nextEntry = award.entries.find((e) => !e.hostRevealed);
+      if (!nextEntry) return;
+      playClickSound();
+      nextEntry.hostRevealed = true;
+      saveAwardsData();
+      renderAwardsGrid();
+      const host = hostsData.find((h) => h.id === nextEntry.hostId);
+      if (host) {
+        launchDanmaku(`🎙️ 有请 ${host.emoji} ${host.name} 亮出私藏名单！`, '#01C8D3');
       }
     }
 
-    // 一键把所有13个奖项的条目全部收起，方便直播前录入完毕后直接进入开播状态
-    function prepareAllForLive() {
-      awardsData.forEach((a) => {
-        a.revealedCount = 0;
+    function revealSingleHost(awardId, entryId) {
+      const award = awardsData.find((a) => a.id === awardId);
+      if (!award) return;
+      const entry = award.entries.find((e) => e.id === entryId);
+      if (!entry) return;
+      playClickSound();
+      entry.hostRevealed = true;
+      saveAwardsData();
+      renderAwardsGrid();
+    }
+
+    // 两步揭晓逻辑：第二步展开具体颁奖对象与获奖理由
+    function revealEntryContent(awardId, entryId) {
+      const award = awardsData.find((a) => a.id === awardId);
+      if (!award) return;
+      const entry = award.entries.find((e) => e.id === entryId);
+      if (!entry) return;
+      playFanfareSound();
+      fireConfetti(45);
+      entry.hostRevealed = true;
+      entry.contentRevealed = true;
+      saveAwardsData();
+      renderAwardsGrid();
+      if (entry.target && entry.target.trim()) {
+        launchDanmaku(`🏆 揭晓：【${entry.target.trim()}】！`, '#FACC15');
+      }
+    }
+
+    function hideEntryContent(awardId, entryId) {
+      const award = awardsData.find((a) => a.id === awardId);
+      if (!award) return;
+      const entry = award.entries.find((e) => e.id === entryId);
+      if (!entry) return;
+      playClickSound();
+      entry.contentRevealed = false;
+      saveAwardsData();
+      renderAwardsGrid();
+    }
+
+    function revealAllInAward(awardId) {
+      const award = awardsData.find((a) => a.id === awardId);
+      if (!award) return;
+      playFanfareSound();
+      award.entries.forEach((e) => {
+        e.hostRevealed = true;
+        e.contentRevealed = true;
       });
       saveAwardsData();
-      markSavedNow();
-      playClickSound();
-      if (currentModule === 'awards') renderAwardsGrid();
-      showToast('🎬 已将全部 13 个奖项条目收起，直播时点一次出一条！');
+      renderAwardsGrid();
     }
 
-    // 导出全部修改（主播阵容 + 13奖项条目 + 自创奖状）为 JSON 文件
+    function collapseAwardEntries(awardId) {
+      const award = awardsData.find((a) => a.id === awardId);
+      if (!award) return;
+      playClickSound();
+      award.entries.forEach((e) => {
+        e.hostRevealed = false;
+        e.contentRevealed = false;
+      });
+      saveAwardsData();
+      renderAwardsGrid();
+    }
+
+    function collapseAllForLive() {
+      playClickSound();
+      awardsData.forEach((award) => {
+        award.entries.forEach((e) => {
+          e.hostRevealed = false;
+          e.contentRevealed = false;
+        });
+      });
+      saveAwardsData();
+      renderAwardsGrid();
+      showToast('🎬 已收起全部奖项条目，直播时点一次亮主播、再点展开内容！');
+    }
+
+    function cheerAward(awardId) {
+      const award = awardsData.find((a) => a.id === awardId);
+      if (!award) return;
+      playFanfareSound();
+      launchDanmaku(`📣 疯狂安利《${award.title}》！这波我站死！`, '#F472B6');
+    }
+
+    function roastAward(awardId) {
+      const award = awardsData.find((a) => a.id === awardId);
+      if (!award) return;
+      playAlarmSound();
+      award.rejectedCount = (award.rejectedCount || 0) + 1;
+      saveAwardsData();
+      renderAwardsGrid();
+      const card = document.getElementById(`award-card-${awardId}`);
+      if (card) {
+        card.classList.add('shake-active', 'border-red-600');
+        setTimeout(() => card.classList.remove('shake-active', 'border-red-600'), 450);
+      }
+      launchDanmaku(`💣 拆台警报！对《${award.title}》表示强烈质疑！`, '#FB7185');
+    }
+
+    function toggleCrownAward(awardId) {
+      const award = awardsData.find((a) => a.id === awardId);
+      if (!award) return;
+      award.crowned = !award.crowned;
+      if (award.crowned) {
+        playStampSound();
+        fireConfetti(65);
+        launchDanmaku(`🔨 盖章定案！《${award.title}》正式颁出，决不悔改！`, '#A3E635');
+      } else {
+        playClickSound();
+      }
+      saveAwardsData();
+      updateProgressBadge();
+      renderAwardsGrid();
+    }
+
+    function voteAward(awardId) {
+      const award = awardsData.find((a) => a.id === awardId);
+      if (!award) return;
+      playClickSound();
+      award.votes = (award.votes || 0) + 1;
+      saveAwardsData();
+      renderAwardsGrid();
+    }
+
+    function resetAllAwardsData() {
+      playAlarmSound();
+      awardsData = getDefaultAwards();
+      saveAwardsData();
+      updateCategoryCountsUI();
+      renderAwardsGrid();
+      showToast('🔄 已重置为默认 13 个基础奖项');
+    }
+
+    // =========================================================================
+    // 6. 结尾加冕：临时自创奖状生成器 & 导出 PNG
+    // =========================================================================
+    function updateCertDefaultSigners() {
+      const signersInput = document.getElementById('certSigners');
+      if (!signersInput) return;
+      if (!signersInput.dataset.userEdited) {
+        signersInput.value = hostsData.map((h) => `${h.emoji}${h.name}`).join(' · ');
+        updateCertPreview(false);
+      }
+    }
+
+    function setCertSticker(emoji) {
+      playClickSound();
+      currentSticker = emoji;
+      const badge = document.getElementById('certStickerBadge');
+      if (badge) badge.textContent = emoji;
+      updateCertPreview();
+    }
+
+    function updateCertPreview(markEdited = true) {
+      const awardName = document.getElementById('certAwardName')?.value || '';
+      const winner = document.getElementById('certWinner')?.value || '';
+      const reason = document.getElementById('certReason')?.value || '';
+      const signersInput = document.getElementById('certSigners');
+      const signers = signersInput ? signersInput.value : '';
+      if (markEdited && signersInput && document.activeElement === signersInput) {
+        signersInput.dataset.userEdited = '1';
+      }
+      const theme = document.getElementById('certTheme')?.value || 'moon';
+
+      const prevAward = document.getElementById('prevAwardName');
+      const prevWinner = document.getElementById('prevWinner');
+      const prevReason = document.getElementById('prevReason');
+      const prevSignersLine = document.getElementById('prevSignersLine');
+      const box = document.getElementById('certPreviewBox');
+
+      if (prevAward) prevAward.textContent = awardName || '年度特别自创奖';
+      if (prevWinner) prevWinner.textContent = winner || '神秘获奖者';
+      if (prevReason) prevReason.textContent = reason || '特发此状，以资鼓励！';
+      if (prevSignersLine) prevSignersLine.textContent = `联合颁奖人：${signers || '《月有引力》全体主播'}`;
+
+      const themeClasses = {
+        moon: 'from-rose-100 via-amber-50 to-orange-100',
+        orange: 'from-orange-200 via-amber-100 to-yellow-100',
+        acid: 'from-lime-200 via-emerald-100 to-yellow-100',
+        purple: 'from-purple-200 via-fuchsia-100 to-pink-100',
+      };
+      if (box) {
+        box.className = `neo-card bg-gradient-to-br ${themeClasses[theme] || themeClasses.moon} p-6 sm:p-10 relative overflow-hidden border-4 border-inkBlack`;
+      }
+
+      try {
+        localStorage.setItem(CERT_STORAGE_KEY, JSON.stringify({
+          awardName,
+          winner,
+          reason,
+          signers,
+          theme,
+          sticker: currentSticker,
+        }));
+        markSavedNow();
+      } catch (e) {}
+    }
+
+    function applySavedCertState() {
+      try {
+        const raw = localStorage.getItem(CERT_STORAGE_KEY);
+        if (!raw) return;
+        const s = JSON.parse(raw);
+        if (s.awardName !== undefined) document.getElementById('certAwardName').value = s.awardName;
+        if (s.winner !== undefined) document.getElementById('certWinner').value = s.winner;
+        if (s.reason !== undefined) document.getElementById('certReason').value = s.reason;
+        if (s.signers !== undefined) {
+          const inp = document.getElementById('certSigners');
+          inp.value = s.signers;
+          inp.dataset.userEdited = '1';
+        }
+        if (s.theme) document.getElementById('certTheme').value = s.theme;
+        if (s.sticker) {
+          currentSticker = s.sticker;
+          const badge = document.getElementById('certStickerBadge');
+          if (badge) badge.textContent = s.sticker;
+        }
+        updateCertPreview(false);
+      } catch (e) {}
+    }
+
+    function downloadCertImage() {
+      playFanfareSound();
+      fireConfetti(90);
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200;
+      canvas.height = 840;
+      const ctx = canvas.getContext('2d');
+
+      const theme = document.getElementById('certTheme')?.value || 'moon';
+      const bgColors = {
+        moon: '#FFE4E6',
+        orange: '#FFEDD5',
+        acid: '#ECFCCB',
+        purple: '#F3E8FF',
+      };
+
+      ctx.fillStyle = bgColors[theme] || '#FFE4E6';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // 内框
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(56, 56, canvas.width - 112, canvas.height - 112);
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = '#18181B';
+      ctx.strokeRect(56, 56, canvas.width - 112, canvas.height - 112);
+
+      // 顶部标签
+      ctx.fillStyle = '#01C8D3';
+      ctx.fillRect(390, 96, 420, 46);
+      ctx.strokeStyle = '#18181B';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(390, 96, 420, 46);
+
+      ctx.fillStyle = '#18181B';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('《月有引力》2026 年度颁奖大典', 600, 127);
+
+      ctx.font = '900 62px sans-serif';
+      ctx.fillText(`荣誉奖状 ${currentSticker}`, 600, 215);
+
+      const winner = document.getElementById('certWinner')?.value || '神秘获奖者';
+      const awardName = document.getElementById('certAwardName')?.value || '年度特别自创奖';
+      const reason = document.getElementById('certReason')?.value || '';
+      const signers = document.getElementById('certSigners')?.value || '《月有引力》全体主播';
+
+      ctx.textAlign = 'left';
+      ctx.font = 'bold 30px sans-serif';
+      ctx.fillStyle = '#18181B';
+      ctx.fillText(`兹授予：${winner}`, 110, 295);
+
+      // 奖名框
+      ctx.fillStyle = '#FEF3C7';
+      ctx.fillRect(110, 330, 980, 110);
+      ctx.strokeStyle = '#18181B';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(110, 330, 980, 110);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#2563EB';
+      ctx.font = '900 40px sans-serif';
+      ctx.fillText(awardName, 600, 398);
+
+      // 颁奖词自动换行
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#27272A';
+      ctx.font = 'bold 26px sans-serif';
+      const lines = [];
+      let line = '';
+      for (const ch of reason) {
+        line += ch;
+        if (ctx.measureText(line).width > 940) {
+          lines.push(line);
+          line = '';
+        }
+      }
+      if (line) lines.push(line);
+      lines.slice(0, 4).forEach((l, i) => {
+        ctx.fillText(l, 115, 505 + i * 42);
+      });
+
+      // 底部署名与印章
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillStyle = '#52525B';
+      ctx.fillText(`联合颁奖人：${signers}`, 110, 710);
+      ctx.fillText('日期：2026 年度收官夜 · 接受反驳但决不悔改', 110, 748);
+
+      ctx.save();
+      ctx.translate(930, 715);
+      ctx.rotate(-0.12);
+      ctx.strokeStyle = '#DC2626';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(-140, -34, 280, 68);
+      ctx.fillStyle = '#DC2626';
+      ctx.font = '900 26px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('月有引力·决不悔改章', 0, 10);
+      ctx.restore();
+
+      const link = document.createElement('a');
+      link.download = `月有引力2026荣誉奖状_${winner}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('📥 高清荣誉奖状已导出！');
+    }
+
+    // =========================================================================
+    // 8. 本地一键快照存档/恢复 & 导出/导入完整 JSON 台本备份
+    // =========================================================================
+    const SNAPSHOT_STORAGE_KEY = 'moon_gravity_snapshot_v1';
+
+    function buildCurrentPayload() {
+      return {
+        app: 'moon_gravity_awards_2026',
+        savedAt: new Date().toLocaleString('zh-CN', { hour12: false }),
+        hostsData: JSON.parse(JSON.stringify(hostsData)),
+        awardsData: JSON.parse(JSON.stringify(awardsData)),
+        certState: (() => {
+          try {
+            return JSON.parse(localStorage.getItem(CERT_STORAGE_KEY) || 'null');
+          } catch (e) {
+            return null;
+          }
+        })(),
+      };
+    }
+
+    function updateSnapshotStatusUI() {
+      const statusEl = document.getElementById('snapshotStatusText');
+      if (!statusEl) return;
+      try {
+        const raw = localStorage.getItem(SNAPSHOT_STORAGE_KEY);
+        if (raw) {
+          const snap = JSON.parse(raw);
+          statusEl.innerHTML = `✅ 已锁定本地台本快照（保存于 <strong>${escapeHtml(snap.savedAt || '刚刚')}</strong>，共 ${snap.awardsData ? snap.awardsData.length : 0} 个奖项，点“⏪ 一键恢复”即可秒回此版本）`;
+        }
+      } catch (e) {}
+    }
+
+    function saveLocalSnapshot() {
+      playFanfareSound();
+      try {
+        const payload = buildCurrentPayload();
+        localStorage.setItem(SNAPSHOT_STORAGE_KEY, JSON.stringify(payload));
+        updateSnapshotStatusUI();
+        showToast('📌 已锁定当前台本快照！直播中随时可点“⏪ 一键恢复”');
+      } catch (e) {
+        showToast('❌ 快照保存失败，请检查浏览器存储空间');
+      }
+    }
+
+    function restoreLocalSnapshot() {
+      try {
+        const raw = localStorage.getItem(SNAPSHOT_STORAGE_KEY);
+        if (!raw) {
+          playAlarmSound();
+          showToast('⚠️ 还没有保存过快照，请先录好台本后点一次“📌 存为当前台本快照”');
+          return;
+        }
+        const data = JSON.parse(raw);
+        if (Array.isArray(data.hostsData) && data.hostsData.length > 0) {
+          hostsData = JSON.parse(JSON.stringify(data.hostsData));
+        }
+        if (Array.isArray(data.awardsData) && data.awardsData.length > 0) {
+          awardsData = JSON.parse(JSON.stringify(data.awardsData));
+        }
+        if (data.certState) {
+          localStorage.setItem(CERT_STORAGE_KEY, JSON.stringify(data.certState));
+          applySavedCertState();
+        }
+        saveHostsData();
+        saveAwardsData();
+        markSavedNow();
+        playFanfareSound();
+        showToast(`⏪ 已一键恢复至台本快照（${data.savedAt || '已保存版本'}）！`);
+      } catch (e) {
+        showToast('❌ 快照恢复失败，请尝试重新保存快照');
+      }
+    }
+
     function exportBackupJSON() {
       playClickSound();
-      saveCertState();
-      const payload = {
-        version: 'moon_gravity_2026_backup_v1',
+      const backupPayload = {
+        ...buildCurrentPayload(),
         exportedAt: new Date().toISOString(),
-        hostsData,
-        awardsData,
-        certState: loadCertState(),
       };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const dateStr = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `月有引力2026_颁奖台本备份_${dateStr}.json`;
+      a.download = `月有引力2026颁奖台本备份_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('📤 已导出台本备份 JSON 文件，可随时导入恢复！');
+      showToast('📤 已导出完整台本备份 JSON 文件！');
     }
 
-    // 从本地 JSON 文件恢复所有修改
     function importBackupJSON(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = function (e) {
         try {
-          const parsed = JSON.parse(e.target.result);
-          if (Array.isArray(parsed.hostsData) && parsed.hostsData.length > 0) {
-            hostsData = parsed.hostsData;
-            saveHostsData();
+          const data = JSON.parse(e.target.result);
+          if (Array.isArray(data.hostsData) && data.hostsData.length > 0) {
+            hostsData = data.hostsData;
           }
-          if (Array.isArray(parsed.awardsData) && parsed.awardsData.length > 0) {
-            awardsData = parsed.awardsData;
-            saveAwardsData();
+          if (Array.isArray(data.awardsData) && data.awardsData.length > 0) {
+            awardsData = data.awardsData;
           }
-          if (parsed.certState) {
-            localStorage.setItem(CERT_STORAGE_KEY, JSON.stringify(parsed.certState));
+          if (data.certState) {
+            localStorage.setItem(CERT_STORAGE_KEY, JSON.stringify(data.certState));
             applySavedCertState();
           }
-          syncAllHostsUI();
+          // 导入文件时自动同步一份到本地快照，后续无需再次导入即可一键恢复
+          localStorage.setItem(SNAPSHOT_STORAGE_KEY, JSON.stringify(buildCurrentPayload()));
+          updateSnapshotStatusUI();
+          saveHostsData();
+          saveAwardsData();
           markSavedNow();
           playFanfareSound();
-          showToast('📥 台本备份已成功导入并恢复全部修改！');
+          showToast('📥 台本已导入并自动存为本地快照，后续可直接一键恢复！');
         } catch (err) {
-          playAlarmSound();
-          showToast('⚠️ 导入失败：请选择有效的颁奖台本 JSON 文件');
+          showToast('❌ 导入失败：JSON 文件格式不正确');
         }
         event.target.value = '';
       };
@@ -1780,428 +1871,145 @@
     }
 
     function escapeHtml(str) {
-      return String(str || '')
+      if (str === null || str === undefined) return '';
+      return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    // 点一次出一条：逐条揭晓当前奖项的下一个颁奖对象与理由
-    function revealNextEntry(awardId) {
-      const award = awardsData.find((a) => a.id === awardId);
-      if (!award) return;
-      if (!award.entries) award.entries = [];
-      const current = award.revealedCount ?? 0;
-      if (current < award.entries.length) {
-        award.revealedCount = current + 1;
-        const entry = award.entries[award.revealedCount - 1];
-        const host = getHostById(entry.hostId);
-        playFanfareSound();
-        launchConfetti(40);
-        saveAwardsData();
-        renderAwardsGrid();
-        const objText = entry.nomination ? `《${entry.nomination}》` : '（待定对象）';
-        sendDanmaku(`✨ 揭晓第 ${award.revealedCount} 条：【${host.name}】颁给 ${objText}！`, host.badgeBg);
-        showToast(`✨ 已揭晓《${award.name}》第 ${award.revealedCount} / ${award.entries.length} 条！`);
-      }
-    }
-
-    // 重新收起本奖条目（方便彩排后重置回未揭晓状态）
-    function hideEntries(awardId) {
-      const award = awardsData.find((a) => a.id === awardId);
-      if (!award) return;
-      award.revealedCount = 0;
-      playClickSound();
-      saveAwardsData();
-      renderAwardsGrid();
-      showToast(`🙈 已将《${award.name}》的全部条目重新收起！`);
-    }
-
-    // 新增一条颁奖人/提名条目（新增后自动展开显示以便录入）
-    function addAwardEntry(awardId) {
-      const award = awardsData.find((a) => a.id === awardId);
-      if (!award) return;
-      if (!award.entries) award.entries = [];
-
-      const usedHostIds = award.entries.map((e) => e.hostId);
-      const nextHost = hostsData.find((h) => !usedHostIds.includes(h.id)) || hostsData[award.entries.length % hostsData.length];
-
-      award.entries.push({
-        entryId: `ent_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        hostId: nextHost.id,
-        nomination: '',
-        reason: '',
-        votes: 0,
-        crowned: false,
-      });
-      award.revealedCount = award.entries.length;
-
-      playClickSound();
-      saveAwardsData();
-      renderAwardsGrid();
-      showToast(`➕ 已为《${award.name}》新增第 ${award.entries.length} 条占位卡片！`);
-    }
-
-    // 删除某条颁奖条目
-    function removeAwardEntry(awardId, entryId) {
-      const award = awardsData.find((a) => a.id === awardId);
-      if (!award || !award.entries) return;
-      award.entries = award.entries.filter((e) => e.entryId !== entryId);
-      award.revealedCount = Math.min(award.revealedCount ?? 0, award.entries.length);
-      playClickSound();
-      saveAwardsData();
-      renderAwardsGrid();
-      showToast('🗑️ 已移除该条颁奖条目！');
-    }
-
-    // 拉票吹爆特效（同时增加1票支持）
-    function hypeEntry(awardId, entryId) {
-      playFanfareSound();
-      launchConfetti(45);
-      const award = awardsData.find((a) => a.id === awardId);
-      const entry = award && award.entries.find((e) => e.entryId === entryId);
-      if (entry) {
-        entry.votes = (entry.votes || 0) + 1;
-        saveAwardsData();
-        renderAwardsGrid();
-        const host = getHostById(entry.hostId);
-        const praises = [
-          `💖【${host.name}】提名的《${entry.nomination || award.name}》太绝了！`,
-          `🌈 彩虹屁启动！无条件站【${host.name}】这一票！`,
-          `✨ 偏心怎么了，【${host.name}】的审美就是年度天花板！`,
-        ];
-        sendDanmaku(praises[Math.floor(Math.random() * praises.length)], host.badgeBg);
-      }
-    }
-
-    // 无情拆台特效（警报红框震动 + 驳回无效印章）
-    function sabotageNomination(awardId, entryId) {
-      playAlarmSound();
-      const card = document.getElementById(`card-${awardId}`);
-      const stamp = document.getElementById(`reject-stamp-${awardId}`);
-      card.classList.remove('animate-shake');
-      void card.offsetWidth;
-      card.classList.add('animate-shake');
-
-      const award = awardsData.find((a) => a.id === awardId);
-      const entry = award && award.entries.find((e) => e.entryId === entryId);
-      const host = entry ? getHostById(entry.hostId) : hostsData[0];
-
-      stamp.classList.remove('hidden');
-      stamp.firstElementChild.classList.add('animate-stamp');
-      sendDanmaku(`🚨 拆台警报！对【${host.name}】的提名表示强烈反驳！`, '#EF4444');
+    // =========================================================================
+    // 9. 实时吐槽弹幕、轻提示、礼花粒子与全屏投屏控制
+    // =========================================================================
+    function launchDanmaku(text, color = '#A3E635') {
+      const layer = document.getElementById('danmakuLayer');
+      if (!layer) return;
+      const item = document.createElement('div');
+      item.className = 'danmaku-item font-black text-sm sm:text-base px-3.5 py-1 rounded-full border-2 border-inkBlack shadow-neoSm';
+      item.style.backgroundColor = color;
+      item.style.color = '#18181B';
+      item.style.top = `${Math.floor(Math.random() * 120) + 6}px`;
+      const duration = (Math.random() * 3 + 5.5).toFixed(2);
+      item.style.animationDuration = `${duration}s`;
+      item.textContent = text;
+      layer.appendChild(item);
 
       setTimeout(() => {
-        stamp.classList.add('hidden');
-      }, 1300);
+        if (item.parentNode) item.parentNode.removeChild(item);
+      }, parseFloat(duration) * 1000 + 200);
     }
 
-    // 盖章正式颁出 / 切换加冕状态
-    function toggleCrownEntry(awardId, entryId) {
-      const award = awardsData.find((a) => a.id === awardId);
-      const entry = award && award.entries.find((e) => e.entryId === entryId);
-      if (!entry) return;
+    function handleCustomDanmaku(e) {
+      e.preventDefault();
+      const input = document.getElementById('danmakuInput');
+      const val = input.value.trim();
+      if (!val) return;
+      playClickSound();
+      const palette = ['#A3E635', '#FACC15', '#F472B6', '#38BDF8', '#FB923C'];
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      launchDanmaku(`💬 ${val}`, color);
+      input.value = '';
+    }
 
-      entry.crowned = !entry.crowned;
-      saveAwardsData();
-      renderAwardsGrid();
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastMsg');
+      if (!box || !text) return;
+      text.textContent = msg;
+      box.classList.remove('opacity-0');
+      box.classList.add('opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('opacity-100');
+        box.classList.add('opacity-0');
+      }, 2400);
+    }
 
-      const host = getHostById(entry.hostId);
-      if (entry.crowned) {
-        playStampSound();
-        playFanfareSound();
-        launchConfetti(100);
-        const nomTitle = entry.nomination || award.name;
-        sendDanmaku(`👑【${host.name}】正式盖章颁出：《${nomTitle}》喜提《${award.name}》！`, '#A3E635');
-        showToast(`🏆 已由【${host.name}】盖章颁出《${award.name}》！`);
+    function toggleFullscreenStage() {
+      playClickSound();
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {
+          showToast('🖥️ 当前环境限制全屏，可按 F11 进入全屏直播模式');
+        });
       } else {
-        playClickSound();
-        showToast('已取消该条目的加冕状态');
+        document.exitFullscreen().catch(() => {});
       }
     }
 
-    // 听众翻盘投票
-    function castAudienceVote(awardId, entryId) {
-      playClickSound();
-      const award = awardsData.find((a) => a.id === awardId);
-      const entry = award && award.entries.find((e) => e.entryId === entryId);
-      if (entry) {
-        entry.votes = (entry.votes || 0) + 1;
-        saveAwardsData();
-        renderAwardsGrid();
-        const host = getHostById(entry.hostId);
-        showToast(`🗳️ 投票成功！已为【${host.name}】的提名贡献一票！`);
+    // 礼花粒子动画系统
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const confettiCtx = confettiCanvas ? confettiCanvas.getContext('2d') : null;
+    let particles = [];
+    let confettiAnimId = null;
+
+    function resizeConfettiCanvas() {
+      if (!confettiCanvas) return;
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function fireConfetti(count = 60) {
+      if (!confettiCanvas || !confettiCtx) return;
+      const colors = ['#FF6B35', '#8B5CF6', '#A3E635', '#F43F5E', '#FACC15', '#38BDF8'];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: window.innerWidth * (0.2 + Math.random() * 0.6),
+          y: window.innerHeight * 0.45,
+          vx: (Math.random() - 0.5) * 16,
+          vy: -Math.random() * 14 - 4,
+          size: Math.random() * 9 + 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          life: 1,
+        });
+      }
+      if (!confettiAnimId) {
+        animateConfetti();
       }
     }
 
-    /* =========================================================================
-       6. 模块 3：结尾加冕 · 临时自创奖状生成器 & PNG 导出（自动保存修改）
-       ========================================================================= */
-    const CERT_STORAGE_KEY = 'moon_gravity_cert_2026_v1';
-    let currentSticker = '🌙 偏心认证';
-    let selectedCertHostIds = ['h1'];
+    function animateConfetti() {
+      if (!confettiCtx || !confettiCanvas) return;
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.35;
+        p.rotation += p.vRot;
+        p.life -= 0.012;
 
-    function loadCertState() {
-      try {
-        const raw = localStorage.getItem(CERT_STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return null;
-    }
+        confettiCtx.save();
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate((p.rotation * Math.PI) / 180);
+        confettiCtx.globalAlpha = Math.max(0, p.life);
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        confettiCtx.restore();
+      });
 
-    function saveCertState() {
-      try {
-        const state = {
-          awardName: document.getElementById('certAwardName')?.value || '',
-          winner: document.getElementById('certWinner')?.value || '',
-          reason: document.getElementById('certReason')?.value || '',
-          presenter: document.getElementById('certPresenter')?.value || '',
-          theme: document.getElementById('certTheme')?.value || 'rose',
-          sticker: currentSticker,
-          selectedCertHostIds,
-        };
-        localStorage.setItem(CERT_STORAGE_KEY, JSON.stringify(state));
-        markSavedNow();
-      } catch (e) {}
-    }
-
-    function applySavedCertState() {
-      const saved = loadCertState();
-      if (!saved) {
-        syncCertPresenterFromHosts();
-        return;
-      }
-      if (saved.awardName !== undefined) document.getElementById('certAwardName').value = saved.awardName;
-      if (saved.winner !== undefined) document.getElementById('certWinner').value = saved.winner;
-      if (saved.reason !== undefined) document.getElementById('certReason').value = saved.reason;
-      if (saved.theme) document.getElementById('certTheme').value = saved.theme;
-      if (saved.sticker) {
-        currentSticker = saved.sticker;
-        document.getElementById('certStickerBadge').textContent = saved.sticker;
-      }
-      if (Array.isArray(saved.selectedCertHostIds) && saved.selectedCertHostIds.length > 0) {
-        selectedCertHostIds = saved.selectedCertHostIds.filter((id) => hostsData.some((h) => h.id === id));
-        if (selectedCertHostIds.length === 0) selectedCertHostIds = [hostsData[0].id];
-      }
-      renderCertHostCheckboxes();
-      if (saved.presenter !== undefined) {
-        document.getElementById('certPresenter').value = saved.presenter;
-      }
-      updateCertPreview(false);
-    }
-
-    function renderCertHostCheckboxes() {
-      const box = document.getElementById('certHostCheckboxes');
-      if (!box) return;
-      box.innerHTML = hostsData.map((h) => {
-        const active = selectedCertHostIds.includes(h.id);
-        return `
-          <button type="button" onclick="toggleCertHost('${h.id}')"
-                  style="${active ? `background:${h.badgeBg}; color:${h.badgeText}` : ''}"
-                  class="neo-btn ${active ? '' : 'bg-white text-inkBlack'} text-xs font-black px-2.5 py-1 flex items-center gap-1">
-            <span>${active ? '☑' : '☐'}</span>
-            <span>${h.emoji} ${escapeHtml(h.name)}</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function toggleCertHost(hostId) {
-      playClickSound();
-      if (selectedCertHostIds.includes(hostId)) {
-        if (selectedCertHostIds.length > 1) {
-          selectedCertHostIds = selectedCertHostIds.filter((id) => id !== hostId);
-        }
+      particles = particles.filter((p) => p.life > 0 && p.y < confettiCanvas.height + 30);
+      if (particles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
       } else {
-        selectedCertHostIds.push(hostId);
+        confettiAnimId = null;
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
       }
-      syncCertPresenterFromHosts();
-    }
-
-    function selectAllCertPresenters() {
-      playClickSound();
-      selectedCertHostIds = hostsData.map((h) => h.id);
-      syncCertPresenterFromHosts();
-    }
-
-    function syncCertPresenterFromHosts() {
-      renderCertHostCheckboxes();
-      const names = hostsData
-        .filter((h) => selectedCertHostIds.includes(h.id))
-        .map((h) => h.name);
-      const label = names.length === hostsData.length
-        ? `《月有引力》全体主播 (${names.join('、')})`
-        : `《月有引力》${names.join(' & ')}`;
-      document.getElementById('certPresenter').value = label;
-      updateCertPreview(true);
-    }
-
-    function setCertSticker(st) {
-      currentSticker = st;
-      playClickSound();
-      document.getElementById('certStickerBadge').textContent = st;
-      saveCertState();
-    }
-
-    function updateCertPreview(shouldSave = true) {
-      const awardName = document.getElementById('certAwardName').value || '年度最佳离谱自创奖';
-      const winner = document.getElementById('certWinner').value || '我自己';
-      const reason = document.getElementById('certReason').value || '因为我值得！';
-      const presenter = document.getElementById('certPresenter').value || '《月有引力》主播';
-      const theme = document.getElementById('certTheme').value;
-
-      document.getElementById('previewAwardName').textContent = awardName;
-      document.getElementById('previewWinner').textContent = winner;
-      document.getElementById('previewReason').textContent = reason;
-      document.getElementById('previewPresenter').textContent = presenter;
-
-      const card = document.getElementById('certPreviewCard');
-      const bgMap = {
-        rose: 'from-rose-100 via-moonWhite to-amber-100',
-        purple: 'from-purple-200 via-moonWhite to-pink-100',
-        green: 'from-lime-200 via-moonWhite to-emerald-100',
-        orange: 'from-orange-200 via-moonWhite to-yellow-100',
-      };
-      card.className = `neo-card bg-gradient-to-br ${bgMap[theme]} p-6 sm:p-10 relative overflow-hidden`;
-      if (shouldSave) saveCertState();
-    }
-
-    function celebrateCert() {
-      playFanfareSound();
-      playStampSound();
-      launchConfetti(140);
-      const winner = document.getElementById('certWinner').value;
-      const award = document.getElementById('certAwardName').value;
-      sendDanmaku(`🎉 热烈祝贺【${winner}】荣获《${award}》！`, '#FF6B2B');
-      showToast('🎉 专属奖状已加冕生效！');
-    }
-
-    // 纯原生 Canvas 绘制高清奖状并下载 PNG（无需第三方截图库，100% 稳定可离线）
-    function downloadCertPNG() {
-      playClickSound();
-      const c = document.createElement('canvas');
-      c.width = 1200;
-      c.height = 840;
-      const g = c.getContext('2d');
-
-      const theme = document.getElementById('certTheme').value;
-      const bgColors = {
-        rose: '#FFE4E6',
-        purple: '#F3E8FF',
-        green: '#ECFCCB',
-        orange: '#FFEDD5',
-      };
-
-      // 背景底色与波点
-      g.fillStyle = bgColors[theme] || '#FFE4E6';
-      g.fillRect(0, 0, c.width, c.height);
-      g.fillStyle = '#18181B';
-      for (let x = 30; x < c.width; x += 36) {
-        for (let y = 30; y < c.height; y += 36) {
-          g.beginPath();
-          g.arc(x, y, 1.5, 0, Math.PI * 2);
-          g.fill();
-        }
-      }
-
-      // 外层粗黑框与白底卡片
-      g.fillStyle = '#18181B';
-      g.fillRect(68, 68, 1080, 720);
-      g.fillStyle = '#FFFFFF';
-      g.fillRect(54, 54, 1080, 720);
-      g.lineWidth = 6;
-      g.strokeStyle = '#18181B';
-      g.strokeRect(54, 54, 1080, 720);
-
-      // 内层虚线框
-      g.setLineDash([14, 10]);
-      g.lineWidth = 4;
-      g.strokeRect(82, 82, 1024, 664);
-      g.setLineDash([]);
-
-      // 顶部标签
-      g.fillStyle = '#18181B';
-      g.fillRect(430, 115, 340, 42);
-      g.fillStyle = '#A3E635';
-      g.font = 'bold 20px sans-serif';
-      g.textAlign = 'center';
-      g.fillText('MOON GRAVITY AWARDS 2026', 600, 143);
-
-      // 主标题
-      g.fillStyle = '#18181B';
-      g.font = 'bold 52px sans-serif';
-      g.fillText('《月有引力》年度荣誉奖状', 600, 225);
-
-      g.fillStyle = '#71717A';
-      g.font = 'bold 20px sans-serif';
-      g.fillText('不权威 · 不公正 · 接受反驳但决不悔改', 600, 265);
-
-      // 奖名红底横幅
-      const awardName = document.getElementById('certAwardName').value || '年度自创奖';
-      g.fillStyle = '#E11D48';
-      g.fillRect(200, 310, 800, 74);
-      g.lineWidth = 4;
-      g.strokeStyle = '#18181B';
-      g.strokeRect(200, 310, 800, 74);
-      g.fillStyle = '#FFFFFF';
-      g.font = 'bold 34px sans-serif';
-      g.fillText(awardName.slice(0, 22), 600, 358);
-
-      // 获奖人
-      const winner = document.getElementById('certWinner').value || '我自己';
-      g.fillStyle = '#7C3AED';
-      g.font = 'bold 46px sans-serif';
-      g.fillText(`颁予：${winner.slice(0, 18)}`, 600, 460);
-
-      // 颁奖词
-      const reason = document.getElementById('certReason').value || '';
-      g.fillStyle = '#F4F4F5';
-      g.fillRect(180, 500, 840, 110);
-      g.lineWidth = 3;
-      g.strokeStyle = '#18181B';
-      g.strokeRect(180, 500, 840, 110);
-      g.fillStyle = '#27272A';
-      g.font = 'bold 22px sans-serif';
-      const line1 = reason.slice(0, 32);
-      const line2 = reason.slice(32, 64);
-      g.fillText(line1, 600, 545);
-      if (line2) g.fillText(line2, 600, 582);
-
-      // 底部署名与贴纸
-      const presenter = document.getElementById('certPresenter').value || '《月有引力》主播';
-      g.fillStyle = '#18181B';
-      g.font = 'bold 24px sans-serif';
-      g.textAlign = 'left';
-      g.fillText(`日期：2026年12月`, 130, 695);
-      g.textAlign = 'right';
-      g.fillText(`首席偏心官：${presenter}`, 1060, 695);
-
-      // 右上角贴纸
-      g.save();
-      g.translate(980, 140);
-      g.rotate(0.12);
-      g.fillStyle = '#FF6B2B';
-      g.fillRect(-110, -28, 220, 56);
-      g.strokeRect(-110, -28, 220, 56);
-      g.fillStyle = '#FFFFFF';
-      g.textAlign = 'center';
-      g.font = 'bold 24px sans-serif';
-      g.fillText(currentSticker, 0, 9);
-      g.restore();
-
-      const link = document.createElement('a');
-      link.download = `月有引力2026_荣誉奖状_${winner}.png`;
-      link.href = c.toDataURL('image/png');
-      link.click();
-      showToast('📥 奖状高清 PNG 已生成并开始下载！');
     }
 
     // 页面首次初始化
     window.addEventListener('DOMContentLoaded', () => {
+      updateProgressBadge();
+      updateCategoryCountsUI();
       syncAllHostsUI();
-      syncTopCategoryButtons();
+      updateStickyAwardsOffset();
       applySavedCertState();
+      updateSnapshotStatusUI();
     });
   </script>
 </body>
