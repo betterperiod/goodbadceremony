@@ -216,7 +216,7 @@
     <div class="border-2 border-inkBlack rounded-xl bg-amber-50/90 px-3 py-1.5 shadow-neoSm">
       <div onclick="toggleBackupDrawer()" class="flex items-center justify-between gap-2 cursor-pointer select-none">
         <div class="flex flex-wrap items-center gap-1.5">
-          <span id="saveStatusBadge" class="text-[11px] sm:text-xs font-black bg-emerald-200 text-emerald-950 border border-inkBlack px-2 py-0.5 rounded-full">
+          <span id="saveStatusBadge" aria-live="polite" class="text-[11px] sm:text-xs font-black bg-emerald-200 text-emerald-950 border border-inkBlack px-2 py-0.5 rounded-full">
             ✅ 已自动保存
           </span>
           <span class="text-[11px] sm:text-xs font-bold text-zinc-600">
@@ -234,7 +234,7 @@
       <!-- 默认隐藏的折叠内容区 -->
       <div id="backupDrawerContent" class="hidden mt-2 pt-2 border-t border-dashed border-inkBlack/30 space-y-2">
         <p class="text-xs font-bold text-zinc-700">
-          所有修改<strong>自动实时保存</strong>；录好后可存为本地快照，直播中随时一键恢复，无需重新导入文件：
+          修改会自动保存；配置云端后可跨设备同步。也可存为台本快照，直播中随时恢复：
         </p>
         <div class="flex flex-wrap items-center gap-2">
           <button onclick="saveLocalSnapshot()" class="neo-btn bg-emerald-300 hover:bg-emerald-400 text-inkBlack font-black text-xs sm:text-sm px-3 py-1.5">
@@ -830,6 +830,30 @@
     const HOSTS_STORAGE_KEY = 'moon_gravity_hosts_v4';
     const AWARDS_STORAGE_KEY = 'moon_gravity_awards_v4';
     const CERT_STORAGE_KEY = 'moon_gravity_cert_v4';
+    const SUPABASE_URL = 'https://vnkiqoyxpsyrltcqnzvp.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_6tCHMzRyrqICFs4qcFGdJw_6BSdvRSo';
+
+    let cloudReady = false;
+    let cloudSaveTimer = null;
+    let cloudSaveQueue = Promise.resolve();
+    let cloudSaveVersion = 0;
+
+    function isCloudConfigured() {
+      return Boolean(SUPABASE_URL.trim() && SUPABASE_ANON_KEY.trim());
+    }
+
+    function setStorageStatus(message, state = 'local') {
+      const badge = document.getElementById('saveStatusBadge');
+      if (!badge) return;
+      const colors = {
+        local: 'bg-amber-200 text-amber-950',
+        syncing: 'bg-sky-200 text-sky-950',
+        synced: 'bg-emerald-200 text-emerald-950',
+        error: 'bg-rose-200 text-rose-950',
+      };
+      badge.className = `text-[11px] sm:text-xs font-black border border-inkBlack px-2 py-0.5 rounded-full ${colors[state] || colors.local}`;
+      badge.textContent = message;
+    }
 
     const CATEGORY_META = {
       private: {
@@ -1059,16 +1083,20 @@
     let stageMode = 'prep';
 
     function markSavedNow() {
-      const badge = document.getElementById('saveStatusBadge');
-      if (!badge) return;
-      const now = new Date().toTimeString().slice(0, 8);
-      badge.textContent = `✅ 已自动保存 (${now})`;
+      if (cloudReady) {
+        setStorageStatus('☁️ 正在同步云端…', 'syncing');
+      } else if (isCloudConfigured()) {
+        setStorageStatus('⚠️ 已存本机，云端未连接', 'error');
+      } else {
+        setStorageStatus('💾 已保存至本机（未配置云端）', 'local');
+      }
     }
 
     function saveHostsData() {
       try {
         localStorage.setItem(HOSTS_STORAGE_KEY, JSON.stringify(hostsData));
         markSavedNow();
+        scheduleCloudSave();
       } catch (e) {}
     }
 
@@ -1076,7 +1104,34 @@
       try {
         localStorage.setItem(AWARDS_STORAGE_KEY, JSON.stringify(awardsData));
         markSavedNow();
+        scheduleCloudSave();
       } catch (e) {}
+    }
+
+    function scheduleCloudSave() {
+      if (!cloudReady) return;
+      cloudSaveVersion += 1;
+      clearTimeout(cloudSaveTimer);
+      cloudSaveTimer = setTimeout(() => {
+        cloudSaveTimer = null;
+        const version = cloudSaveVersion;
+        const payload = buildSharedPayload();
+        const operation = cloudSaveQueue.catch(() => {}).then(() => writeSharedState(payload, false));
+        cloudSaveQueue = operation;
+        operation.then(
+          () => {
+            if (version === cloudSaveVersion && !cloudSaveTimer) {
+              setStorageStatus('☁️ 云端已同步', 'synced');
+            }
+          },
+          (error) => {
+            console.error('Cloud sync failed:', error);
+            if (version === cloudSaveVersion) {
+              setStorageStatus('⚠️ 云端同步失败，仅本机保存', 'error');
+            }
+          },
+        );
+      }, 500);
     }
 
     // =========================================================================
@@ -1930,6 +1985,7 @@
           sticker: currentSticker,
         }));
         markSavedNow();
+        scheduleCloudSave();
       } catch (e) {}
     }
 
@@ -2083,6 +2139,115 @@
       };
     }
 
+    function buildSharedPayload() {
+      const payload = buildCurrentPayload();
+      try {
+        const snapshot = localStorage.getItem(SNAPSHOT_STORAGE_KEY);
+        payload.snapshot = snapshot ? JSON.parse(snapshot) : null;
+      } catch (error) {
+        console.error('Could not read the local snapshot:', error);
+        payload.snapshot = null;
+      }
+      return payload;
+    }
+
+    async function sharedStateRequest(path, options = {}) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 10000);
+      try {
+        const response = await fetch(`${SUPABASE_URL.replace(/\/+$/, '')}/rest/v1/${path}`, {
+          ...options,
+          signal: controller.signal,
+          headers: {
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+            'Content-Type': 'application/json',
+            ...options.headers,
+          },
+        });
+        const body = await response.text();
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}: ${body.slice(0, 300)}`);
+        }
+        return body ? JSON.parse(body) : null;
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    function readSharedState() {
+      return sharedStateRequest('shared_app_state?id=eq.main&select=payload&limit=1');
+    }
+
+    function writeSharedState(payload, keepExisting) {
+      const resolution = keepExisting ? 'ignore-duplicates' : 'merge-duplicates';
+      return sharedStateRequest('shared_app_state?on_conflict=id', {
+        method: 'POST',
+        headers: { Prefer: `resolution=${resolution},return=minimal` },
+        body: JSON.stringify({
+          id: 'main',
+          payload,
+          updated_at: new Date().toISOString(),
+        }),
+      });
+    }
+
+    function applySharedPayload(payload) {
+      if (!payload || !Array.isArray(payload.hostsData) || !payload.hostsData.length ||
+          !Array.isArray(payload.awardsData) || !payload.awardsData.length) {
+        throw new Error('云端数据格式无效，未覆盖本机数据。');
+      }
+      hostsData = JSON.parse(JSON.stringify(payload.hostsData));
+      awardsData = JSON.parse(JSON.stringify(payload.awardsData));
+      try {
+        localStorage.setItem(HOSTS_STORAGE_KEY, JSON.stringify(hostsData));
+        localStorage.setItem(AWARDS_STORAGE_KEY, JSON.stringify(awardsData));
+        if (payload.certState) {
+          localStorage.setItem(CERT_STORAGE_KEY, JSON.stringify(payload.certState));
+        } else {
+          localStorage.removeItem(CERT_STORAGE_KEY);
+        }
+        if (Object.prototype.hasOwnProperty.call(payload, 'snapshot')) {
+          if (payload.snapshot) {
+            localStorage.setItem(SNAPSHOT_STORAGE_KEY, JSON.stringify(payload.snapshot));
+          } else {
+            localStorage.removeItem(SNAPSHOT_STORAGE_KEY);
+          }
+        }
+      } catch (error) {
+        console.error('Could not cache shared data locally:', error);
+      }
+    }
+
+    async function initializeCloudState() {
+      if (!isCloudConfigured()) {
+        setStorageStatus('💾 仅本机保存（未配置云端）', 'local');
+        return;
+      }
+
+      setStorageStatus('☁️ 正在连接云端…', 'syncing');
+      try {
+        let rows = await readSharedState();
+        if (!Array.isArray(rows)) {
+          throw new Error('云端返回了无法识别的数据。');
+        }
+        if (rows.length === 0) {
+          await writeSharedState(buildSharedPayload(), true);
+          rows = await readSharedState();
+        }
+        if (!rows.length) {
+          throw new Error('云端没有返回已保存的数据。');
+        }
+        applySharedPayload(rows[0].payload);
+        cloudReady = true;
+        setStorageStatus('☁️ 云端已同步', 'synced');
+      } catch (error) {
+        cloudReady = false;
+        console.error('Cloud initialization failed:', error);
+        setStorageStatus('⚠️ 云端连接失败，仅本机保存', 'error');
+      }
+    }
+
     function updateSnapshotStatusUI() {
       const statusEl = document.getElementById('snapshotStatusText');
       if (!statusEl) return;
@@ -2090,7 +2255,7 @@
         const raw = localStorage.getItem(SNAPSHOT_STORAGE_KEY);
         if (raw) {
           const snap = JSON.parse(raw);
-          statusEl.innerHTML = `✅ 已锁定本地台本快照（保存于 <strong>${escapeHtml(snap.savedAt || '刚刚')}</strong>，共 ${snap.awardsData ? snap.awardsData.length : 0} 个奖项，点“⏪ 一键恢复”即可秒回此版本）`;
+          statusEl.innerHTML = `✅ 已锁定台本快照（保存于 <strong>${escapeHtml(snap.savedAt || '刚刚')}</strong>，共 ${snap.awardsData ? snap.awardsData.length : 0} 个奖项，点“⏪ 一键恢复”即可秒回此版本）`;
         }
       } catch (e) {}
     }
@@ -2101,6 +2266,7 @@
         const payload = buildCurrentPayload();
         localStorage.setItem(SNAPSHOT_STORAGE_KEY, JSON.stringify(payload));
         updateSnapshotStatusUI();
+        scheduleCloudSave();
         showToast('📌 已锁定当前台本快照！直播中随时可点“⏪ 一键恢复”');
       } catch (e) {
         showToast('❌ 快照保存失败，请检查浏览器存储空间');
@@ -2318,7 +2484,8 @@
     }
 
     // 页面首次初始化
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
+      await initializeCloudState();
       syncStageModeButtonUI();
       updateProgressBadge();
       updateCategoryCountsUI();
