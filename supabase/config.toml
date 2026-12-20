@@ -1,0 +1,2 @@
+[functions.protected-shared-state]
+verify_jwt = false

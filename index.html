@@ -186,6 +186,11 @@
           <span class="hidden sm:inline">音效开</span>
         </button>
 
+        <button onclick="toggleEditAccess()" id="editAccessBtn"
+                class="neo-btn bg-white hover:bg-zinc-100 text-inkBlack font-black text-xs sm:text-sm px-3.5 py-2">
+          🔒 <span class="hidden sm:inline">解锁编辑</span>
+        </button>
+
         <button onclick="toggleFullscreenStage()"
                 class="neo-btn bg-white hover:bg-zinc-100 text-inkBlack font-black text-xs sm:text-sm px-3.5 py-2"
                 title="直播投屏全屏模式">
@@ -626,6 +631,25 @@
     </div>
   </div>
 
+  <div id="editAccessDialog" class="hidden fixed inset-0 z-[60] bg-inkBlack/70 px-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="editAccessTitle">
+    <form onsubmit="authenticateEditAccess(event)" class="neo-card bg-white w-full max-w-md p-6 space-y-4">
+      <div>
+        <h2 id="editAccessTitle" class="font-display text-2xl">🔐 解锁台本编辑</h2>
+        <p class="text-sm font-bold text-zinc-600 mt-1">弹幕区和自创奖状无需解锁。</p>
+      </div>
+      <label class="block text-sm font-black text-zinc-700">
+        编辑密码
+        <input id="editPasswordInput" type="password" inputmode="numeric" autocomplete="current-password" required
+               class="w-full mt-1 border-3 border-inkBlack rounded-xl px-3.5 py-2.5 font-bold text-base focus:outline-none focus:bg-amber-50" />
+      </label>
+      <p id="editAccessError" class="hidden text-sm font-bold text-red-700" role="alert"></p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeEditAccessDialog()" class="neo-btn bg-white px-4 py-2 font-black">取消</button>
+        <button type="submit" class="neo-btn bg-acidGreen px-4 py-2 font-black">验证并解锁</button>
+      </div>
+    </form>
+  </div>
+
   <script>
     // =========================================================================
     // 1. Web Audio API 直播合成音效系统（无需外部音频链接）
@@ -832,11 +856,13 @@
     const CERT_STORAGE_KEY = 'moon_gravity_cert_v4';
     const SUPABASE_URL = 'https://vnkiqoyxpsyrltcqnzvp.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_6tCHMzRyrqICFs4qcFGdJw_6BSdvRSo';
+    const EDIT_SESSION_STORAGE_KEY = 'moon_gravity_edit_session_v1';
 
     let cloudReady = false;
     let cloudSaveTimer = null;
     let cloudSaveQueue = Promise.resolve();
     let cloudSaveVersion = 0;
+    let certCloudSaveTimer = null;
 
     function isCloudConfigured() {
       return Boolean(SUPABASE_URL.trim() && SUPABASE_ANON_KEY.trim());
@@ -853,6 +879,86 @@
       };
       badge.className = `text-[11px] sm:text-xs font-black border border-inkBlack px-2 py-0.5 rounded-full ${colors[state] || colors.local}`;
       badge.textContent = message;
+    }
+
+    function getEditSession() {
+      try {
+        const session = JSON.parse(sessionStorage.getItem(EDIT_SESSION_STORAGE_KEY) || 'null');
+        if (session && session.token && Number(session.expiresAt) > Date.now()) return session;
+      } catch (error) {
+        console.error('Could not read the editor session:', error);
+      }
+      sessionStorage.removeItem(EDIT_SESSION_STORAGE_KEY);
+      return null;
+    }
+
+    function updateEditAccessUI() {
+      const unlocked = Boolean(getEditSession());
+      ['module-opening', 'module-awards', 'backupDrawerContent'].forEach((id) => {
+        const element = document.getElementById(id);
+        if (element) element.inert = !unlocked;
+      });
+      const button = document.getElementById('editAccessBtn');
+      if (button) {
+        button.innerHTML = unlocked
+          ? '🔓 <span class="hidden sm:inline">锁定编辑</span>'
+          : '🔒 <span class="hidden sm:inline">解锁编辑</span>';
+      }
+    }
+
+    function toggleEditAccess() {
+      if (getEditSession()) {
+        sessionStorage.removeItem(EDIT_SESSION_STORAGE_KEY);
+        updateEditAccessUI();
+        showToast('🔒 台本编辑已锁定');
+        return;
+      }
+      const dialog = document.getElementById('editAccessDialog');
+      const input = document.getElementById('editPasswordInput');
+      const error = document.getElementById('editAccessError');
+      error.classList.add('hidden');
+      error.textContent = '';
+      dialog.classList.remove('hidden');
+      input.value = '';
+      input.focus();
+    }
+
+    function closeEditAccessDialog() {
+      document.getElementById('editAccessDialog').classList.add('hidden');
+    }
+
+    async function authenticateEditAccess(event) {
+      event.preventDefault();
+      const input = document.getElementById('editPasswordInput');
+      const error = document.getElementById('editAccessError');
+      const submit = event.currentTarget.querySelector('button[type="submit"]');
+      submit.disabled = true;
+      error.classList.add('hidden');
+      try {
+        const response = await fetch(`${SUPABASE_URL.replace(/\/+$/, '')}/functions/v1/protected-shared-state`, {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_ANON_KEY,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ action: 'authenticate', password: input.value }),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || '密码验证失败，请稍后重试。');
+        sessionStorage.setItem(EDIT_SESSION_STORAGE_KEY, JSON.stringify({
+          token: result.token,
+          expiresAt: result.expiresAt,
+        }));
+        closeEditAccessDialog();
+        updateEditAccessUI();
+        showToast('🔓 台本编辑已解锁');
+        if (cloudReady) scheduleCloudSave();
+      } catch (err) {
+        error.textContent = err.message || '密码验证失败，请稍后重试。';
+        error.classList.remove('hidden');
+      } finally {
+        submit.disabled = false;
+      }
     }
 
     const CATEGORY_META = {
@@ -1084,7 +1190,10 @@
 
     function markSavedNow() {
       if (cloudReady) {
-        setStorageStatus('☁️ 正在同步云端…', 'syncing');
+        setStorageStatus(
+          getEditSession() ? '☁️ 正在同步云端…' : '💾 已存本机（解锁后同步主台本）',
+          getEditSession() ? 'syncing' : 'local',
+        );
       } else if (isCloudConfigured()) {
         setStorageStatus('⚠️ 已存本机，云端未连接', 'error');
       } else {
@@ -1109,7 +1218,7 @@
     }
 
     function scheduleCloudSave() {
-      if (!cloudReady) return;
+      if (!cloudReady || !getEditSession()) return;
       cloudSaveVersion += 1;
       clearTimeout(cloudSaveTimer);
       cloudSaveTimer = setTimeout(() => {
@@ -1127,10 +1236,28 @@
           (error) => {
             console.error('Cloud sync failed:', error);
             if (version === cloudSaveVersion) {
+              if (!getEditSession()) updateEditAccessUI();
               setStorageStatus('⚠️ 云端同步失败，仅本机保存', 'error');
             }
           },
         );
+      }, 500);
+    }
+
+    function scheduleCertCloudSave() {
+      if (!cloudReady) return;
+      clearTimeout(certCloudSaveTimer);
+      certCloudSaveTimer = setTimeout(async () => {
+        certCloudSaveTimer = null;
+        try {
+          const payload = JSON.parse(localStorage.getItem(CERT_STORAGE_KEY) || 'null');
+          if (!payload) return;
+          await writeSharedCertState(payload);
+          setStorageStatus('☁️ 自创奖状已同步', 'synced');
+        } catch (error) {
+          console.error('Certificate sync failed:', error);
+          setStorageStatus('⚠️ 自创奖状云端同步失败', 'error');
+        }
       }, 500);
     }
 
@@ -1985,7 +2112,7 @@
           sticker: currentSticker,
         }));
         markSavedNow();
-        scheduleCloudSave();
+        scheduleCertCloudSave();
       } catch (e) {}
     }
 
@@ -2141,9 +2268,17 @@
 
     function buildSharedPayload() {
       const payload = buildCurrentPayload();
+      delete payload.certState;
       try {
         const snapshot = localStorage.getItem(SNAPSHOT_STORAGE_KEY);
-        payload.snapshot = snapshot ? JSON.parse(snapshot) : null;
+        if (snapshot) {
+          payload.snapshot = JSON.parse(snapshot);
+          if (payload.snapshot && typeof payload.snapshot === 'object') {
+            delete payload.snapshot.certState;
+          }
+        } else {
+          payload.snapshot = null;
+        }
       } catch (error) {
         console.error('Could not read the local snapshot:', error);
         payload.snapshot = null;
@@ -2179,17 +2314,38 @@
       return sharedStateRequest('shared_app_state?id=eq.main&select=payload&limit=1');
     }
 
-    function writeSharedState(payload, keepExisting) {
-      const resolution = keepExisting ? 'ignore-duplicates' : 'merge-duplicates';
-      return sharedStateRequest('shared_app_state?on_conflict=id', {
+    function readSharedCertState() {
+      return sharedStateRequest('shared_cert_state?id=eq.main&select=payload&limit=1');
+    }
+
+    function writeSharedCertState(payload) {
+      return sharedStateRequest('shared_cert_state?on_conflict=id', {
         method: 'POST',
-        headers: { Prefer: `resolution=${resolution},return=minimal` },
-        body: JSON.stringify({
-          id: 'main',
-          payload,
-          updated_at: new Date().toISOString(),
-        }),
+        headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify({ id: 'main', payload, updated_at: new Date().toISOString() }),
       });
+    }
+
+    async function writeSharedState(payload) {
+      const session = getEditSession();
+      if (!session) throw new Error('编辑会话已过期，请重新输入密码。');
+      const response = await fetch(`${SUPABASE_URL.replace(/\/+$/, '')}/functions/v1/protected-shared-state`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ action: 'write', token: session.token, payload }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        if (response.status === 401) {
+          sessionStorage.removeItem(EDIT_SESSION_STORAGE_KEY);
+          updateEditAccessUI();
+        }
+        throw new Error(result.error || `HTTP ${response.status}`);
+      }
+      return result;
     }
 
     function applySharedPayload(payload) {
@@ -2202,11 +2358,6 @@
       try {
         localStorage.setItem(HOSTS_STORAGE_KEY, JSON.stringify(hostsData));
         localStorage.setItem(AWARDS_STORAGE_KEY, JSON.stringify(awardsData));
-        if (payload.certState) {
-          localStorage.setItem(CERT_STORAGE_KEY, JSON.stringify(payload.certState));
-        } else {
-          localStorage.removeItem(CERT_STORAGE_KEY);
-        }
         if (Object.prototype.hasOwnProperty.call(payload, 'snapshot')) {
           if (payload.snapshot) {
             localStorage.setItem(SNAPSHOT_STORAGE_KEY, JSON.stringify(payload.snapshot));
@@ -2227,20 +2378,22 @@
 
       setStorageStatus('☁️ 正在连接云端…', 'syncing');
       try {
-        let rows = await readSharedState();
+        const rows = await readSharedState();
         if (!Array.isArray(rows)) {
           throw new Error('云端返回了无法识别的数据。');
         }
-        if (rows.length === 0) {
-          await writeSharedState(buildSharedPayload(), true);
-          rows = await readSharedState();
-        }
-        if (!rows.length) {
-          throw new Error('云端没有返回已保存的数据。');
-        }
-        applySharedPayload(rows[0].payload);
+        if (rows.length) applySharedPayload(rows[0].payload);
+
+        const certRows = await readSharedCertState();
+        if (!Array.isArray(certRows)) throw new Error('云端自创奖状数据格式无效。');
+        const certState = certRows[0]?.payload || rows[0]?.payload?.certState;
+        if (certState) localStorage.setItem(CERT_STORAGE_KEY, JSON.stringify(certState));
+
         cloudReady = true;
-        setStorageStatus('☁️ 云端已同步', 'synced');
+        setStorageStatus(rows.length ? '☁️ 云端已同步' : '☁️ 云端已连接，解锁后保存台本', rows.length ? 'synced' : 'local');
+        if (!certRows.length && rows[0]?.payload?.certState) {
+          await writeSharedCertState(rows[0].payload.certState);
+        }
       } catch (error) {
         cloudReady = false;
         console.error('Cloud initialization failed:', error);
@@ -2485,6 +2638,7 @@
 
     // 页面首次初始化
     window.addEventListener('DOMContentLoaded', async () => {
+      updateEditAccessUI();
       await initializeCloudState();
       syncStageModeButtonUI();
       updateProgressBadge();
