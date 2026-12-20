@@ -206,7 +206,7 @@
       </button>
       <button onclick="switchModule('cert')" id="nav-cert"
               class="nav-tab neo-btn bg-white text-inkBlack font-black text-sm sm:text-base px-4 py-2 whitespace-nowrap">
-        3. 📜 结尾加冕 · 临时自创奖状
+        3. 📜 结尾加冕 · 自创奖状
       </button>
     </nav>
   </header>
@@ -395,7 +395,7 @@
             <span>➔</span>
             <span class="bg-white px-3 py-1.5 rounded-lg border-2 border-inkBlack">2. 逐条揭晓主播与奖项</span>
             <span>➔</span>
-            <span class="bg-white px-3 py-1.5 rounded-lg border-2 border-inkBlack">3. 结尾临时自创奖</span>
+            <span class="bg-white px-3 py-1.5 rounded-lg border-2 border-inkBlack">3. 结尾自创奖</span>
           </div>
           <button onclick="switchModule('awards')"
                   class="neo-btn bg-[#FF4D8D] hover:bg-pink-600 text-white font-display text-xl sm:text-2xl px-6 py-3.5">
@@ -473,14 +473,14 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- 模块 3：【结尾加冕 · 临时自创奖状生成器】 -->
+    <!-- 模块 3：【结尾加冕 · 自创奖状生成器】 -->
     <!-- ========================================================= -->
     <section id="module-cert" class="hidden space-y-6">
       <div class="neo-card bg-gradient-to-r from-rose-200 via-amber-100 to-blue-200 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <span class="bg-[#2563EB] text-white text-xs sm:text-sm font-black px-3 py-1 rounded-md">FINALE · FREE AWARD</span>
-          <h2 class="font-display text-3xl sm:text-4xl text-inkBlack mt-2">结尾加冕 · 临时自创奖状生成器</h2>
-          <p class="text-sm sm:text-base font-bold text-zinc-700 mt-1">现场临时编一个奖，颁给搭档、剪辑师、猫猫、某杯奶茶，或者今天的自己！</p>
+          <h2 class="font-display text-3xl sm:text-4xl text-inkBlack mt-2">结尾加冕 · 自创奖状生成器</h2>
+          <p class="text-sm sm:text-base font-bold text-zinc-700 mt-1">邀请大家编一个奖，颁给你的搭档、猫猫狗狗、某杯奶茶，或者今天的自己！</p>
         </div>
         <button onclick="fireConfetti(120)" class="neo-btn bg-[#FF5A36] text-white font-display text-xl px-5 py-3">
           🎉 满屏礼花庆祝！
@@ -494,14 +494,14 @@
 
           <div>
             <label class="block text-sm font-black text-zinc-700 mb-1.5">1. 自创奖项名称</label>
-            <input type="text" id="certAwardName" value="年度“虽然没睡醒但依然很美”奖"
+            <input type="text" id="certAwardName" value="年度“虽然没睡醒但依然很厉害”奖"
                    oninput="updateCertPreview()"
                    class="w-full border-3 border-inkBlack rounded-xl px-3.5 py-2.5 font-bold text-base focus:outline-none focus:bg-amber-50" />
           </div>
 
           <div>
             <label class="block text-sm font-black text-zinc-700 mb-1.5">2. 获奖对象（人 / 物 / 自己）</label>
-            <input type="text" id="certWinner" value="此时此刻还在录播的我们自己"
+            <input type="text" id="certWinner" value="此时此刻挑战直播的我们自己"
                    oninput="updateCertPreview()"
                    class="w-full border-3 border-inkBlack rounded-xl px-3.5 py-2.5 font-bold text-base focus:outline-none focus:bg-amber-50" />
           </div>
@@ -564,13 +564,13 @@
 
               <div class="mt-6 space-y-4 text-left">
                 <div class="text-lg sm:text-xl font-black">
-                  兹授予：<span id="prevWinner" class="text-[#FF5A36] underline decoration-4 underline-offset-4 text-2xl sm:text-3xl">此时此刻还在录播的我们自己</span>
+                  兹授予：<span id="prevWinner" class="text-[#FF5A36] underline decoration-4 underline-offset-4 text-2xl sm:text-3xl">此时此刻挑战直播的我们自己</span>
                 </div>
 
                 <div class="bg-amber-100/90 border-3 border-inkBlack rounded-2xl p-4 sm:p-5 text-center">
                   <div class="text-xs sm:text-sm font-black text-zinc-600 mb-1">荣获本年度《月有引力》特别颁发之</div>
                   <div id="prevAwardName" class="font-display text-2xl sm:text-4xl text-[#2563EB]">
-                    年度“虽然没睡醒但依然很美”奖
+                    年度“虽然没睡醒但依然很厉害”奖
                   </div>
                 </div>
 
@@ -1924,7 +1924,7 @@
     }
 
     // =========================================================================
-    // 6. 结尾加冕：临时自创奖状生成器 & 导出 PNG
+    // 6. 结尾加冕：自创奖状生成器 & 导出 PNG
     // =========================================================================
     function updateCertDefaultSigners() {
       const signersInput = document.getElementById('certSigners');
