@@ -397,10 +397,16 @@
             <span>➔</span>
             <span class="bg-white px-3 py-1.5 rounded-lg border-2 border-inkBlack">3. 结尾自创奖</span>
           </div>
-          <button onclick="switchModule('awards')"
-                  class="neo-btn bg-[#FF4D8D] hover:bg-pink-600 text-white font-display text-xl sm:text-2xl px-6 py-3.5">
-            🚀 正式开启第一轮颁奖 ➔
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="resetOpeningRitual()"
+                    class="neo-btn bg-white hover:bg-zinc-100 text-inkBlack font-black text-sm sm:text-base px-4 py-2.5">
+              ↩️ 还原开场互动
+            </button>
+            <button onclick="switchModule('awards')"
+                    class="neo-btn bg-[#FF4D8D] hover:bg-pink-600 text-white font-display text-xl sm:text-2xl px-6 py-3.5">
+              🚀 正式开启第一轮颁奖 ➔
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -1198,6 +1204,30 @@
     // =========================================================================
     // 4. 开场宣言仪式 & 主播阵容动态配置
     // =========================================================================
+    function resetOpeningRitual() {
+      playClickSound();
+      const card = document.getElementById('authorityCard');
+      const title = document.getElementById('authorityTitle');
+      const sub = document.getElementById('authoritySub');
+      const btn = document.getElementById('tearBtn');
+      const stamp = document.getElementById('openingStamp');
+
+      if (card) {
+        card.className = 'border-3 border-dashed border-zinc-400 rounded-2xl p-5 text-center transition-all duration-300';
+      }
+      if (title) title.textContent = '“客观权威专业评审认证”';
+      if (sub) sub.textContent = '本奖项严格遵循大众审美与行业规范……（才怪）';
+      if (btn) {
+        btn.textContent = '🖍️ 马克笔划掉！撕毁权威认证';
+        btn.className = 'mt-4 w-full neo-btn bg-red-500 hover:bg-red-600 text-white font-display text-xl py-3';
+      }
+      if (stamp) {
+        stamp.classList.add('hidden');
+        const inner = stamp.querySelector('div');
+        if (inner) inner.classList.remove('stamp-slam');
+      }
+    }
+
     function tearAuthority() {
       playAlarmSound();
       const card = document.getElementById('authorityCard');
