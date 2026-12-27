@@ -140,6 +140,30 @@
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes curtainRevealLeft {
+      0% { transform: translateX(-38%) scaleX(1.18); }
+      100% { transform: translateX(-82%) scaleX(1); }
+    }
+    @keyframes curtainRevealRight {
+      0% { transform: translateX(38%) scaleX(1.18); }
+      100% { transform: translateX(82%) scaleX(1); }
+    }
+    @keyframes finaleGlow {
+      0%, 100% { text-shadow: 0 4px 0 #18181B, 0 0 18px rgba(250, 204, 21, 0.15); }
+      50% { text-shadow: 0 4px 0 #18181B, 0 0 32px rgba(250, 204, 21, 0.48); }
+    }
+    .finale-curtain-left {
+      animation: curtainRevealLeft 1.25s cubic-bezier(.22, 1, .36, 1) forwards;
+      background: repeating-linear-gradient(90deg, #be123c 0, #be123c 42px, #9f1239 42px, #9f1239 84px);
+    }
+    .finale-curtain-right {
+      animation: curtainRevealRight 1.25s cubic-bezier(.22, 1, .36, 1) forwards;
+      background: repeating-linear-gradient(90deg, #9f1239 0, #9f1239 42px, #be123c 42px, #be123c 84px);
+    }
+    .finale-glow {
+      animation: finaleGlow 2.4s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="min-h-screen pb-32">
@@ -206,7 +230,7 @@
       </button>
       <button onclick="switchModule('cert')" id="nav-cert"
               class="nav-tab neo-btn bg-white text-inkBlack font-black text-sm sm:text-base px-4 py-2 whitespace-nowrap">
-        3. 📜 结尾加冕 · 自创奖状
+        3. 🌙 落幕 · 礼花时刻
       </button>
     </nav>
   </header>
@@ -479,124 +503,38 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- 模块 3：【结尾加冕 · 自创奖状生成器】 -->
+    <!-- 模块 3：【落幕 · 礼花时刻】 -->
     <!-- ========================================================= -->
     <section id="module-cert" class="hidden space-y-6">
-      <div class="neo-card bg-gradient-to-r from-rose-200 via-amber-100 to-blue-200 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <span class="bg-[#2563EB] text-white text-xs sm:text-sm font-black px-3 py-1 rounded-md">FINALE · FREE AWARD</span>
-          <h2 class="font-display text-3xl sm:text-4xl text-inkBlack mt-2">结尾加冕 · 自创奖状生成器</h2>
-          <p class="text-sm sm:text-base font-bold text-zinc-700 mt-1">邀请大家编一个奖，颁给你的搭档、猫猫狗狗、某杯奶茶，或者今天的自己！</p>
-          <p class="text-sm font-black text-zinc-700 mt-2">💾 奖状内容仅自动保存在当前浏览器，不会同步到云端；可导出 PNG 分享。</p>
-        </div>
-        <button onclick="fireConfetti(120)" class="neo-btn bg-[#FF5A36] text-white font-display text-xl px-5 py-3">
-          🎉 满屏礼花庆祝！
-        </button>
-      </div>
+      <div class="neo-card relative min-h-[520px] sm:min-h-[620px] overflow-hidden border-4 border-inkBlack bg-[#251124]">
+        <div class="absolute inset-0 opacity-35"
+             style="background-image: radial-gradient(circle at 50% 42%, #FACC15 0, transparent 24%), radial-gradient(circle at 20% 70%, #F472B6 0, transparent 18%), radial-gradient(circle at 82% 68%, #38BDF8 0, transparent 18%);"></div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- 左侧表单配置 -->
-        <div class="lg:col-span-5 neo-card bg-white p-5 sm:p-6 space-y-4">
-          <h3 class="font-display text-2xl text-inkBlack border-b-2 border-inkBlack pb-2">✍️ 现场填词台</h3>
+        <div class="absolute left-0 top-0 bottom-0 w-[30%] sm:w-[24%] finale-curtain-left z-10 border-r-4 border-amber-300 shadow-neo"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-[30%] sm:w-[24%] finale-curtain-right z-10 border-l-4 border-amber-300 shadow-neo"></div>
 
-          <div>
-            <label class="block text-sm font-black text-zinc-700 mb-1.5">1. 自创奖项名称</label>
-            <input type="text" id="certAwardName" value="年度“虽然没睡醒但依然很厉害”奖"
-                   oninput="updateCertPreview()"
-                   class="w-full border-3 border-inkBlack rounded-xl px-3.5 py-2.5 font-bold text-base focus:outline-none focus:bg-amber-50" />
+        <div class="absolute inset-x-0 top-0 h-5 z-20 border-b-4 border-inkBlack bg-gradient-to-r from-amber-300 via-yellow-100 to-amber-300"></div>
+
+        <div class="relative z-[15] min-h-[520px] sm:min-h-[620px] flex flex-col items-center justify-center text-center px-5 sm:px-16 py-16">
+          <div class="bg-[#01C8D3] text-inkBlack border-3 border-inkBlack shadow-neoSm rounded-full px-5 py-2 font-black tracking-[0.28em] text-xs sm:text-sm -rotate-2">
+            FINALE · 月有引力
           </div>
 
-          <div>
-            <label class="block text-sm font-black text-zinc-700 mb-1.5">2. 获奖对象（人 / 物 / 自己）</label>
-            <input type="text" id="certWinner" value="此时此刻挑战直播的我们自己"
-                   oninput="updateCertPreview()"
-                   class="w-full border-3 border-inkBlack rounded-xl px-3.5 py-2.5 font-bold text-base focus:outline-none focus:bg-amber-50" />
+          <div class="mt-7 sm:mt-9 space-y-5">
+            <p class="finale-glow font-display text-4xl sm:text-6xl lg:text-7xl leading-tight text-white">
+              祝大家新的一年，
+            </p>
+            <p class="font-display text-4xl sm:text-6xl lg:text-7xl leading-tight text-[#FACC15]">
+              月来月好，越来越好！
+            </p>
+            <p class="mt-6 sm:mt-8 text-2xl sm:text-4xl font-black text-white/95">
+              我们明年见！
+            </p>
           </div>
 
-          <div>
-            <label class="block text-sm font-black text-zinc-700 mb-1.5">3. 离谱但真诚的颁奖词</label>
-            <textarea id="certReason" rows="3" oninput="updateCertPreview()"
-                      class="w-full border-3 border-inkBlack rounded-xl px-3.5 py-2.5 font-bold text-base focus:outline-none focus:bg-amber-50">鉴于你在2026年无数次想躺平却又爬起来搞创作，特发此状，以资鼓励，本奖解释权归《月有引力》所有！</textarea>
-          </div>
-
-          <div>
-            <label class="block text-sm font-black text-zinc-700 mb-1.5">4. 署名联合颁奖主播</label>
-            <input type="text" id="certSigners" value=""
-                   oninput="updateCertPreview()"
-                   class="w-full border-3 border-inkBlack rounded-xl px-3.5 py-2.5 font-bold text-base focus:outline-none focus:bg-amber-50" />
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-sm font-black text-zinc-700 mb-1.5">奖状底色</label>
-              <select id="certTheme" onchange="updateCertPreview()"
-                      class="w-full border-3 border-inkBlack rounded-xl px-3 py-2.5 font-bold text-sm bg-white">
-                <option value="moon">🌙 月光玫瑰金</option>
-                <option value="orange">🍊 活力暖橙</option>
-                <option value="acid">🍏 荧光发癫绿</option>
-                <option value="purple">🔮 电光幻紫</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-sm font-black text-zinc-700 mb-1.5">装饰贴纸</label>
-              <div class="flex gap-1.5">
-                <button onclick="setCertSticker('👑')" class="neo-btn bg-amber-100 px-3 py-2 text-lg">👑</button>
-                <button onclick="setCertSticker('🌙')" class="neo-btn bg-amber-100 px-3 py-2 text-lg">🌙</button>
-                <button onclick="setCertSticker('🔥')" class="neo-btn bg-amber-100 px-3 py-2 text-lg">🔥</button>
-                <button onclick="setCertSticker('💖')" class="neo-btn bg-amber-100 px-3 py-2 text-lg">💖</button>
-              </div>
-            </div>
-          </div>
-
-          <button onclick="downloadCertImage()"
-                  class="w-full neo-btn bg-inkBlack hover:bg-zinc-800 text-acidGreen font-display text-xl py-3.5">
-            📥 导出高清奖状图 (PNG)
+          <button onclick="launchFinale()" class="mt-9 sm:mt-11 neo-btn bg-[#FF5A36] hover:bg-[#ff744f] text-white font-display text-lg sm:text-xl px-6 py-3.5 z-[16]">
+            🎆 再放一场礼花
           </button>
-        </div>
-
-        <!-- 右侧实时手绘风奖状预览 -->
-        <div class="lg:col-span-7">
-          <div id="certPreviewBox"
-               class="neo-card bg-gradient-to-br from-rose-100 via-amber-50 to-orange-100 p-6 sm:p-10 relative overflow-hidden border-4 border-inkBlack">
-            <div class="border-4 border-dashed border-inkBlack rounded-2xl p-6 sm:p-8 bg-white/85 backdrop-blur-sm relative">
-              <div id="certStickerBadge" class="absolute -top-5 -right-4 text-4xl sm:text-5xl rotate-12 select-none">👑</div>
-
-              <div class="text-center space-y-2">
-                <span class="inline-block bg-[#2563EB] text-white text-xs sm:text-sm font-black px-3.5 py-1 rounded-full tracking-widest">
-                  《月有引力》2026 年度颁奖大典
-                </span>
-                <h2 class="font-display text-4xl sm:text-5xl text-inkBlack tracking-wider pt-1">荣誉奖状</h2>
-                <p class="text-xs sm:text-sm font-black text-zinc-500">CERTIFICATE OF ABSOLUTE BIAS</p>
-              </div>
-
-              <div class="mt-6 space-y-4 text-left">
-                <div class="text-lg sm:text-xl font-black">
-                  兹授予：<span id="prevWinner" class="text-[#FF5A36] underline decoration-4 underline-offset-4 text-2xl sm:text-3xl">此时此刻挑战直播的我们自己</span>
-                </div>
-
-                <div class="bg-amber-100/90 border-3 border-inkBlack rounded-2xl p-4 sm:p-5 text-center">
-                  <div class="text-xs sm:text-sm font-black text-zinc-600 mb-1">荣获本年度《月有引力》特别颁发之</div>
-                  <div id="prevAwardName" class="font-display text-2xl sm:text-4xl text-[#2563EB]">
-                    年度“虽然没睡醒但依然很厉害”奖
-                  </div>
-                </div>
-
-                <p id="prevReason" class="text-base sm:text-lg font-bold text-zinc-800 leading-relaxed bg-white p-4 sm:p-5 rounded-2xl border-2 border-inkBlack">
-                  鉴于你在2026年无数次想躺平却又爬起来搞创作，特发此状，以资鼓励，本奖解释权归《月有引力》所有！
-                </p>
-              </div>
-
-              <div class="mt-8 pt-4 flex flex-wrap items-end justify-between gap-4">
-                <div class="text-sm font-bold text-zinc-600 space-y-1">
-                  <div id="prevSignersLine">联合颁奖人：6位主播联合认证</div>
-                  <div>日期：2026 年度收官夜 · 概不退换</div>
-                </div>
-                <div class="border-4 border-red-600 text-red-600 font-display text-xl px-4 py-1.5 rounded-xl -rotate-6 bg-white shadow-neoSm">
-                  月有引力 · 决不悔改章
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -1196,6 +1134,8 @@
       if (mod === 'awards') {
         selectCategory(currentCategory, true);
         updateStickyAwardsOffset();
+      } else if (mod === 'cert') {
+        launchFinale();
       } else {
         document.body.className = 'min-h-screen pb-32';
       }
@@ -2023,15 +1963,29 @@
         const raw = localStorage.getItem(CERT_STORAGE_KEY);
         if (!raw) return;
         const s = JSON.parse(raw);
-        if (s.awardName !== undefined) document.getElementById('certAwardName').value = s.awardName;
-        if (s.winner !== undefined) document.getElementById('certWinner').value = s.winner;
-        if (s.reason !== undefined) document.getElementById('certReason').value = s.reason;
+        if (s.awardName !== undefined) {
+          const el = document.getElementById('certAwardName');
+          if (el) el.value = s.awardName;
+        }
+        if (s.winner !== undefined) {
+          const el = document.getElementById('certWinner');
+          if (el) el.value = s.winner;
+        }
+        if (s.reason !== undefined) {
+          const el = document.getElementById('certReason');
+          if (el) el.value = s.reason;
+        }
         if (s.signers !== undefined) {
           const inp = document.getElementById('certSigners');
-          inp.value = s.signers;
-          inp.dataset.userEdited = '1';
+          if (inp) {
+            inp.value = s.signers;
+            inp.dataset.userEdited = '1';
+          }
         }
-        if (s.theme) document.getElementById('certTheme').value = s.theme;
+        if (s.theme) {
+          const el = document.getElementById('certTheme');
+          if (el) el.value = s.theme;
+        }
         if (s.sticker) {
           currentSticker = s.sticker;
           const badge = document.getElementById('certStickerBadge');
@@ -2483,6 +2437,14 @@
       if (!confettiAnimId) {
         animateConfetti();
       }
+    }
+
+    function launchFinale() {
+      playFanfareSound();
+      fireConfetti(180);
+      [320, 680, 1040].forEach((delay) => {
+        setTimeout(() => fireConfetti(110), delay);
+      });
     }
 
     function animateConfetti() {
