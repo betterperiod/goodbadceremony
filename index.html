@@ -141,25 +141,40 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    @keyframes curtainRevealLeft {
-      0% { transform: translateX(-38%) scaleX(1.18); }
-      100% { transform: translateX(-82%) scaleX(1); }
-    }
-    @keyframes curtainRevealRight {
-      0% { transform: translateX(38%) scaleX(1.18); }
-      100% { transform: translateX(82%) scaleX(1); }
-    }
     @keyframes finaleGlow {
       0%, 100% { text-shadow: 0 4px 0 #18181B, 0 0 18px rgba(250, 204, 21, 0.15); }
       50% { text-shadow: 0 4px 0 #18181B, 0 0 32px rgba(250, 204, 21, 0.48); }
     }
-    .finale-curtain-left {
-      animation: curtainRevealLeft 1.25s cubic-bezier(.22, 1, .36, 1) forwards;
-      background: repeating-linear-gradient(90deg, #be123c 0, #be123c 42px, #9f1239 42px, #9f1239 84px);
+    @keyframes starTwinkle {
+      0%, 100% { opacity: .45; transform: scale(.8); }
+      50% { opacity: 1; transform: scale(1.2); }
     }
-    .finale-curtain-right {
-      animation: curtainRevealRight 1.25s cubic-bezier(.22, 1, .36, 1) forwards;
-      background: repeating-linear-gradient(90deg, #9f1239 0, #9f1239 42px, #be123c 42px, #be123c 84px);
+    @keyframes moonFloat {
+      0%, 100% { transform: translateY(0) rotate(-8deg); }
+      50% { transform: translateY(-8px) rotate(-4deg); }
+    }
+    .finale-sky {
+      background:
+        radial-gradient(ellipse at 50% 105%, rgba(123, 59, 143, .72), transparent 58%),
+        radial-gradient(ellipse at 50% 0%, rgba(27, 59, 112, .95), transparent 65%),
+        linear-gradient(180deg, #080f2b 0%, #171638 55%, #311b43 100%);
+    }
+    .finale-stars {
+      background-image:
+        radial-gradient(2px 2px at 8% 17%, #fff9d6 98%, transparent),
+        radial-gradient(1px 1px at 21% 34%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 36% 12%, #fff9d6 98%, transparent),
+        radial-gradient(1px 1px at 49% 27%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 64% 14%, #fff9d6 98%, transparent),
+        radial-gradient(1px 1px at 76% 35%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 92% 18%, #fff9d6 98%, transparent),
+        radial-gradient(1px 1px at 14% 57%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 87% 58%, #fff9d6 98%, transparent);
+      animation: starTwinkle 3s ease-in-out infinite alternate;
+    }
+    .finale-moon {
+      animation: moonFloat 5s ease-in-out infinite;
+      filter: drop-shadow(0 0 22px rgba(255, 237, 160, .48));
     }
     .finale-glow {
       animation: finaleGlow 2.4s ease-in-out infinite;
@@ -506,25 +521,33 @@
     <!-- 模块 3：【落幕 · 礼花时刻】 -->
     <!-- ========================================================= -->
     <section id="module-cert" class="hidden space-y-6">
-      <div class="neo-card relative min-h-[520px] sm:min-h-[620px] overflow-hidden border-4 border-inkBlack bg-[#251124]">
-        <div class="absolute inset-0 opacity-35"
-             style="background-image: radial-gradient(circle at 50% 42%, #FACC15 0, transparent 24%), radial-gradient(circle at 20% 70%, #F472B6 0, transparent 18%), radial-gradient(circle at 82% 68%, #38BDF8 0, transparent 18%);"></div>
+      <div class="neo-card finale-sky relative min-h-[520px] sm:min-h-[620px] overflow-hidden border-4 border-inkBlack">
+        <div class="finale-stars absolute inset-0 pointer-events-none"></div>
+        <div class="absolute -left-16 -top-16 h-64 w-64 rounded-full bg-fuchsia-400/10 blur-3xl"></div>
+        <div class="absolute -right-20 top-32 h-72 w-72 rounded-full bg-sky-400/10 blur-3xl"></div>
 
-        <div class="absolute left-0 top-0 bottom-0 w-[30%] sm:w-[24%] finale-curtain-left z-10 border-r-4 border-amber-300 shadow-neo"></div>
-        <div class="absolute right-0 top-0 bottom-0 w-[30%] sm:w-[24%] finale-curtain-right z-10 border-l-4 border-amber-300 shadow-neo"></div>
+        <div class="finale-moon absolute right-[8%] top-12 sm:right-[13%] sm:top-14 z-[1]" aria-hidden="true">
+          <svg viewBox="0 0 100 100" class="h-20 w-20 sm:h-28 sm:w-28" role="presentation">
+            <path d="M70 8A42 42 0 1 0 92 71 36 36 0 0 1 70 8Z" fill="#FFF1B8" />
+            <circle cx="29" cy="34" r="3" fill="#E9CE81" opacity=".7" />
+            <circle cx="39" cy="63" r="4" fill="#E9CE81" opacity=".55" />
+            <circle cx="19" cy="53" r="2" fill="#E9CE81" opacity=".6" />
+          </svg>
+        </div>
 
-        <div class="absolute inset-x-0 top-0 h-5 z-20 border-b-4 border-inkBlack bg-gradient-to-r from-amber-300 via-yellow-100 to-amber-300"></div>
+        <div class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-[#10142b]/90 to-transparent pointer-events-none"></div>
+        <div class="absolute bottom-0 inset-x-0 h-5 bg-gradient-to-r from-indigo-950 via-fuchsia-950 to-indigo-950 border-t border-white/15"></div>
 
-        <div class="relative z-[15] min-h-[520px] sm:min-h-[620px] flex flex-col items-center justify-center text-center px-5 sm:px-16 py-16">
+        <div class="relative z-[2] min-h-[520px] sm:min-h-[620px] flex flex-col items-center justify-center text-center px-5 sm:px-16 py-16">
           <div class="bg-[#01C8D3] text-inkBlack border-3 border-inkBlack shadow-neoSm rounded-full px-5 py-2 font-black tracking-[0.28em] text-xs sm:text-sm -rotate-2">
             FINALE · 月有引力
           </div>
 
           <div class="mt-7 sm:mt-9 space-y-5">
-            <p class="finale-glow font-display text-4xl sm:text-6xl lg:text-7xl leading-tight text-white">
+            <p class="finale-glow font-display text-4xl sm:text-6xl lg:text-7xl leading-tight text-white drop-shadow-lg">
               祝大家新的一年，
             </p>
-            <p class="font-display text-4xl sm:text-6xl lg:text-7xl leading-tight text-[#FACC15]">
+            <p class="font-display text-4xl sm:text-6xl lg:text-7xl leading-tight text-[#FFE27A] drop-shadow-lg">
               月来月好，越来越好！
             </p>
             <p class="mt-6 sm:mt-8 text-2xl sm:text-4xl font-black text-white/95">
@@ -670,6 +693,60 @@
         gain.connect(ctx.destination);
         osc.start(ctx.currentTime + i * 0.07);
         osc.stop(ctx.currentTime + i * 0.07 + 0.28);
+      });
+    }
+
+    function playFinaleFireworksSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const startAt = ctx.currentTime;
+      const launchTimes = [0, 0.85, 1.7, 2.55, 3.35];
+      launchTimes.forEach((offset, index) => {
+        const launch = ctx.createOscillator();
+        const launchGain = ctx.createGain();
+        launch.type = 'sawtooth';
+        launch.frequency.setValueAtTime(115, startAt + offset);
+        launch.frequency.exponentialRampToValueAtTime(720, startAt + offset + 0.48);
+        launchGain.gain.setValueAtTime(0.0001, startAt + offset);
+        launchGain.gain.linearRampToValueAtTime(0.045, startAt + offset + 0.18);
+        launchGain.gain.exponentialRampToValueAtTime(0.0001, startAt + offset + 0.52);
+        launch.connect(launchGain);
+        launchGain.connect(ctx.destination);
+        launch.start(startAt + offset);
+        launch.stop(startAt + offset + 0.54);
+
+        const burstAt = startAt + offset + 0.52;
+        [0, 0.045, 0.09].forEach((echo, layer) => {
+          const burst = ctx.createOscillator();
+          const burstGain = ctx.createGain();
+          burst.type = layer === 0 ? 'triangle' : 'sine';
+          burst.frequency.setValueAtTime([880, 1320, 1760][layer], burstAt + echo);
+          burst.frequency.exponentialRampToValueAtTime(220, burstAt + echo + 0.62);
+          burstGain.gain.setValueAtTime(0.0001, burstAt + echo);
+          burstGain.gain.linearRampToValueAtTime(0.12 / (layer + 1), burstAt + echo + 0.018);
+          burstGain.gain.exponentialRampToValueAtTime(0.0001, burstAt + echo + 0.68);
+          burst.connect(burstGain);
+          burstGain.connect(ctx.destination);
+          burst.start(burstAt + echo);
+          burst.stop(burstAt + echo + 0.7);
+        });
+      });
+
+      [523.25, 659.25, 783.99, 1046.5].forEach((frequency, index) => {
+        const offset = 3.85 + index * 0.18;
+        const tone = ctx.createOscillator();
+        const gain = ctx.createGain();
+        tone.type = 'sine';
+        tone.frequency.setValueAtTime(frequency, startAt + offset);
+        gain.gain.setValueAtTime(0.0001, startAt + offset);
+        gain.gain.linearRampToValueAtTime(0.055, startAt + offset + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + offset + 1.1);
+        tone.connect(gain);
+        gain.connect(ctx.destination);
+        tone.start(startAt + offset);
+        tone.stop(startAt + offset + 1.12);
       });
     }
 
@@ -2439,11 +2516,48 @@
       }
     }
 
+    function burstFirework(x, y, color) {
+      const sparkCount = 42 + Math.floor(Math.random() * 18);
+      for (let i = 0; i < sparkCount; i++) {
+        const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.14;
+        const speed = 1.5 + Math.random() * 4.8;
+        particles.push({
+          type: 'spark',
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: Math.random() * 2.4 + 1.2,
+          color,
+          life: 0.85 + Math.random() * 0.15,
+          decay: 0.009 + Math.random() * 0.008,
+        });
+      }
+    }
+
+    function launchFirework(x, targetY, color) {
+      particles.push({
+        type: 'rocket',
+        x,
+        y: window.innerHeight + 12,
+        targetY,
+        vx: (Math.random() - 0.5) * 1.2,
+        vy: -(9 + Math.random() * 3),
+        size: 2.5,
+        color,
+        life: 1,
+      });
+    }
+
     function launchFinale() {
-      playFanfareSound();
-      fireConfetti(180);
-      [320, 680, 1040].forEach((delay) => {
-        setTimeout(() => fireConfetti(110), delay);
+      playFinaleFireworksSound();
+      const colors = ['#FFE27A', '#F472B6', '#67E8F9', '#C4B5FD', '#FB923C'];
+      [0, 420, 860, 1320, 1810, 2260].forEach((delay, index) => {
+        setTimeout(() => {
+          const x = window.innerWidth * (0.12 + Math.random() * 0.76);
+          const targetY = window.innerHeight * (0.14 + Math.random() * 0.35);
+          launchFirework(x, targetY, colors[index % colors.length]);
+        }, delay);
       });
     }
 
@@ -2451,22 +2565,53 @@
       if (!confettiCtx || !confettiCanvas) return;
       confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
       particles.forEach((p) => {
+        if (p.type === 'rocket') {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.055;
+          if (p.y <= p.targetY || p.vy >= -1) {
+            burstFirework(p.x, p.y, p.color);
+            p.life = 0;
+          }
+          if (p.life > 0) {
+            confettiCtx.save();
+            confettiCtx.globalAlpha = 0.9;
+            confettiCtx.shadowBlur = 14;
+            confettiCtx.shadowColor = p.color;
+            confettiCtx.fillStyle = p.color;
+            confettiCtx.beginPath();
+            confettiCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            confettiCtx.fill();
+            confettiCtx.restore();
+          }
+          return;
+        }
+
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.35;
-        p.rotation += p.vRot;
-        p.life -= 0.012;
+        p.vy += p.type === 'spark' ? 0.035 : 0.35;
+        p.vx *= p.type === 'spark' ? 0.985 : 1;
+        p.life -= p.decay || 0.012;
 
         confettiCtx.save();
-        confettiCtx.translate(p.x, p.y);
-        confettiCtx.rotate((p.rotation * Math.PI) / 180);
         confettiCtx.globalAlpha = Math.max(0, p.life);
         confettiCtx.fillStyle = p.color;
-        confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        if (p.type === 'spark') {
+          confettiCtx.shadowBlur = 10;
+          confettiCtx.shadowColor = p.color;
+          confettiCtx.beginPath();
+          confettiCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          confettiCtx.fill();
+        } else {
+          p.rotation += p.vRot;
+          confettiCtx.translate(p.x, p.y);
+          confettiCtx.rotate((p.rotation * Math.PI) / 180);
+          confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        }
         confettiCtx.restore();
       });
 
-      particles = particles.filter((p) => p.life > 0 && p.y < confettiCanvas.height + 30);
+      particles = particles.filter((p) => p.life > 0 && p.y < window.innerHeight + 30);
       if (particles.length > 0) {
         confettiAnimId = requestAnimationFrame(animateConfetti);
       } else {
