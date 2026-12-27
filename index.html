@@ -145,6 +145,13 @@
       0%, 100% { text-shadow: 0 4px 0 #18181B, 0 0 18px rgba(250, 204, 21, 0.15); }
       50% { text-shadow: 0 4px 0 #18181B, 0 0 32px rgba(250, 204, 21, 0.48); }
     }
+    @keyframes finaleMessageReveal {
+      from { opacity: 0; transform: translateY(14px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .finale-message-reveal {
+      animation: finaleMessageReveal .75s cubic-bezier(.22, 1, .36, 1) both;
+    }
     @keyframes starTwinkle {
       0%, 100% { opacity: .45; transform: scale(.8); }
       50% { opacity: 1; transform: scale(1.2); }
@@ -543,21 +550,19 @@
             FINALE · 月有引力
           </div>
 
-          <div class="mt-7 sm:mt-9 space-y-5">
+          <div class="mt-7 sm:mt-9 flex flex-col items-center">
+            <button onclick="launchFinale(this)" class="neo-btn bg-[#FF5A36] hover:bg-[#ff744f] text-white font-display text-2xl sm:text-4xl px-7 py-4 z-[16]">
+              🎆 我们明年见！
+            </button>
+            <div id="finaleMessage" class="hidden mt-8 space-y-5" hidden aria-live="polite">
             <p class="finale-glow font-display text-4xl sm:text-6xl lg:text-7xl leading-tight text-white drop-shadow-lg">
               祝大家新的一年，
             </p>
             <p class="font-display text-4xl sm:text-6xl lg:text-7xl leading-tight text-[#FFE27A] drop-shadow-lg">
               月来月好，越来越好！
             </p>
-            <p class="mt-6 sm:mt-8 text-2xl sm:text-4xl font-black text-white/95">
-              我们明年见！
-            </p>
+            </div>
           </div>
-
-          <button onclick="launchFinale()" class="mt-9 sm:mt-11 neo-btn bg-[#FF5A36] hover:bg-[#ff744f] text-white font-display text-lg sm:text-xl px-6 py-3.5 z-[16]">
-            🎆 再放一场礼花
-          </button>
         </div>
       </div>
     </section>
@@ -702,52 +707,88 @@
       if (!ctx) return;
 
       const startAt = ctx.currentTime;
-      const launchTimes = [0, 0.85, 1.7, 2.55, 3.35];
-      launchTimes.forEach((offset, index) => {
-        const launch = ctx.createOscillator();
-        const launchGain = ctx.createGain();
-        launch.type = 'sawtooth';
-        launch.frequency.setValueAtTime(115, startAt + offset);
-        launch.frequency.exponentialRampToValueAtTime(720, startAt + offset + 0.48);
-        launchGain.gain.setValueAtTime(0.0001, startAt + offset);
-        launchGain.gain.linearRampToValueAtTime(0.045, startAt + offset + 0.18);
-        launchGain.gain.exponentialRampToValueAtTime(0.0001, startAt + offset + 0.52);
-        launch.connect(launchGain);
-        launchGain.connect(ctx.destination);
-        launch.start(startAt + offset);
-        launch.stop(startAt + offset + 0.54);
+      const noiseBuffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.42), ctx.sampleRate);
+      const noiseData = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < noiseData.length; i++) {
+        noiseData[i] = (Math.random() * 2 - 1) * (1 - i / noiseData.length);
+      }
 
-        const burstAt = startAt + offset + 0.52;
-        [0, 0.045, 0.09].forEach((echo, layer) => {
-          const burst = ctx.createOscillator();
-          const burstGain = ctx.createGain();
-          burst.type = layer === 0 ? 'triangle' : 'sine';
-          burst.frequency.setValueAtTime([880, 1320, 1760][layer], burstAt + echo);
-          burst.frequency.exponentialRampToValueAtTime(220, burstAt + echo + 0.62);
-          burstGain.gain.setValueAtTime(0.0001, burstAt + echo);
-          burstGain.gain.linearRampToValueAtTime(0.12 / (layer + 1), burstAt + echo + 0.018);
-          burstGain.gain.exponentialRampToValueAtTime(0.0001, burstAt + echo + 0.68);
-          burst.connect(burstGain);
-          burstGain.connect(ctx.destination);
-          burst.start(burstAt + echo);
-          burst.stop(burstAt + echo + 0.7);
-        });
-      });
+      function playBurst(offset) {
+        const burstAt = startAt + offset;
+        const noise = ctx.createBufferSource();
+        const filter = ctx.createBiquadFilter();
+        const noiseGain = ctx.createGain();
+        noise.buffer = noiseBuffer;
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(4200, burstAt);
+        filter.frequency.exponentialRampToValueAtTime(550, burstAt + 0.38);
+        noiseGain.gain.setValueAtTime(0.0001, burstAt);
+        noiseGain.gain.linearRampToValueAtTime(0.18, burstAt + 0.012);
+        noiseGain.gain.exponentialRampToValueAtTime(0.0001, burstAt + 0.4);
+        noise.connect(filter);
+        filter.connect(noiseGain);
+        noiseGain.connect(ctx.destination);
+        noise.start(burstAt);
+        noise.stop(burstAt + 0.42);
 
-      [523.25, 659.25, 783.99, 1046.5].forEach((frequency, index) => {
-        const offset = 3.85 + index * 0.18;
-        const tone = ctx.createOscillator();
+        const boom = ctx.createOscillator();
+        const boomGain = ctx.createGain();
+        boom.type = 'sine';
+        boom.frequency.setValueAtTime(115, burstAt);
+        boom.frequency.exponentialRampToValueAtTime(42, burstAt + 0.34);
+        boomGain.gain.setValueAtTime(0.0001, burstAt);
+        boomGain.gain.linearRampToValueAtTime(0.14, burstAt + 0.015);
+        boomGain.gain.exponentialRampToValueAtTime(0.0001, burstAt + 0.38);
+        boom.connect(boomGain);
+        boomGain.connect(ctx.destination);
+        boom.start(burstAt);
+        boom.stop(burstAt + 0.4);
+      }
+
+      playBurst(0.38);
+      playBurst(0.88);
+
+      const beat = 0.46;
+      const musicAt = startAt + 1.34;
+      const melody = [72, 76, 79, 84, 83, 79, 81, 84, 88, 86, 83, 79];
+      const bassRoots = [48, 53, 43, 48];
+      const chords = [
+        [60, 64, 67],
+        [65, 69, 72],
+        [55, 59, 62],
+        [60, 64, 67],
+      ];
+      const midiToHz = (note) => 440 * (2 ** ((note - 69) / 12));
+
+      function playNote(note, offset, duration, type, volume) {
+        const noteAt = musicAt + offset;
+        const oscillator = ctx.createOscillator();
         const gain = ctx.createGain();
-        tone.type = 'sine';
-        tone.frequency.setValueAtTime(frequency, startAt + offset);
-        gain.gain.setValueAtTime(0.0001, startAt + offset);
-        gain.gain.linearRampToValueAtTime(0.055, startAt + offset + 0.04);
-        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + offset + 1.1);
-        tone.connect(gain);
+        oscillator.type = type;
+        oscillator.frequency.setValueAtTime(midiToHz(note), noteAt);
+        gain.gain.setValueAtTime(0.0001, noteAt);
+        gain.gain.linearRampToValueAtTime(volume, noteAt + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, noteAt + duration);
+        oscillator.connect(gain);
         gain.connect(ctx.destination);
-        tone.start(startAt + offset);
-        tone.stop(startAt + offset + 1.12);
+        oscillator.start(noteAt);
+        oscillator.stop(noteAt + duration + 0.02);
+      }
+
+      melody.forEach((note, index) => {
+        const accent = index % 3 === 0 ? 1.15 : 1;
+        playNote(note, index * beat, beat * 0.88, 'triangle', 0.055 * accent);
       });
+
+      for (let measure = 0; measure < 4; measure++) {
+        const measureAt = measure * beat * 3;
+        playNote(bassRoots[measure], measureAt, beat * 0.82, 'sine', 0.07);
+        [1, 2].forEach((beatInMeasure) => {
+          chords[measure].forEach((note) => {
+            playNote(note, measureAt + beatInMeasure * beat, beat * 0.52, 'triangle', 0.018);
+          });
+        });
+      }
     }
 
     // 颁奖音乐播放器（盖章正式颁出时播放一段约 4.5 秒的欢快颁奖旋律，支持随时打断停止）
@@ -1211,8 +1252,6 @@
       if (mod === 'awards') {
         selectCategory(currentCategory, true);
         updateStickyAwardsOffset();
-      } else if (mod === 'cert') {
-        launchFinale();
       } else {
         document.body.className = 'min-h-screen pb-32';
       }
@@ -2549,16 +2588,36 @@
       });
     }
 
-    function launchFinale() {
+    let finaleInProgress = false;
+    function launchFinale(button) {
+      if (finaleInProgress) return;
+      finaleInProgress = true;
+      button.disabled = true;
+      button.textContent = '🎆 礼花绽放中…';
       playFinaleFireworksSound();
-      const colors = ['#FFE27A', '#F472B6', '#67E8F9', '#C4B5FD', '#FB923C'];
-      [0, 420, 860, 1320, 1810, 2260].forEach((delay, index) => {
+      setTimeout(() => {
+        const message = document.getElementById('finaleMessage');
+        if (message) {
+          message.hidden = false;
+          message.classList.remove('hidden');
+          message.classList.add('finale-message-reveal');
+        }
+      }, 1000);
+      const colors = ['#FFE27A', '#F472B6'];
+      [0, 480].forEach((delay, index) => {
         setTimeout(() => {
           const x = window.innerWidth * (0.12 + Math.random() * 0.76);
           const targetY = window.innerHeight * (0.14 + Math.random() * 0.35);
           launchFirework(x, targetY, colors[index % colors.length]);
         }, delay);
       });
+      setTimeout(() => {
+        finaleInProgress = false;
+        if (button.isConnected) {
+          button.disabled = false;
+          button.textContent = '🎆 我们明年见！';
+        }
+      }, 7500);
     }
 
     function animateConfetti() {
