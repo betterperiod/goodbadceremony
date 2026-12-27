@@ -487,6 +487,7 @@
           <span class="bg-[#2563EB] text-white text-xs sm:text-sm font-black px-3 py-1 rounded-md">FINALE · FREE AWARD</span>
           <h2 class="font-display text-3xl sm:text-4xl text-inkBlack mt-2">结尾加冕 · 自创奖状生成器</h2>
           <p class="text-sm sm:text-base font-bold text-zinc-700 mt-1">邀请大家编一个奖，颁给你的搭档、猫猫狗狗、某杯奶茶，或者今天的自己！</p>
+          <p class="text-sm font-black text-zinc-700 mt-2">💾 奖状内容仅自动保存在当前浏览器，不会同步到云端；可导出 PNG 分享。</p>
         </div>
         <button onclick="fireConfetti(120)" class="neo-btn bg-[#FF5A36] text-white font-display text-xl px-5 py-3">
           🎉 满屏礼花庆祝！
@@ -2014,8 +2015,6 @@
           theme,
           sticker: currentSticker,
         }));
-        markSavedNow();
-        scheduleCloudSave();
       } catch (e) {}
     }
 
@@ -2171,9 +2170,13 @@
 
     function buildSharedPayload() {
       const payload = buildCurrentPayload();
+      delete payload.certState;
       try {
         const snapshot = localStorage.getItem(SNAPSHOT_STORAGE_KEY);
         payload.snapshot = snapshot ? JSON.parse(snapshot) : null;
+        if (payload.snapshot && typeof payload.snapshot === 'object') {
+          delete payload.snapshot.certState;
+        }
       } catch (error) {
         console.error('Could not read the local snapshot:', error);
         payload.snapshot = null;
@@ -2232,14 +2235,11 @@
       try {
         localStorage.setItem(HOSTS_STORAGE_KEY, JSON.stringify(hostsData));
         localStorage.setItem(AWARDS_STORAGE_KEY, JSON.stringify(awardsData));
-        if (payload.certState) {
-          localStorage.setItem(CERT_STORAGE_KEY, JSON.stringify(payload.certState));
-        } else {
-          localStorage.removeItem(CERT_STORAGE_KEY);
-        }
         if (Object.prototype.hasOwnProperty.call(payload, 'snapshot')) {
           if (payload.snapshot) {
-            localStorage.setItem(SNAPSHOT_STORAGE_KEY, JSON.stringify(payload.snapshot));
+            const snapshot = JSON.parse(JSON.stringify(payload.snapshot));
+            if (snapshot && typeof snapshot === 'object') delete snapshot.certState;
+            localStorage.setItem(SNAPSHOT_STORAGE_KEY, JSON.stringify(snapshot));
           } else {
             localStorage.removeItem(SNAPSHOT_STORAGE_KEY);
           }
